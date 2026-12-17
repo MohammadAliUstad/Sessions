@@ -29,7 +29,14 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.FastOutLinearInEasing
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -192,9 +199,22 @@ fun HomeScreen(
                     onOptions = { showStopwatchOptions = true; gesture() }
                 )
 
+                // Moving between the modes reads as depth, not a tab change: toward the stopwatch
+                // the timer grows past and fades while the stopwatch grows in from just behind it
+                // and settles on a soft spring; back to the timer, the reverse
                 AnimatedContent(
                     targetState = stopwatchMode,
-                    transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(200)) },
+                    transitionSpec = {
+                        val forward = targetState
+                        val settle = spring<Float>(dampingRatio = 0.82f, stiffness = Spring.StiffnessMediumLow)
+                        (fadeIn(tween(durationMillis = 260, delayMillis = 90, easing = LinearOutSlowInEasing)) +
+                            scaleIn(settle, initialScale = if (forward) 0.9f else 1.08f))
+                            .togetherWith(
+                                fadeOut(tween(durationMillis = 120, easing = FastOutLinearInEasing)) +
+                                    scaleOut(tween(220, easing = FastOutLinearInEasing), targetScale = if (forward) 1.08f else 0.9f)
+                            )
+                            .using(SizeTransform(clip = false))
+                    },
                     contentAlignment = Alignment.TopCenter,
                     label = "homeMode"
                 ) { showStopwatch ->
