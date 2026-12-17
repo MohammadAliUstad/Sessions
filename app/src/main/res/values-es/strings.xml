@@ -793,6 +793,7 @@
     <string name="stopwatch_title">Cronómetro</string>
     <string name="home_mode_pomodoro">Pomodoro</string>
     <string name="cd_home_mode">Modo de inicio</string>
+    <string name="stopwatch_reset">Reiniciar</string>
     <string name="stopwatch_lap">Vuelta</string>
     <string name="stopwatch_lap_number">Vuelta %1$d</string>
     <string name="stopwatch_lap_timer">Vuelta %1$d · %2$s</string>
@@ -800,9 +801,6 @@
     <string name="stopwatch_empty_title">Marca tus vueltas</string>
     <string name="stopwatch_empty_body">Toca Vuelta para dividir tu tiempo en partes y ver cuánto duró cada una.</string>
     <string name="stopwatch_average">Media %1$s</string>
-    <string name="stopwatch_timing_for">Cronometrando</string>
-    <string name="stopwatch_finish_title">¿Guardar esta sesión?</string>
-    <string name="stopwatch_logged_to">Se guardará en %1$s</string>
     <string name="stopwatch_options">Opciones</string>
     <string name="stopwatch_options_title">Opciones del cronómetro</string>
     <string name="stopwatch_options_subtitle">Marca el ritmo de tus vueltas o deja que empiecen solas.</string>

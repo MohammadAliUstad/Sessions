@@ -778,6 +778,7 @@
     <string name="stopwatch_title">स्टॉपवॉच</string>
     <string name="home_mode_pomodoro">पोमोडोरो</string>
     <string name="cd_home_mode">होम मोड</string>
+    <string name="stopwatch_reset">रीसेट</string>
     <string name="stopwatch_lap">लैप</string>
     <string name="stopwatch_lap_number">लैप %1$d</string>
     <string name="stopwatch_lap_timer">लैप %1$d · %2$s</string>
@@ -785,9 +786,6 @@
     <string name="stopwatch_empty_title">अपने लैप दर्ज करें</string>
     <string name="stopwatch_empty_body">अपना समय हिस्सों में बाँटने और हर हिस्से में लगा समय देखने के लिए लैप दबाएँ।</string>
     <string name="stopwatch_average">औसत %1$s</string>
-    <string name="stopwatch_timing_for">समय नाप रहे हैं</string>
-    <string name="stopwatch_finish_title">यह सत्र सहेजें?</string>
-    <string name="stopwatch_logged_to">%1$s में सहेजा जाएगा</string>
     <string name="stopwatch_options">विकल्प</string>
     <string name="stopwatch_options_title">स्टॉपवॉच विकल्प</string>
     <string name="stopwatch_options_subtitle">अपने लैप की रफ़्तार तय करें, या उन्हें अपने-आप शुरू होने दें।</string>

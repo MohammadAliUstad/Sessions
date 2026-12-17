@@ -805,6 +805,7 @@
     <string name="stopwatch_title">Секундомер</string>
     <string name="home_mode_pomodoro">Помодоро</string>
     <string name="cd_home_mode">Режим главного экрана</string>
+    <string name="stopwatch_reset">Сброс</string>
     <string name="stopwatch_lap">Круг</string>
     <string name="stopwatch_lap_number">Круг %1$d</string>
     <string name="stopwatch_lap_timer">Круг %1$d · %2$s</string>
@@ -812,9 +813,6 @@
     <string name="stopwatch_empty_title">Отмечайте круги</string>
     <string name="stopwatch_empty_body">Нажимайте «Круг», чтобы делить время на отрезки и видеть длительность каждого.</string>
     <string name="stopwatch_average">В среднем %1$s</string>
-    <string name="stopwatch_timing_for">Засекаем</string>
-    <string name="stopwatch_finish_title">Сохранить эту сессию?</string>
-    <string name="stopwatch_logged_to">Будет записано в «%1$s»</string>
     <string name="stopwatch_options">Параметры</string>
     <string name="stopwatch_options_title">Параметры секундомера</string>
     <string name="stopwatch_options_subtitle">Задайте темп кругов или пусть они начинаются сами.</string>

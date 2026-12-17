@@ -763,6 +763,7 @@
     <string name="stopwatch_title">秒表</string>
     <string name="home_mode_pomodoro">番茄钟</string>
     <string name="cd_home_mode">主页模式</string>
+    <string name="stopwatch_reset">复位</string>
     <string name="stopwatch_lap">计次</string>
     <string name="stopwatch_lap_number">计次 %1$d</string>
     <string name="stopwatch_lap_timer">计次 %1$d · %2$s</string>
@@ -770,9 +771,6 @@
     <string name="stopwatch_empty_title">记录计次</string>
     <string name="stopwatch_empty_body">点按“计次”把时间分段，查看每段用时。</string>
     <string name="stopwatch_average">平均 %1$s</string>
-    <string name="stopwatch_timing_for">正在计时</string>
-    <string name="stopwatch_finish_title">保存这次计时？</string>
-    <string name="stopwatch_logged_to">将记录到 %1$s</string>
     <string name="stopwatch_options">选项</string>
     <string name="stopwatch_options_title">秒表选项</string>
     <string name="stopwatch_options_subtitle">为每次计次设定节奏，或让它自动开始。</string>

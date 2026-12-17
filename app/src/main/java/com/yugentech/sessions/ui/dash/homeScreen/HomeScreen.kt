@@ -41,7 +41,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import com.yugentech.sessions.stopwatch.HomeMode
-import com.yugentech.sessions.stopwatch.StopwatchState
 import com.yugentech.sessions.stopwatch.StopwatchViewModel
 import com.yugentech.sessions.templates.viewmodel.TemplateViewModel
 import com.yugentech.sessions.timer.state.TimerMode
@@ -55,7 +54,6 @@ import com.yugentech.sessions.ui.components.isCompactHeight
 import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.HomeModeMenu
 import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.StopwatchOptionsSheet
 import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.StopwatchActions
-import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.StopwatchFinishDialog
 import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.StopwatchHome
 import com.yugentech.sessions.theme.config.HomeLayout
 import com.yugentech.sessions.theme.viewmodel.ThemeViewModel
@@ -110,7 +108,6 @@ fun HomeScreen(
     val context = view.context
     val scrollState = rememberScrollState()
     var activeDialog by remember { mutableStateOf(ActiveDialog.None) }
-    var showStopwatchFinish by remember { mutableStateOf(false) }
     var showStopwatchOptions by remember { mutableStateOf(false) }
 
     LaunchedEffect(userId) {
@@ -175,7 +172,6 @@ fun HomeScreen(
                 )
 
                 val stopwatchActions = StopwatchActions(
-                    onTaskClick = { activeDialog = ActiveDialog.TaskSelection; gesture() },
                     // No haptic here: starting and pausing buzz through the alerts, as the timer's
                     // play button does (and following the vibration setting)
                     onToggle = { stopwatchViewModel.toggle() },
@@ -183,17 +179,11 @@ fun HomeScreen(
                         stopwatchViewModel.lap()
                         haptic.performHapticFeedback(HapticFeedbackType.Confirm)
                     },
-                    // Finishing a running stopwatch pauses (or ends) it, which buzzes through the
-                    // stop alert; only an already paused one needs the button's own
-                    onFinish = {
-                        if (!stopwatchState.isRunning) gesture()
-                        // Under a minute isn't logged (as with the timer), so there's nothing to ask
-                        if (stopwatchState.elapsedMs() < StopwatchState.MIN_LOGGED_MS) {
-                            stopwatchViewModel.discard()
-                        } else {
-                            stopwatchViewModel.pause()
-                            showStopwatchFinish = true
-                        }
+                    // Only once paused, so no stop alert fires: the button gives its own buzz.
+                    // Nothing is saved; the stopwatch stays out of the session history
+                    onReset = {
+                        gesture()
+                        stopwatchViewModel.reset()
                     },
                     // The same ambient sounds as the timer's, playing while the stopwatch runs
                     onSound = { activeDialog = ActiveDialog.Sound; gesture() },
@@ -224,7 +214,6 @@ fun HomeScreen(
                             layout = themeConfig.homeLayout,
                             state = stopwatchState,
                             settings = stopwatchSettings,
-                            task = config.sessionTask,
                             actions = stopwatchActions,
                             screenHeight = screenHeight
                         )
@@ -398,24 +387,6 @@ fun HomeScreen(
                 )
             }
 
-            if (showStopwatchFinish) {
-                val now = System.currentTimeMillis()
-                StopwatchFinishDialog(
-                    elapsedSeconds = (stopwatchState.elapsedMs(now) / 1000L).toInt(),
-                    laps = stopwatchState.lapsAtFinish(now),
-                    task = config.sessionTask,
-                    onSave = {
-                        stopwatchViewModel.finish(config.sessionTask)
-                        showStopwatchFinish = false
-                    },
-                    onDiscard = {
-                        stopwatchViewModel.discard()
-                        showStopwatchFinish = false
-                    },
-                    // Keeps the run, paused, to carry on with
-                    onDismiss = { showStopwatchFinish = false }
-                )
-            }
 
             if (showGoalReached) {
                 GoalReachedDialog(

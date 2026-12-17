@@ -37,7 +37,7 @@ data class StopwatchState(
 ) {
     val isRunning: Boolean get() = runningSince != null
 
-    /** Never started, or reset: nothing to show or save. */
+    /** Never started, or reset: nothing to show. */
     val isIdle: Boolean get() = !isRunning && accumulatedMs == 0L
 
     fun elapsedMs(now: Long = System.currentTimeMillis()): Long =
@@ -54,23 +54,11 @@ data class StopwatchState(
     fun currentLapMs(now: Long = System.currentTimeMillis()): Long =
         (elapsedMs(now) - (laps.lastOrNull() ?: 0L)).coerceAtLeast(0L)
 
-    /**
-     * Laps to report at the end: the finished ones, plus the last one if real time went into it
-     * (not a moment's gap between the final lap and Finish).
-     */
-    fun lapsAtFinish(now: Long = System.currentTimeMillis()): Int =
-        laps.size + if (currentLapMs(now) >= TAIL_COUNTS_MS) 1 else 0
-
     companion object {
-        /** Shorter than this isn't logged, as with a Pomodoro block. */
-        const val MIN_LOGGED_MS = 60_000L
-
         /** A lap needs a second at least, so a double tap doesn't make an empty lap. */
         const val MIN_LAP_MS = 1_000L
 
         /** Plenty for any real run, and a bound on auto-laps caught up after a long gap. */
         const val MAX_LAPS = 999
-
-        private const val TAIL_COUNTS_MS = 10_000L
     }
 }

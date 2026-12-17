@@ -8,8 +8,6 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.yugentech.sessions.sessions.model.Session
-import com.yugentech.sessions.sessions.repository.SessionsRepository
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -45,7 +43,6 @@ import java.io.IOException
  */
 class StopwatchRepository(
     private val dataStore: DataStore<Preferences>,
-    private val sessionsRepository: SessionsRepository,
     private val notifier: StopwatchNotifier,
     private val scope: CoroutineScope
 ) {
@@ -170,27 +167,8 @@ class StopwatchRepository(
         else s.copy(laps = s.laps + s.elapsedMs(now))
     }
 
-    fun discard(): Job = update { _, _ -> StopwatchState() }
-
-    /**
-     * Logs the run as one session under [task] (a minute or more, as with the timer), then
-     * resets. Returns at once; the save happens in the background.
-     */
-    fun finish(task: String): Job = scope.launch {
-        loaded.await()
-        mutex.withLock {
-            val seconds = (_state.value.elapsedMs() / 1000L).toInt()
-            if (seconds * 1000L >= StopwatchState.MIN_LOGGED_MS) {
-                val session = Session(
-                    duration = seconds,
-                    sessionTask = task.ifBlank { DEFAULT_TASK }
-                )
-                Timber.i("Saving stopwatch session: $session")
-                sessionsRepository.saveSession(session)
-            }
-            commit(StopwatchState())
-        }
-    }
+    /** Clears the run. Nothing is saved: the stopwatch stays out of the session history. */
+    fun reset(): Job = update { _, _ -> StopwatchState() }
 
     fun setHomeMode(mode: HomeMode): Job = scope.launch {
         try {
@@ -235,8 +213,4 @@ class StopwatchRepository(
     private fun String?.toLaps(): List<Long> =
         this?.split(',')?.mapNotNull { it.trim().toLongOrNull() }.orEmpty()
 
-    private companion object {
-        // The same name the timer logs an unnamed session under
-        const val DEFAULT_TASK = "Focus Session"
-    }
 }

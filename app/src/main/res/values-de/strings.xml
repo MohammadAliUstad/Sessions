@@ -778,6 +778,7 @@
     <string name="stopwatch_title">Stoppuhr</string>
     <string name="home_mode_pomodoro">Pomodoro</string>
     <string name="cd_home_mode">Startmodus</string>
+    <string name="stopwatch_reset">Zurücksetzen</string>
     <string name="stopwatch_lap">Runde</string>
     <string name="stopwatch_lap_number">Runde %1$d</string>
     <string name="stopwatch_lap_timer">Runde %1$d · %2$s</string>
@@ -785,9 +786,6 @@
     <string name="stopwatch_empty_title">Runden markieren</string>
     <string name="stopwatch_empty_body">Tippe auf Runde, um deine Zeit in Abschnitte zu teilen und zu sehen, wie lange jeder gedauert hat.</string>
     <string name="stopwatch_average">Ø %1$s</string>
-    <string name="stopwatch_timing_for">Gestoppt für</string>
-    <string name="stopwatch_finish_title">Diese Sitzung speichern?</string>
-    <string name="stopwatch_logged_to">Wird unter %1$s gespeichert</string>
     <string name="stopwatch_options">Optionen</string>
     <string name="stopwatch_options_title">Stoppuhr-Optionen</string>
     <string name="stopwatch_options_subtitle">Gib deinen Runden ein Tempo vor oder lass sie von selbst starten.</string>

@@ -8,11 +8,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.GraphicEq
+import androidx.compose.material.icons.outlined.RestartAlt
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupDefaults
@@ -42,8 +42,8 @@ import com.yugentech.sessions.ui.dash.homeScreen.components.bottomRow.AnimatedPl
 
 /**
  * The stopwatch's three buttons, built like the timer's control bar so the two feel the same.
- * Before a run: Sound, play, Options (as the timer has Sound, play, Sets). Once started: Finish,
- * play / pause, and Lap on the right, under the thumb, while it runs.
+ * Before a run: Sound, play, Options (as the timer has Sound, play, Sets). Once started: Reset
+ * (once paused, as on any stopwatch), play / pause, and Lap on the right, under the thumb.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -52,15 +52,17 @@ fun StopwatchControlBar(
     hasStarted: Boolean,
     onToggle: () -> Unit,
     onLap: () -> Unit,
-    onFinish: () -> Unit,
+    onReset: () -> Unit,
     onSound: () -> Unit,
     onOptions: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val interactionSources = remember { List(3) { MutableInteractionSource() } }
-    val leftLabel = if (hasStarted) stringResource(R.string.action_finish) else stringResource(R.string.action_sound)
-    val leftIcon = if (hasStarted) Icons.Filled.Check else Icons.Outlined.GraphicEq
-    val onLeft = if (hasStarted) onFinish else onSound
+    val leftLabel = if (hasStarted) stringResource(R.string.stopwatch_reset) else stringResource(R.string.action_sound)
+    val leftIcon = if (hasStarted) Icons.Outlined.RestartAlt else Icons.Outlined.GraphicEq
+    val onLeft = if (hasStarted) onReset else onSound
+    // Reset waits for a pause, so a running stopwatch can't be cleared by a stray tap
+    val leftEnabled = !isRunning
     val rightLabel = if (hasStarted) stringResource(R.string.stopwatch_lap) else stringResource(R.string.stopwatch_options)
     val rightIcon = if (hasStarted) Icons.Outlined.Flag else Icons.Outlined.Tune
     val onRight = if (hasStarted) onLap else onOptions
@@ -93,6 +95,7 @@ fun StopwatchControlBar(
                 {
                     FilledTonalIconButton(
                         onClick = onLeft,
+                        enabled = leftEnabled,
                         colors = sideColors,
                         shapes = IconButtonDefaults.shapes(),
                         interactionSource = interactionSources[0],
@@ -107,6 +110,7 @@ fun StopwatchControlBar(
                     DropdownMenuItem(
                         leadingIcon = { Icon(leftIcon, contentDescription = null) },
                         text = { Text(leftLabel) },
+                        enabled = leftEnabled,
                         onClick = {
                             onLeft()
                             state.dismiss()

@@ -38,11 +38,7 @@ class StopwatchViewModel(
         repository.lap()
     }
 
-    fun discard() {
-        repository.discard()
-    }
-
-    fun finish(task: String) {
-        repository.finish(task)
+    fun reset() {
+        repository.reset()
     }
 }

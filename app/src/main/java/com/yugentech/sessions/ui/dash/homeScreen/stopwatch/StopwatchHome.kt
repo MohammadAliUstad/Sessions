@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -19,9 +18,6 @@ import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
@@ -40,23 +36,21 @@ import com.yugentech.sessions.ui.components.isLargeScreen
 import com.yugentech.sessions.ui.dash.homeScreen.layouts.shared.HomeColumnMaxWidth
 import com.yugentech.sessions.ui.dash.homeScreen.layouts.shared.HomeLandscapeSplit
 import com.yugentech.sessions.ui.dash.homeScreen.layouts.shared.minusDialMargin
-import com.yugentech.sessions.ui.dash.homeScreen.layouts.shared.taskTapArea
 import com.yugentech.sessions.ui.dash.homeScreen.layouts.shared.uprightDialSize
 
 /** What the stopwatch's Home can ask for; HomeScreen decides what each one does. */
 class StopwatchActions(
-    val onTaskClick: () -> Unit,
     val onToggle: () -> Unit,
     val onLap: () -> Unit,
-    val onFinish: () -> Unit,
+    val onReset: () -> Unit,
     val onSound: () -> Unit,
     val onOptions: () -> Unit
 )
 
 /**
- * Home in stopwatch mode: the task it logs to, the dial counting
+ * Home in stopwatch mode: the dial counting
  * up, the laps so far, and the buttons. It takes the chosen layout's dial so it feels part
- * of the same app. In landscape the task and dial take the left half, the laps and buttons the
+ * of the same app. In landscape the dial takes the left half, the laps and buttons the
  * right, as the timer's do.
  */
 @Composable
@@ -64,7 +58,6 @@ fun StopwatchHome(
     layout: HomeLayout,
     state: StopwatchState,
     settings: StopwatchSettings,
-    task: String,
     actions: StopwatchActions,
     screenHeight: Dp
 ) {
@@ -114,7 +107,6 @@ fun StopwatchHome(
         else -> stringResource(R.string.onboarding_focus_idle)
     }
 
-    val header = @Composable { StopwatchHeader(task, actions.onTaskClick) }
     val dial = @Composable { size: Dp ->
         StopwatchDial(
             seconds = seconds,
@@ -142,7 +134,7 @@ fun StopwatchHome(
             hasStarted = !state.isIdle,
             onToggle = actions.onToggle,
             onLap = actions.onLap,
-            onFinish = actions.onFinish,
+            onReset = actions.onReset,
             onSound = actions.onSound,
             onOptions = actions.onOptions
         )
@@ -152,7 +144,8 @@ fun StopwatchHome(
         val margin = MaterialTheme.spacing.m
         HomeLandscapeSplit(
             screenHeight = screenHeight,
-            top = header,
+            // No task above the dial: the stopwatch isn't logged, so there's nothing to name
+            top = {},
             // Studio's face has no margin of its own; the rings do
             dial = { size -> dial(if (layout == HomeLayout.STUDIO) size else size.minusDialMargin(margin)) }
         ) {
@@ -184,40 +177,9 @@ fun StopwatchHome(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceEvenly
         ) {
-            header()
             dial(dialSize)
             laps(LapsCardHeight)
             controls()
         }
-    }
-}
-
-/** The task the run logs to; tap to change it, any time, as on the timer. */
-@Composable
-private fun StopwatchHeader(task: String, onTaskClick: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .padding(horizontal = 24.dp - 12.dp)
-            .taskTapArea(enabled = true, onClick = onTaskClick),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = stringResource(R.string.stopwatch_timing_for),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Text(
-            text = task.ifBlank { stringResource(R.string.task_placeholder_enter) },
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = if (task.isBlank()) FontWeight.Normal else FontWeight.SemiBold,
-            color = if (task.isBlank()) {
-                MaterialTheme.colorScheme.onSurfaceVariant
-            } else {
-                MaterialTheme.colorScheme.onSurface
-            },
-            textAlign = TextAlign.Center,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
     }
 }

@@ -52,7 +52,6 @@ val timerModule = module {
     single {
         StopwatchRepository(
             dataStore = get(named("timer")),
-            sessionsRepository = get(),
             notifier = StopwatchNotifier(androidContext(), get()),
             scope = get(named("timerScope"))
         )

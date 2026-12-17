@@ -793,6 +793,7 @@
     <string name="stopwatch_title">Chronomètre</string>
     <string name="home_mode_pomodoro">Pomodoro</string>
     <string name="cd_home_mode">Mode d’accueil</string>
+    <string name="stopwatch_reset">Réinitialiser</string>
     <string name="stopwatch_lap">Tour</string>
     <string name="stopwatch_lap_number">Tour %1$d</string>
     <string name="stopwatch_lap_timer">Tour %1$d · %2$s</string>
@@ -800,9 +801,6 @@
     <string name="stopwatch_empty_title">Marquez vos tours</string>
     <string name="stopwatch_empty_body">Touchez Tour pour découper votre temps et voir la durée de chaque partie.</string>
     <string name="stopwatch_average">Moy. %1$s</string>
-    <string name="stopwatch_timing_for">Chronométrage</string>
-    <string name="stopwatch_finish_title">Enregistrer cette session ?</string>
-    <string name="stopwatch_logged_to">Enregistré dans %1$s</string>
     <string name="stopwatch_options">Options</string>
     <string name="stopwatch_options_title">Options du chronomètre</string>
     <string name="stopwatch_options_subtitle">Rythmez vos tours, ou laissez-les démarrer d’eux-mêmes.</string>

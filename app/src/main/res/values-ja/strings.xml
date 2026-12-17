@@ -763,6 +763,7 @@
     <string name="stopwatch_title">ストップウォッチ</string>
     <string name="home_mode_pomodoro">ポモドーロ</string>
     <string name="cd_home_mode">ホームのモード</string>
+    <string name="stopwatch_reset">リセット</string>
     <string name="stopwatch_lap">ラップ</string>
     <string name="stopwatch_lap_number">ラップ %1$d</string>
     <string name="stopwatch_lap_timer">ラップ %1$d · %2$s</string>
@@ -770,9 +771,6 @@
     <string name="stopwatch_empty_title">ラップを記録</string>
     <string name="stopwatch_empty_body">ラップをタップすると時間を区切り、それぞれにかかった時間がわかります。</string>
     <string name="stopwatch_average">平均 %1$s</string>
-    <string name="stopwatch_timing_for">計測中</string>
-    <string name="stopwatch_finish_title">このセッションを保存しますか?</string>
-    <string name="stopwatch_logged_to">%1$s に記録されます</string>
     <string name="stopwatch_options">オプション</string>
     <string name="stopwatch_options_title">ストップウォッチのオプション</string>
     <string name="stopwatch_options_subtitle">ラップのペースを決めたり、自動で始まるようにしたりできます。</string>
