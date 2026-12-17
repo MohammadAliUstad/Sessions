@@ -136,7 +136,7 @@ fun HomeScreen(
                     sessionActive = if (stopwatchMode) !stopwatchState.isIdle else !timerState.isIdle,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(maxHeight * 0.45f)
+                        .height(maxHeight * 0.34f)
                 )
             }
 
