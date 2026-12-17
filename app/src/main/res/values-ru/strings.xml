@@ -804,21 +804,21 @@
     <!-- Stopwatch -->
     <string name="stopwatch_title">Секундомер</string>
     <string name="home_mode_pomodoro">Помодоро</string>
+    <string name="cd_home_mode">Режим главного экрана</string>
     <string name="stopwatch_lap">Круг</string>
-    <string name="stopwatch_question">Вопрос %1$d</string>
-    <string name="stopwatch_question_short">В%1$d</string>
-    <string name="stopwatch_question_timer">Вопрос %1$d · %2$s</string>
+    <string name="stopwatch_lap_number">Круг %1$d</string>
+    <string name="stopwatch_lap_timer">Круг %1$d · %2$s</string>
     <string name="stopwatch_paused_at">Пауза на %1$s</string>
-    <string name="stopwatch_empty_title">Засекайте каждый вопрос</string>
-    <string name="stopwatch_empty_body">Нажимайте «Круг» после каждого вопроса, чтобы видеть, сколько он занял.</string>
+    <string name="stopwatch_empty_title">Отмечайте круги</string>
+    <string name="stopwatch_empty_body">Нажимайте «Круг», чтобы делить время на отрезки и видеть длительность каждого.</string>
     <string name="stopwatch_average">В среднем %1$s</string>
     <string name="stopwatch_timing_for">Засекаем</string>
-    <string name="stopwatch_finish_title">Сохранить эту тренировку?</string>
+    <string name="stopwatch_finish_title">Сохранить эту сессию?</string>
     <string name="stopwatch_logged_to">Будет записано в «%1$s»</string>
-    <plurals name="stopwatch_questions">
-        <item quantity="one">%d вопрос</item>
-        <item quantity="few">%d вопроса</item>
-        <item quantity="many">%d вопросов</item>
-        <item quantity="other">%d вопроса</item>
+    <plurals name="stopwatch_laps">
+        <item quantity="one">%d круг</item>
+        <item quantity="few">%d круга</item>
+        <item quantity="many">%d кругов</item>
+        <item quantity="other">%d круга</item>
     </plurals>
 </resources>

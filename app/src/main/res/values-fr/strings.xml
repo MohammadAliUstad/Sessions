@@ -792,19 +792,19 @@
     <!-- Stopwatch -->
     <string name="stopwatch_title">Chronomètre</string>
     <string name="home_mode_pomodoro">Pomodoro</string>
+    <string name="cd_home_mode">Mode d’accueil</string>
     <string name="stopwatch_lap">Tour</string>
-    <string name="stopwatch_question">Question %1$d</string>
-    <string name="stopwatch_question_short">Q%1$d</string>
-    <string name="stopwatch_question_timer">Question %1$d · %2$s</string>
+    <string name="stopwatch_lap_number">Tour %1$d</string>
+    <string name="stopwatch_lap_timer">Tour %1$d · %2$s</string>
     <string name="stopwatch_paused_at">En pause à %1$s</string>
-    <string name="stopwatch_empty_title">Chronométrez chaque question</string>
-    <string name="stopwatch_empty_body">Touchez Tour après chaque question pour voir le temps passé.</string>
+    <string name="stopwatch_empty_title">Marquez vos tours</string>
+    <string name="stopwatch_empty_body">Touchez Tour pour découper votre temps et voir la durée de chaque partie.</string>
     <string name="stopwatch_average">Moy. %1$s</string>
     <string name="stopwatch_timing_for">Chronométrage</string>
-    <string name="stopwatch_finish_title">Enregistrer cet entraînement ?</string>
+    <string name="stopwatch_finish_title">Enregistrer cette session ?</string>
     <string name="stopwatch_logged_to">Enregistré dans %1$s</string>
-    <plurals name="stopwatch_questions">
-        <item quantity="one">%d question</item>
-        <item quantity="other">%d questions</item>
+    <plurals name="stopwatch_laps">
+        <item quantity="one">%d tour</item>
+        <item quantity="other">%d tours</item>
     </plurals>
 </resources>

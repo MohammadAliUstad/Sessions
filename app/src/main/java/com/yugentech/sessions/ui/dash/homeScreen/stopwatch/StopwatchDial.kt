@@ -46,7 +46,7 @@ import com.yugentech.sessions.utils.clockTextScale
 /**
  * The stopwatch in the chosen layout's own dial: Classic's and Refined's wavy ring, or Studio's
  * watch face. The ring sweeps once a minute, the time counts up with rolling digits, and a quiet
- * line underneath says which question is being timed (or that it's paused). A soft glow breathes
+ * line underneath says which lap is running (or that it's paused). A soft glow breathes
  * behind it while it runs, as it does for the timer.
  *
  * [minuteProgress] is read only while drawing, so the sweep moves every frame without the dial

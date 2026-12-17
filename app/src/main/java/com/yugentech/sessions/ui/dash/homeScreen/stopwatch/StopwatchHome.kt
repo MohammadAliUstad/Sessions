@@ -48,8 +48,8 @@ class StopwatchActions(
 )
 
 /**
- * Home in stopwatch mode, for timing single questions: the task it logs to, the dial counting
- * up, the questions so far, and the buttons. It takes the chosen layout's dial so it feels part
+ * Home in stopwatch mode: the task it logs to, the dial counting
+ * up, the laps so far, and the buttons. It takes the chosen layout's dial so it feels part
  * of the same app. In landscape the task and dial take the left half, the laps and buttons the
  * right, as the timer's do.
  */
@@ -79,7 +79,7 @@ fun StopwatchHome(
     val minuteProgress = remember(state) { { (elapsedMs % 60_000L) / 60_000f } }
 
     val status = when {
-        state.isRunning -> stringResource(R.string.stopwatch_question, state.currentQuestion)
+        state.isRunning -> stringResource(R.string.stopwatch_lap_number, state.currentLap)
         !state.isIdle -> stringResource(R.string.timer_paused)
         else -> stringResource(R.string.onboarding_focus_idle)
     }
@@ -98,7 +98,7 @@ fun StopwatchHome(
     val laps = @Composable { height: Dp ->
         StopwatchLaps(
             lapDurationsMs = state.lapDurations,
-            currentQuestion = state.currentQuestion,
+            currentLap = state.currentLap,
             currentLapSeconds = lapSeconds,
             hasStarted = !state.isIdle,
             height = height,

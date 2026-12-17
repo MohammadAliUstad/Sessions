@@ -1,5 +1,7 @@
 package com.yugentech.sessions.ui.dash.mainScreen
 
+import com.yugentech.sessions.stopwatch.StopwatchViewModel
+import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.HomeModeMenu
 import com.yugentech.sessions.ui.components.isCompactHeight
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
@@ -102,8 +104,13 @@ fun MainScreen(
     val haptic = LocalHapticFeedback.current
 
     val timerState by timerViewModel.timerState.collectAsStateWithLifecycle()
+    // Home's mode, chosen from the top bar's three-dot menu; switching waits while either runs
+    val stopwatchViewModel: StopwatchViewModel = koinViewModel()
+    val homeMode by stopwatchViewModel.homeMode.collectAsStateWithLifecycle()
+    val stopwatchState by stopwatchViewModel.state.collectAsStateWithLifecycle()
     val alertsConfiguration by alertsViewModel.alertConfigurations.collectAsStateWithLifecycle()
-    val shouldKeepScreenOn = alertsConfiguration.keepScreenOn && !timerState.isIdle
+    // The stopwatch keeps the screen on too, as the timer does
+    val shouldKeepScreenOn = alertsConfiguration.keepScreenOn && (!timerState.isIdle || stopwatchState.isRunning)
 
     DisposableEffect(view, shouldKeepScreenOn) {
         view.keepScreenOn = shouldKeepScreenOn
@@ -216,7 +223,14 @@ fun MainScreen(
                     currentScreen = currentScreen,
                     profileViewModel = profileViewModel,
                     onDeleteAllSessions = { showDeleteAllDialog = true },
-                    scrollBehavior = scrollBehavior
+                    scrollBehavior = scrollBehavior,
+                    homeMenu = {
+                        HomeModeMenu(
+                            mode = homeMode,
+                            available = timerState.isIdle && stopwatchState.isIdle,
+                            onChange = stopwatchViewModel::setHomeMode
+                        )
+                    }
                 )
             }
         },

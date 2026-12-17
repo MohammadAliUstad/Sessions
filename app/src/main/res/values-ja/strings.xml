@@ -762,18 +762,18 @@
     <!-- Stopwatch -->
     <string name="stopwatch_title">ストップウォッチ</string>
     <string name="home_mode_pomodoro">ポモドーロ</string>
+    <string name="cd_home_mode">ホームのモード</string>
     <string name="stopwatch_lap">ラップ</string>
-    <string name="stopwatch_question">問題 %1$d</string>
-    <string name="stopwatch_question_short">問%1$d</string>
-    <string name="stopwatch_question_timer">問題 %1$d · %2$s</string>
+    <string name="stopwatch_lap_number">ラップ %1$d</string>
+    <string name="stopwatch_lap_timer">ラップ %1$d · %2$s</string>
     <string name="stopwatch_paused_at">%1$s で一時停止</string>
-    <string name="stopwatch_empty_title">1問ずつ時間を計る</string>
-    <string name="stopwatch_empty_body">1問解き終えるたびにラップをタップすると、かかった時間がわかります。</string>
+    <string name="stopwatch_empty_title">ラップを記録</string>
+    <string name="stopwatch_empty_body">ラップをタップすると時間を区切り、それぞれにかかった時間がわかります。</string>
     <string name="stopwatch_average">平均 %1$s</string>
     <string name="stopwatch_timing_for">計測中</string>
-    <string name="stopwatch_finish_title">この練習を保存しますか?</string>
+    <string name="stopwatch_finish_title">このセッションを保存しますか?</string>
     <string name="stopwatch_logged_to">%1$s に記録されます</string>
-    <plurals name="stopwatch_questions">
-        <item quantity="other">%d 問</item>
+    <plurals name="stopwatch_laps">
+        <item quantity="other">%d ラップ</item>
     </plurals>
 </resources>

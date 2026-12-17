@@ -54,7 +54,7 @@ class StopwatchNotifier(
                 .setShowWhen(true)
                 // The chronometer counts from here, so it shows the run's elapsed time
                 .setWhen(now - state.elapsedMs(now))
-                .setContentText(text.getString(R.string.stopwatch_question, state.currentQuestion))
+                .setContentText(text.getString(R.string.stopwatch_lap_number, state.currentLap))
                 .addAction(0, text.getString(R.string.action_pause), actionIntent(StopwatchActionReceiver.ACTION_TOGGLE))
                 .addAction(0, text.getString(R.string.stopwatch_lap), actionIntent(StopwatchActionReceiver.ACTION_LAP))
         } else {

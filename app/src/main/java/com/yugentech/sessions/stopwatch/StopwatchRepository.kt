@@ -82,7 +82,7 @@ class StopwatchRepository(
 
     fun toggle(): Job = update { s, now -> if (s.isRunning) s.paused(now) else s.copy(runningSince = now) }
 
-    /** Closes the current question; only while running, and not twice within a second. */
+    /** Closes the current lap; only while running, and not twice within a second. */
     fun lap(): Job = update { s, now ->
         if (!s.isRunning || s.currentLapMs(now) < StopwatchState.MIN_LAP_MS) s
         else s.copy(laps = s.laps + s.elapsedMs(now))

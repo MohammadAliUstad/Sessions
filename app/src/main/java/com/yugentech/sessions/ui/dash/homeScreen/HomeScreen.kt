@@ -38,8 +38,14 @@ import com.yugentech.sessions.stopwatch.StopwatchState
 import com.yugentech.sessions.stopwatch.StopwatchViewModel
 import com.yugentech.sessions.templates.viewmodel.TemplateViewModel
 import com.yugentech.sessions.timer.state.TimerMode
-import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.HomeModeSwitch
-import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.HomeModeSwitchHeight
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.ui.unit.dp
+import com.yugentech.sessions.ui.components.isCompactHeight
+import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.HomeModeMenu
 import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.StopwatchActions
 import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.StopwatchFinishDialog
 import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.StopwatchHome
@@ -112,8 +118,7 @@ fun HomeScreen(
             val inset = topBarInset
             val bottomInset = bottomBarInset
             // The space between the top bar and the floating nav dock
-            // ...less the Pomodoro / Stopwatch switch, which always keeps its place at the top
-            val screenHeight = maxHeight - inset - bottomInset - HomeModeSwitchHeight
+            val screenHeight = maxHeight - inset - bottomInset
 
             // The newer layouts get a living glow across the top, up under the bar; Classic stays as it was
             if (themeConfig.homeLayout != HomeLayout.CLASSIC && themeConfig.showHomeGradient) {
@@ -157,16 +162,6 @@ fun HomeScreen(
                     onDiscard = { timerViewModel.stopAndDiscardSession() },
                     onFinish = { timerViewModel.stopAndSaveSession() },
                     onSkip = { timerViewModel.skipToNextMode() }
-                )
-
-                // Offered only while neither the timer nor the stopwatch is going
-                HomeModeSwitch(
-                    mode = homeMode,
-                    available = timerState.isIdle && stopwatchState.isIdle,
-                    onChange = { mode ->
-                        stopwatchViewModel.setHomeMode(mode)
-                        gesture()
-                    }
                 )
 
                 val stopwatchActions = StopwatchActions(
@@ -350,11 +345,24 @@ fun HomeScreen(
 
             }
 
+            // A phone on its side has no top bar on Home, so the mode menu sits in the corner
+            if (isCompactHeight()) {
+                HomeModeMenu(
+                    mode = homeMode,
+                    available = timerState.isIdle && stopwatchState.isIdle,
+                    onChange = stopwatchViewModel::setHomeMode,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.End))
+                        .padding(4.dp)
+                )
+            }
+
             if (showStopwatchFinish) {
                 val now = System.currentTimeMillis()
                 StopwatchFinishDialog(
                     elapsedSeconds = (stopwatchState.elapsedMs(now) / 1000L).toInt(),
-                    questions = stopwatchState.questionsAtFinish(now),
+                    laps = stopwatchState.lapsAtFinish(now),
                     task = config.sessionTask,
                     onSave = {
                         stopwatchViewModel.finish(config.sessionTask)

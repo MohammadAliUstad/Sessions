@@ -40,18 +40,18 @@ import com.yugentech.sessions.R
 import com.yugentech.sessions.utils.formatClock
 import kotlin.math.abs
 
-/** The laps card's usual height: fixed, so nothing around it moves as questions are added. */
+/** The laps card's usual height: fixed, so nothing around it moves as laps are added. */
 val LapsCardHeight = 184.dp
 
 /**
- * One row per question, newest on top: the one being timed now (counting live, in the accent),
+ * One row per lap, newest on top: the one being timed now (counting live, in the accent),
  * then each finished one with how it compares to the average: quicker in the tertiary tone,
  * slower in a muted one. Before the first lap, a short hint at how laps work.
  */
 @Composable
 fun StopwatchLaps(
     lapDurationsMs: List<Long>,
-    currentQuestion: Int,
+    currentLap: Int,
     currentLapSeconds: Int,
     hasStarted: Boolean,
     modifier: Modifier = Modifier,
@@ -72,7 +72,7 @@ fun StopwatchLaps(
             if (empty) {
                 EmptyLaps(hasStarted, currentLapSeconds)
             } else {
-                LapList(lapDurationsMs, currentQuestion, currentLapSeconds)
+                LapList(lapDurationsMs, currentLap, currentLapSeconds)
             }
         }
     }
@@ -96,7 +96,7 @@ private fun EmptyLaps(hasStarted: Boolean, currentLapSeconds: Int) {
         Spacer(Modifier.height(10.dp))
         Text(
             text = if (hasStarted) {
-                stringResource(R.string.stopwatch_question_timer, 1, formatClock(currentLapSeconds))
+                stringResource(R.string.stopwatch_lap_timer, 1, formatClock(currentLapSeconds))
             } else {
                 stringResource(R.string.stopwatch_empty_title)
             },
@@ -116,12 +116,12 @@ private fun EmptyLaps(hasStarted: Boolean, currentLapSeconds: Int) {
 }
 
 @Composable
-private fun LapList(lapDurationsMs: List<Long>, currentQuestion: Int, currentLapSeconds: Int) {
+private fun LapList(lapDurationsMs: List<Long>, currentLap: Int, currentLapSeconds: Int) {
     val average = lapDurationsMs.average().toLong()
     Column(modifier = Modifier.padding(top = 16.dp, start = 20.dp, end = 20.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = pluralStringResource(R.plurals.stopwatch_questions, lapDurationsMs.size, lapDurationsMs.size),
+                text = pluralStringResource(R.plurals.stopwatch_laps, lapDurationsMs.size, lapDurationsMs.size),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -136,12 +136,12 @@ private fun LapList(lapDurationsMs: List<Long>, currentQuestion: Int, currentLap
         Spacer(Modifier.height(8.dp))
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
 
-        // Newest first: the live question, then the finished ones from the latest back
+        // Newest first: the live lap, then the finished ones from the latest back
         val finished = lapDurationsMs.mapIndexed { index, ms -> index + 1 to ms }.asReversed()
         LazyColumn(modifier = Modifier.fillMaxWidth()) {
             item(key = "current") {
                 LapRow(
-                    label = stringResource(R.string.stopwatch_question_short, currentQuestion),
+                    label = stringResource(R.string.stopwatch_lap_number, currentLap),
                     time = formatClock(currentLapSeconds),
                     delta = null,
                     deltaColor = Color.Unspecified,
@@ -153,7 +153,7 @@ private fun LapList(lapDurationsMs: List<Long>, currentQuestion: Int, currentLap
                 // Only once there's an average to speak of, and a real difference from it
                 val showDelta = lapDurationsMs.size >= 2 && diffSeconds != 0
                 LapRow(
-                    label = stringResource(R.string.stopwatch_question_short, number),
+                    label = stringResource(R.string.stopwatch_lap_number, number),
                     time = formatClock((ms / 1000L).toInt()),
                     delta = if (showDelta) {
                         (if (diffSeconds < 0) "−" else "+") + formatClock(abs(diffSeconds))
@@ -185,7 +185,7 @@ private fun LapRow(label: String, time: String, delta: String?, deltaColor: Colo
             style = MaterialTheme.typography.bodyLarge,
             fontWeight = if (live) FontWeight.SemiBold else FontWeight.Normal,
             color = if (live) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.width(56.dp)
+            modifier = Modifier.width(76.dp)
         )
         Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
             if (delta != null) {

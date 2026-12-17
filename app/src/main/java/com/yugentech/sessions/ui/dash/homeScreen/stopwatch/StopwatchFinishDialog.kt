@@ -35,14 +35,14 @@ import com.yugentech.sessions.ui.components.dialogWidth
 import com.yugentech.sessions.utils.formatClock
 
 /**
- * The end of a stopwatch run: its time, how many questions, and the task it logs to, with Save
+ * The end of a stopwatch run: its time, how many laps, and the task it logs to, with Save
  * and Discard. Tapping outside keeps the run (paused), to carry on with.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StopwatchFinishDialog(
     elapsedSeconds: Int,
-    questions: Int,
+    laps: Int,
     task: String,
     onSave: () -> Unit,
     onDiscard: () -> Unit,
@@ -83,9 +83,9 @@ fun StopwatchFinishDialog(
                         style = MaterialTheme.typography.displaySmall.copy(fontFeatureSettings = "tnum"),
                         color = MaterialTheme.colorScheme.primary
                     )
-                    if (questions > 0) {
+                    if (laps > 0) {
                         Text(
-                            text = pluralStringResource(R.plurals.stopwatch_questions, questions, questions),
+                            text = pluralStringResource(R.plurals.stopwatch_laps, laps, laps),
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )

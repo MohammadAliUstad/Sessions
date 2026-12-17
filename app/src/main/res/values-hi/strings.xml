@@ -777,19 +777,19 @@
     <!-- Stopwatch -->
     <string name="stopwatch_title">स्टॉपवॉच</string>
     <string name="home_mode_pomodoro">पोमोडोरो</string>
+    <string name="cd_home_mode">होम मोड</string>
     <string name="stopwatch_lap">लैप</string>
-    <string name="stopwatch_question">प्रश्न %1$d</string>
-    <string name="stopwatch_question_short">प्र%1$d</string>
-    <string name="stopwatch_question_timer">प्रश्न %1$d · %2$s</string>
+    <string name="stopwatch_lap_number">लैप %1$d</string>
+    <string name="stopwatch_lap_timer">लैप %1$d · %2$s</string>
     <string name="stopwatch_paused_at">%1$s पर रुका</string>
-    <string name="stopwatch_empty_title">हर प्रश्न का समय नापें</string>
-    <string name="stopwatch_empty_body">हर प्रश्न पूरा होने पर लैप दबाएँ, ताकि पता चले कितना समय लगा।</string>
+    <string name="stopwatch_empty_title">अपने लैप दर्ज करें</string>
+    <string name="stopwatch_empty_body">अपना समय हिस्सों में बाँटने और हर हिस्से में लगा समय देखने के लिए लैप दबाएँ।</string>
     <string name="stopwatch_average">औसत %1$s</string>
     <string name="stopwatch_timing_for">समय नाप रहे हैं</string>
-    <string name="stopwatch_finish_title">यह अभ्यास सहेजें?</string>
+    <string name="stopwatch_finish_title">यह सत्र सहेजें?</string>
     <string name="stopwatch_logged_to">%1$s में सहेजा जाएगा</string>
-    <plurals name="stopwatch_questions">
-        <item quantity="one">%d प्रश्न</item>
-        <item quantity="other">%d प्रश्न</item>
+    <plurals name="stopwatch_laps">
+        <item quantity="one">%d लैप</item>
+        <item quantity="other">%d लैप</item>
     </plurals>
 </resources>

@@ -792,19 +792,19 @@
     <!-- Stopwatch -->
     <string name="stopwatch_title">Cronômetro</string>
     <string name="home_mode_pomodoro">Pomodoro</string>
+    <string name="cd_home_mode">Modo da tela inicial</string>
     <string name="stopwatch_lap">Volta</string>
-    <string name="stopwatch_question">Questão %1$d</string>
-    <string name="stopwatch_question_short">Q%1$d</string>
-    <string name="stopwatch_question_timer">Questão %1$d · %2$s</string>
+    <string name="stopwatch_lap_number">Volta %1$d</string>
+    <string name="stopwatch_lap_timer">Volta %1$d · %2$s</string>
     <string name="stopwatch_paused_at">Pausado em %1$s</string>
-    <string name="stopwatch_empty_title">Cronometre cada questão</string>
-    <string name="stopwatch_empty_body">Toque em Volta ao terminar cada uma para ver quanto tempo levou.</string>
+    <string name="stopwatch_empty_title">Marque suas voltas</string>
+    <string name="stopwatch_empty_body">Toque em Volta para dividir seu tempo em partes e ver quanto durou cada uma.</string>
     <string name="stopwatch_average">Média %1$s</string>
     <string name="stopwatch_timing_for">Cronometrando</string>
-    <string name="stopwatch_finish_title">Salvar esta prática?</string>
+    <string name="stopwatch_finish_title">Salvar esta sessão?</string>
     <string name="stopwatch_logged_to">Será salvo em %1$s</string>
-    <plurals name="stopwatch_questions">
-        <item quantity="one">%d questão</item>
-        <item quantity="other">%d questões</item>
+    <plurals name="stopwatch_laps">
+        <item quantity="one">%d volta</item>
+        <item quantity="other">%d voltas</item>
     </plurals>
 </resources>

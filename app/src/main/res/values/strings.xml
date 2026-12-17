@@ -950,19 +950,19 @@
     <!-- Stopwatch -->
     <string name="stopwatch_title">Stopwatch</string>
     <string name="home_mode_pomodoro">Pomodoro</string>
+    <string name="cd_home_mode">Home mode</string>
     <string name="stopwatch_lap">Lap</string>
-    <string name="stopwatch_question">Question %1$d</string>
-    <string name="stopwatch_question_short">Q%1$d</string>
-    <string name="stopwatch_question_timer">Question %1$d · %2$s</string>
+    <string name="stopwatch_lap_number">Lap %1$d</string>
+    <string name="stopwatch_lap_timer">Lap %1$d · %2$s</string>
     <string name="stopwatch_paused_at">Paused at %1$s</string>
-    <string name="stopwatch_empty_title">Time each question</string>
-    <string name="stopwatch_empty_body">Tap Lap as you finish each one to see how long it took.</string>
+    <string name="stopwatch_empty_title">Mark your laps</string>
+    <string name="stopwatch_empty_body">Tap Lap to split your time into parts and see how long each one took.</string>
     <string name="stopwatch_average">Avg %1$s</string>
     <string name="stopwatch_timing_for">Timing</string>
-    <string name="stopwatch_finish_title">Save this practice?</string>
+    <string name="stopwatch_finish_title">Save this session?</string>
     <string name="stopwatch_logged_to">Logged to %1$s</string>
-    <plurals name="stopwatch_questions">
-        <item quantity="one">%d question</item>
-        <item quantity="other">%d questions</item>
+    <plurals name="stopwatch_laps">
+        <item quantity="one">%d lap</item>
+        <item quantity="other">%d laps</item>
     </plurals>
 </resources>
