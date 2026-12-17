@@ -1,5 +1,9 @@
 package com.yugentech.sessions.ui.dash.homeScreen.layouts.refined
 
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.unit.sp
+import com.yugentech.sessions.ui.dash.homeScreen.layouts.shared.HomeColumnMaxWidth
+import com.yugentech.sessions.ui.dash.homeScreen.layouts.shared.uprightDialSize
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -43,13 +47,15 @@ fun RefinedHome(ui: HomeUi, actions: HomeActions, screenHeight: Dp) {
 
     Column(
         modifier = Modifier
+            // A phone's width at most, centred, so a tablet doesn't stretch the cards and buttons
+            .widthIn(max = HomeColumnMaxWidth)
             .fillMaxWidth()
             .heightIn(min = screenHeight - 1.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceEvenly
     ) {
         RefinedTop(ui, actions)
-        RefinedDial(ui, MaterialTheme.components.timerSize)
+        RefinedDial(ui, uprightDialSize(MaterialTheme.components.timerSize, screenHeight))
         RefinedCard(ui, actions)
         RefinedControls(ui, actions)
     }
@@ -77,7 +83,9 @@ private fun RefinedDial(ui: HomeUi, size: Dp) {
         currentMode = ui.mode,
         isSessionActive = ui.isSessionActive,
         errorMessage = ui.errorMessage,
-        dialSize = size
+        dialSize = size,
+        // The clock grows and shrinks with the ring (64sp in the usual one), so it never wraps
+        timeFontSize = if (size == MaterialTheme.components.timerSize) 64.sp else (size.value * 0.228f).sp
     )
 }
 

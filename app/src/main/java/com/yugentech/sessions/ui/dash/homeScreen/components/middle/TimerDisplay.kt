@@ -1,5 +1,6 @@
 package com.yugentech.sessions.ui.dash.homeScreen.components.middle
 
+import androidx.compose.ui.unit.sp
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedContent
@@ -52,6 +53,17 @@ fun TimerDisplay(
         0f
     }
 
+    // The clock fits the ring: the phone's own size at the usual ring, smaller in a smaller ring
+    // (a phone on its side) so 05:00 never wraps, and larger in a tablet's bigger one. It has the
+    // ring less the text's side padding (2 × spacing.xl) for five digits' width (about 3.1 × size).
+    val baseTimeStyle = MaterialTheme.typography.displayLarge
+    val timeStyle = if (size == MaterialTheme.components.timerSize) {
+        baseTimeStyle
+    } else {
+        val fontSize = minOf((size.value - 64f) / 3.1f, size.value * 0.2f).sp
+        baseTimeStyle.copy(fontSize = fontSize, lineHeight = fontSize * 1.12f)
+    }
+
     val animatedProgress by animateFloatAsState(
         targetValue = targetProgress,
         animationSpec = tween(durationMillis = 600, easing = FastOutSlowInEasing),
@@ -94,7 +106,7 @@ fun TimerDisplay(
                 if (target == "timer") {
                     Text(
                         text = "%02d:%02d".format(displayTime / 60, displayTime % 60),
-                        style = MaterialTheme.typography.displayLarge.copy(
+                        style = timeStyle.copy(
                             fontWeight = FontWeight.Normal,
                             fontFeatureSettings = "tnum"
                         ),

@@ -1,5 +1,6 @@
 package com.yugentech.sessions.ui.dash.mainScreen
 
+import com.yugentech.sessions.ui.components.isCompactHeight
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import android.Manifest
@@ -157,6 +158,7 @@ fun MainScreen(
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     // Sideways, the dock stands down the start edge so the pages keep what little height there is
     val landscape = isLandscape()
+    val compactHeight = isCompactHeight()
 
     var showDeleteAllDialog by remember { mutableStateOf(false) }
 
@@ -207,9 +209,9 @@ fun MainScreen(
             .fillMaxSize()
             .nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            // Sideways, Home gives the bar's height to the timer: the bar there only carries a
-            // motivating line, and a short screen needs every bit of height
-            if (!(landscape && currentScreen == BottomBarScreen.Home)) {
+            // On a short screen (a phone on its side), Home gives the bar's height to the timer:
+            // the bar there only carries a motivating line. A tablet has the room to keep it.
+            if (!(compactHeight && currentScreen == BottomBarScreen.Home)) {
                 TopAppBar(
                     currentScreen = currentScreen,
                     profileViewModel = profileViewModel,

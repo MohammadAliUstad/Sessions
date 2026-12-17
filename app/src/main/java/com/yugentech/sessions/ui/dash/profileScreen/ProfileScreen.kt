@@ -1,5 +1,9 @@
 package com.yugentech.sessions.ui.dash.profileScreen
 
+import com.yugentech.sessions.ui.components.isTwoPane
+import com.yugentech.sessions.ui.components.TwoPaneMaxWidth
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.layout.widthIn
 import com.yugentech.sessions.localization.currentLocale
 import androidx.compose.ui.platform.LocalContext
 import com.yugentech.sessions.R
@@ -13,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import com.yugentech.sessions.ui.components.isLandscape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -165,14 +168,17 @@ fun ProfileScreen(
         }
     }
 
-    if (isLandscape()) {
-        // Sideways there's width to spare and little height: the profile stays in view on the
+    if (isTwoPane()) {
+        // With width to spare (a phone on its side, a tablet) the profile stays in view on the
         // left while the history scrolls on its own down the right
         val listPadding = PaddingValues(top = topBarInset, bottom = bottomBarInset + 8.dp)
         Row(
             modifier = modifier
                 .fillMaxSize()
-                .padding(horizontal = MaterialTheme.spacing.m),
+                .padding(horizontal = MaterialTheme.spacing.m)
+                // Kept together in the middle of a wide tablet
+                .wrapContentWidth()
+                .widthIn(max = TwoPaneMaxWidth),
             horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.m)
         ) {
             Column(

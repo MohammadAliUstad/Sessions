@@ -1,5 +1,8 @@
 package com.yugentech.sessions.ui.dash.homeScreen.layouts
 
+import androidx.compose.foundation.layout.widthIn
+import com.yugentech.sessions.ui.dash.homeScreen.layouts.shared.HomeColumnMaxWidth
+import com.yugentech.sessions.ui.dash.homeScreen.layouts.shared.uprightDialSize
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedContent
@@ -47,13 +50,15 @@ fun ClassicHome(ui: HomeUi, actions: HomeActions, screenHeight: Dp) {
 
     Column(
         modifier = Modifier
+            // A phone's width at most, centred, so a tablet doesn't stretch the cards and buttons
+            .widthIn(max = HomeColumnMaxWidth)
             .fillMaxWidth()
             .heightIn(min = screenHeight - 1.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceEvenly
     ) {
         ClassicHeader(ui, actions)
-        ClassicTimer(ui, MaterialTheme.components.timerSize)
+        ClassicTimer(ui, uprightDialSize(MaterialTheme.components.timerSize, screenHeight))
         ClassicCard(ui, actions)
         ClassicControls(ui, actions)
     }

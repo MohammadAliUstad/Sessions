@@ -1,5 +1,6 @@
 package com.yugentech.sessions.ui.auth.onboardingScreen
 
+import com.yugentech.sessions.ui.components.isCompactHeight
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
@@ -62,7 +63,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.yugentech.sessions.ui.auth.components.AuraTheme
 import com.yugentech.sessions.ui.auth.onboardingScreen.components.AmbienceScene
@@ -102,8 +102,10 @@ private fun OnboardingContent(onFinish: () -> Unit, finishLabel: String) {
     // Respects the user's haptics setting (SessionsTheme gates LocalHapticFeedback).
     val haptic = LocalHapticFeedback.current
     val onLast = pager.currentPage == scenes.lastIndex
-    // On its side the screen is short, so the buttons take less height and sit at the end
+    // On its side the buttons sit at the end, under the text half
     val landscape = isLandscape()
+    // A short screen (a phone on its side) also tightens the bars and buttons to save height
+    val compact = isCompactHeight()
     BackHandler(enabled = pager.currentPage > 0) {
         scope.launch { pager.animateScrollToPage(pager.currentPage - 1) }
     }
@@ -119,7 +121,7 @@ private fun OnboardingContent(onFinish: () -> Unit, finishLabel: String) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 24.dp, end = 8.dp, top = if (landscape) 4.dp else 12.dp),
+                    .padding(start = 24.dp, end = 8.dp, top = if (compact) 4.dp else 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 StoryBars(pager = pager, count = scenes.size, modifier = Modifier.weight(1f))
@@ -170,8 +172,9 @@ private fun OnboardingContent(onFinish: () -> Unit, finishLabel: String) {
             Row(
                 modifier = Modifier
                     .align(if (landscape) Alignment.End else Alignment.CenterHorizontally)
-                    .widthIn(max = if (landscape) 420.dp else Dp.Unspecified)
-                    .padding(horizontal = 24.dp, vertical = if (landscape) 8.dp else 16.dp),
+                    // A phone's width at most, so the button doesn't run across a tablet
+                    .widthIn(max = if (landscape) 420.dp else 480.dp)
+                    .padding(horizontal = 24.dp, vertical = if (compact) 8.dp else 16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 AnimatedVisibility(
@@ -206,7 +209,7 @@ private fun OnboardingContent(onFinish: () -> Unit, finishLabel: String) {
                     shape = CircleShape,
                     modifier = Modifier
                         .weight(1f)
-                        .height(buttonHeight(landscape))
+                        .height(buttonHeight(compact))
                 ) {
                     // Only the label swaps; the arrow stays put beside it and glides to its new
                     // place as the label's width eases to the new text's
@@ -246,8 +249,8 @@ private fun OnboardingContent(onFinish: () -> Unit, finishLabel: String) {
     }
 }
 
-/** The main and back buttons' height: a little lower on a sideways screen, where height is short. */
-private fun buttonHeight(landscape: Boolean) = if (landscape) 52.dp else 58.dp
+/** The main and back buttons' height: a little lower on a short screen. */
+private fun buttonHeight(compact: Boolean) = if (compact) 52.dp else 58.dp
 
 /** The round back button left of the main button, tinted with the theme's primary. */
 @Composable
@@ -255,7 +258,7 @@ private fun BackAction(onClick: () -> Unit) {
     val primary = MaterialTheme.colorScheme.primary
     Box(
         modifier = Modifier
-            .size(buttonHeight(isLandscape()))
+            .size(buttonHeight(isCompactHeight()))
             .clip(CircleShape)
             .background(primary.copy(alpha = 0.12f))
             .border(1.dp, primary.copy(alpha = 0.3f), CircleShape)

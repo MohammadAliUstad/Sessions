@@ -1,5 +1,6 @@
 package com.yugentech.sessions.ui.auth.components
 
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -197,7 +198,10 @@ private fun AuthFrame(
                     Row(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(horizontal = MaterialTheme.spacing.l),
+                            .padding(horizontal = MaterialTheme.spacing.l)
+                            // Kept together in the middle of a wide tablet
+                            .wrapContentWidth()
+                            .widthIn(max = 1000.dp),
                         horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xl)
                     ) {
                         Column(

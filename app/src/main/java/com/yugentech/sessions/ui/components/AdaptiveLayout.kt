@@ -32,6 +32,40 @@ fun isLandscape(): Boolean {
     return configuration.screenWidthDp > configuration.screenHeightDp
 }
 
+/**
+ * Whether the window is short: a phone on its side (under 480dp tall). Unlike [isLandscape], a
+ * tablet on its side isn't short, so this is what decides when to shrink things or drop chrome
+ * to save height.
+ */
+@Composable
+@ReadOnlyComposable
+fun isCompactHeight(): Boolean = LocalConfiguration.current.screenHeightDp < 480
+
+/**
+ * Whether the window is big in both directions: a tablet, either way up, or an unfolded
+ * foldable. Things sized for a phone (dials, demos) can grow there.
+ */
+@Composable
+@ReadOnlyComposable
+fun isLargeScreen(): Boolean {
+    val configuration = LocalConfiguration.current
+    return configuration.screenWidthDp >= 600 && configuration.screenHeightDp >= 600
+}
+
+/**
+ * Whether there's width for two panes side by side: any landscape window, and a tablet held
+ * upright too (700dp and wider).
+ */
+@Composable
+@ReadOnlyComposable
+fun isTwoPane(): Boolean {
+    val configuration = LocalConfiguration.current
+    return configuration.screenWidthDp > configuration.screenHeightDp || configuration.screenWidthDp >= 700
+}
+
+/** The widest a page made of two panes gets before the panes drift too far apart. */
+val TwoPaneMaxWidth: Dp = 1100.dp
+
 /** The widest a dialog gets: a phone's dialog width, so a sideways screen doesn't stretch it out. */
 val DialogMaxWidth: Dp = 460.dp
 

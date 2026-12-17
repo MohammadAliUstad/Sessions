@@ -1,6 +1,6 @@
 package com.yugentech.sessions.ui.config.insightsScreen
 
-import com.yugentech.sessions.ui.components.isLandscape
+import com.yugentech.sessions.ui.components.isTwoPane
 import com.yugentech.sessions.ui.components.ReadableContentWidth
 import com.yugentech.sessions.ui.components.readableSidePadding
 import com.yugentech.sessions.ui.dash.util.displayTaskName
@@ -107,14 +107,15 @@ fun InsightsScreen(
             )
         }
     ) { paddingValues ->
-        val landscape = isLandscape()
-        // Clear of the cutout and system buttons; on a sideways screen the sections pair up, so
+        // Wherever there's width (a phone on its side, a tablet) the sections pair up
+        val twoPane = isTwoPane()
+        // Clear of the cutout and system buttons; with the sections paired up,
         // the column may be wider before it stops reading well
         val sidePadding = readableSidePadding(
             MaterialTheme.spacing.m,
-            maxContentWidth = if (landscape) 1000.dp else ReadableContentWidth
+            maxContentWidth = if (twoPane) 1000.dp else ReadableContentWidth
         )
-        // Each section on its own, so landscape can pair them side by side
+        // Each section on its own, so a wide screen can pair them side by side
         val summary: @Composable () -> Unit = {
             val topSectionCount = if (taskDistribution.isNotEmpty()) 3 else 2
 
@@ -291,8 +292,8 @@ fun InsightsScreen(
                 ),
                 verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.s)
             ) {
-                if (landscape) {
-                    // Sideways there's width for two: the sections pair up in rows
+                if (twoPane) {
+                    // Width for two: the sections pair up in rows
                     item { InsightsRow(summary, heatmap) }
                     item { InsightsRow(momentum, weekly) }
                     item { tasks() }
@@ -308,7 +309,7 @@ fun InsightsScreen(
     }
 }
 
-/** Two sections side by side, sharing the width, for landscape. */
+/** Two sections side by side, sharing the width, on a wide screen. */
 @Composable
 private fun InsightsRow(start: @Composable () -> Unit, end: @Composable () -> Unit) {
     Row(

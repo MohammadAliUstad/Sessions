@@ -1,5 +1,8 @@
 package com.yugentech.sessions.ui.auth.onboardingScreen.components
 
+import androidx.compose.foundation.layout.wrapContentWidth
+import com.yugentech.sessions.ui.components.isCompactHeight
+import com.yugentech.sessions.ui.components.isLargeScreen
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import androidx.annotation.StringRes
@@ -166,7 +169,11 @@ private fun SceneColumn(
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 28.dp),
+                .padding(horizontal = 28.dp)
+                // On a tablet the two halves stay together in the middle rather than drifting
+                // to the screen's edges
+                .wrapContentWidth()
+                .widthIn(max = 960.dp),
             horizontalArrangement = Arrangement.spacedBy(32.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -189,7 +196,10 @@ private fun SceneColumn(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 28.dp),
+            .padding(horizontal = 28.dp)
+            // A phone's width at most, centred, so the cards and tiles don't stretch on a tablet
+            .wrapContentWidth()
+            .widthIn(max = 480.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -246,8 +256,14 @@ internal fun FocusScene(active: Boolean) {
         progress = 0f
     }
     val accent = modeColor(TimerMode.Focus)
-    // On its side the demo has a short screen's height to itself: a smaller dial, a tighter gap
-    val landscape = isLandscape()
+    // A short screen (a phone on its side) gets a smaller dial and a tighter gap; a tablet a
+    // bigger one. The clock inside grows and shrinks with it, so 05:00 always fits on one line.
+    val compact = isCompactHeight()
+    val dialSize = when {
+        compact -> 160.dp
+        isLargeScreen() -> 280.dp
+        else -> 220.dp
+    }
 
     val remaining = (DEMO_FOCUS_SECONDS * (1f - progress)).toInt()
 
@@ -295,8 +311,8 @@ internal fun FocusScene(active: Boolean) {
                     isSessionActive = running || (progress > 0f && !full),
                     idleHint = stringResource(R.string.onboarding_focus_idle),
                     showEndTime = false,
-                    dialSize = if (landscape) 160.dp else 220.dp,
-                    timeFontSize = 48.sp,
+                    dialSize = dialSize,
+                    timeFontSize = (dialSize.value * 0.218f).sp,
                     // A light wash of the ring's own colour, rather than Home's darker surface track
                     trackColor = accent.copy(alpha = 0.18f),
                     rollingDigits = false,
@@ -306,7 +322,7 @@ internal fun FocusScene(active: Boolean) {
                     completeBody = stringResource(R.string.onboarding_focus_complete_body)
                 )
             }
-            Spacer(Modifier.height(if (landscape) 8.dp else 20.dp))
+            Spacer(Modifier.height(if (compact) 8.dp else 20.dp))
             AnimatedContent(
                 targetState = full,
                 transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(150)) },

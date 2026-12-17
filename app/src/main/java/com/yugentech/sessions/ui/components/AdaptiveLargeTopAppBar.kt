@@ -10,7 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 /**
- * A large, collapsing top bar in portrait, and a regular one-line bar on a sideways screen,
+ * A large, collapsing top bar, and a regular one-line bar on a short screen (a phone on its side),
  * where the large bar's expanded height would take close to half of what little height there is.
  * Takes the same [scrollBehavior] either way (the regular bar just doesn't collapse).
  */
@@ -23,7 +23,7 @@ fun AdaptiveLargeTopAppBar(
     colors: TopAppBarColors = TopAppBarDefaults.topAppBarColors(),
     scrollBehavior: TopAppBarScrollBehavior? = null
 ) {
-    if (isLandscape()) {
+    if (isCompactHeight()) {
         TopAppBar(
             title = title,
             modifier = modifier,

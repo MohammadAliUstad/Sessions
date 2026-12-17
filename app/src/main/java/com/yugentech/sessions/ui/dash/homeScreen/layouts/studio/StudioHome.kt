@@ -1,5 +1,8 @@
 package com.yugentech.sessions.ui.dash.homeScreen.layouts.studio
 
+import androidx.compose.foundation.layout.widthIn
+import com.yugentech.sessions.ui.components.isLargeScreen
+import com.yugentech.sessions.ui.dash.homeScreen.layouts.shared.HomeColumnMaxWidth
 import com.yugentech.sessions.localization.rememberTodayLabel
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
@@ -70,11 +73,14 @@ fun StudioHome(ui: HomeUi, actions: HomeActions, screenHeight: Dp) {
 
     BoxWithConstraints(
         modifier = Modifier
+            // A phone's width at most, centred, so a tablet doesn't stretch the cards and dock
+            .widthIn(max = HomeColumnMaxWidth)
             .fillMaxWidth()
             .heightIn(min = screenHeight - 1.dp)
     ) {
-        // As large as reads well, without crowding the rest on short screens
-        val dialSize = min(min(maxWidth * 0.80f, 312.dp), screenHeight * 0.44f)
+        // As large as reads well, without crowding the rest on short screens (larger on a tablet)
+        val dialCap = if (isLargeScreen()) 420.dp else 312.dp
+        val dialSize = min(min(maxWidth * 0.80f, dialCap), screenHeight * 0.44f)
 
         Column(
             modifier = Modifier

@@ -1,5 +1,6 @@
 package com.yugentech.sessions.ui.dash.homeScreen
 
+import androidx.compose.ui.Alignment
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import android.content.ActivityNotFoundException
@@ -110,7 +111,9 @@ fun HomeScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(scrollState)
-                    .padding(top = inset, bottom = bottomInset)
+                    .padding(top = inset, bottom = bottomInset),
+                // The layouts cap their width on a tablet; this keeps them in the middle
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 val ui = HomeUi(
                     timer = timerState,
