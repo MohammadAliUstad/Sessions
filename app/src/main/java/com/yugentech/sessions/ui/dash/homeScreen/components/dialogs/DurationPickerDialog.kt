@@ -1,5 +1,8 @@
 package com.yugentech.sessions.ui.dash.homeScreen.components.dialogs
 
+import com.yugentech.sessions.ui.components.dialogWidth
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
@@ -48,7 +51,7 @@ fun DurationPickerDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false),
-        modifier = Modifier.fillMaxWidth(0.84f),
+        modifier = Modifier.dialogWidth(0.84f),
         title = {
             Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.s)) {
                 Text(
@@ -68,7 +71,9 @@ fun DurationPickerDialog(
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.l),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
             ) {
                 Text(
                     text = stringResource(R.string.duration_minutes, sliderValue.roundToInt()),

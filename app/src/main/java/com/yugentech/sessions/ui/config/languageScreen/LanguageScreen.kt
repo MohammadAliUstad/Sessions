@@ -1,5 +1,6 @@
 package com.yugentech.sessions.ui.config.languageScreen
 
+import com.yugentech.sessions.ui.components.readableSidePadding
 import android.app.Activity
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
@@ -35,7 +36,7 @@ import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
+import com.yugentech.sessions.ui.components.AdaptiveLargeTopAppBar
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -62,7 +63,6 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.yugentech.sessions.R
@@ -85,7 +85,6 @@ fun LanguageScreen(onNavigateBack: () -> Unit) {
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-    val layoutDirection = LocalLayoutDirection.current
     var selected by remember { mutableStateOf(AppLocale.current(context)) }
     val systemLanguageName = remember {
         val locale = AppLocale.systemLocale(context)
@@ -102,7 +101,7 @@ fun LanguageScreen(onNavigateBack: () -> Unit) {
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            LargeTopAppBar(
+            AdaptiveLargeTopAppBar(
                 title = {
                     Column {
                         Text(stringResource(R.string.language_title))
@@ -132,6 +131,8 @@ fun LanguageScreen(onNavigateBack: () -> Unit) {
         },
         containerColor = MaterialTheme.colorScheme.background
     ) { scaffoldPadding ->
+        // Clear of a sideways phone's cutout and buttons, and a readable column on a wide screen
+        val sidePadding = readableSidePadding(MaterialTheme.spacing.m)
         val navBarPadding = WindowInsets.navigationBars.asPaddingValues()
 
         LazyColumn(
@@ -141,8 +142,8 @@ fun LanguageScreen(onNavigateBack: () -> Unit) {
             contentPadding = PaddingValues(
                 // Ends at the navigation bar and no further
                 bottom = navBarPadding.calculateBottomPadding(),
-                start = MaterialTheme.spacing.m + scaffoldPadding.calculateStartPadding(layoutDirection),
-                end = MaterialTheme.spacing.m + scaffoldPadding.calculateEndPadding(layoutDirection)
+                start = sidePadding,
+                end = sidePadding
             ),
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {

@@ -40,21 +40,35 @@ import com.yugentech.sessions.alerts.model.BackgroundSound
 import com.yugentech.sessions.ui.dash.homeScreen.layouts.refined.SoundPill
 import com.yugentech.sessions.ui.dash.homeScreen.layouts.shared.HomeActions
 import com.yugentech.sessions.ui.dash.homeScreen.layouts.shared.HomeUi
+import com.yugentech.sessions.ui.dash.homeScreen.layouts.shared.HomeLandscapeSplit
+import com.yugentech.sessions.ui.components.isLandscape
 import com.yugentech.sessions.ui.dash.homeScreen.layouts.shared.TaskTapInset
-import com.yugentech.sessions.ui.dash.homeScreen.layouts.shared.modeColor
 import com.yugentech.sessions.ui.dash.homeScreen.layouts.shared.taskTapArea
 
 /**
  * Studio: Home as one calm composition. The day and the task set the scene at the top; the dial
  * holds the middle; the plan (or, once started, the session) sits beneath it; and the controls
  * float in a dock at the bottom. A faint wash of the mode's colour falls from the top of the
- * screen and deepens while the clock runs.
+ * screen and deepens while the clock runs. In landscape the dial takes the left half and the
+ * rest stacks down the right.
  */
 @Composable
 fun StudioHome(ui: HomeUi, actions: HomeActions, screenHeight: Dp) {
-    val config = ui.config
-    val accent = modeColor(ui.mode)
     // The glow across the top is drawn by HomeScreen behind every newer layout
+    if (isLandscape()) {
+        HomeLandscapeSplit(
+            screenHeight = screenHeight,
+            dial = { size -> StudioDialFor(ui, size) }
+        ) {
+            StudioTop(ui, actions)
+            Spacer(Modifier.height(8.dp))
+            StudioMiddle(ui, actions)
+            Spacer(Modifier.height(12.dp))
+            StudioControls(ui, actions)
+        }
+        return
+    }
+
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
@@ -73,79 +87,95 @@ fun StudioHome(ui: HomeUi, actions: HomeActions, screenHeight: Dp) {
             verticalArrangement = Arrangement.SpaceBetween,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            StudioHeader(
-                task = config.sessionTask,
-                // Renaming is for before starting or while paused, never while the timer runs
-                canEdit = !ui.isRunning,
-                soundId = config.activeBackgroundSoundId,
-                soundOn = config.isAmbientEnabled,
-                soundPlaying = ui.isRunning,
-                onTask = actions.onTaskClick,
-                onToggleSound = actions.onToggleAmbient
-            )
-
+            StudioTop(ui, actions)
             Spacer(Modifier.height(8.dp))
-
-            StudioDial(
-                seconds = ui.timer.currentTime.toInt(),
-                progress = ui.blockProgress,
-                mode = ui.mode,
-                isRunning = ui.isRunning,
-                isSessionActive = ui.isSessionActive,
-                errorMessage = ui.errorMessage,
-                size = dialSize
-            )
-
+            StudioDialFor(ui, dialSize)
             Spacer(Modifier.height(8.dp))
-
-            // A fixed slot, the same height as both cards, so the dial above never moves on the swap
-            AnimatedContent(
-                targetState = ui.isSessionActive,
-                transitionSpec = {
-                    (fadeIn(tween(400, delayMillis = 100)) + scaleIn(tween(400), initialScale = 0.96f))
-                        .togetherWith(fadeOut(tween(200)))
-                },
-                label = "studioMiddle",
-                modifier = Modifier
-                    .padding(horizontal = ScreenMargin)
-                    .fillMaxWidth()
-                    .height(StudioCardHeight)
-            ) { active ->
-                if (active) {
-                    StudioSessionCard(
-                        state = ui.dashboard,
-                        targetSets = config.targetSets,
-                        blockProgress = ui.blockProgress,
-                        isRunning = ui.isRunning,
-                        pulse = ui.pulse,
-                        cardStyle = ui.cardStyle,
-                        animationStyle = ui.cardAnimationStyle,
-                        onSkip = actions.onSkip
-                    )
-                } else {
-                    StudioPlan(
-                        config = config,
-                        onFocus = actions.onFocusClick,
-                        onBreak = actions.onShortBreakClick,
-                        onSets = actions.onSetsClick
-                    )
-                }
-            }
-
+            StudioMiddle(ui, actions)
             Spacer(Modifier.height(16.dp))
+            StudioControls(ui, actions)
+        }
+    }
+}
 
-            StudioDock(
+@Composable
+private fun StudioTop(ui: HomeUi, actions: HomeActions) {
+    val config = ui.config
+    StudioHeader(
+        task = config.sessionTask,
+        // Renaming is for before starting or while paused, never while the timer runs
+        canEdit = !ui.isRunning,
+        soundId = config.activeBackgroundSoundId,
+        soundOn = config.isAmbientEnabled,
+        soundPlaying = ui.isRunning,
+        onTask = actions.onTaskClick,
+        onToggleSound = actions.onToggleAmbient
+    )
+}
+
+@Composable
+private fun StudioDialFor(ui: HomeUi, size: Dp) {
+    StudioDial(
+        seconds = ui.timer.currentTime.toInt(),
+        progress = ui.blockProgress,
+        mode = ui.mode,
+        isRunning = ui.isRunning,
+        isSessionActive = ui.isSessionActive,
+        errorMessage = ui.errorMessage,
+        size = size
+    )
+}
+
+/** The plan, or once started the session: a fixed slot, the same height as both cards, so nothing around it moves on the swap. */
+@Composable
+private fun StudioMiddle(ui: HomeUi, actions: HomeActions) {
+    val config = ui.config
+    AnimatedContent(
+        targetState = ui.isSessionActive,
+        transitionSpec = {
+            (fadeIn(tween(400, delayMillis = 100)) + scaleIn(tween(400), initialScale = 0.96f))
+                .togetherWith(fadeOut(tween(200)))
+        },
+        label = "studioMiddle",
+        modifier = Modifier
+            .padding(horizontal = ScreenMargin)
+            .fillMaxWidth()
+            .height(StudioCardHeight)
+    ) { active ->
+        if (active) {
+            StudioSessionCard(
+                state = ui.dashboard,
+                targetSets = config.targetSets,
+                blockProgress = ui.blockProgress,
                 isRunning = ui.isRunning,
-                isSessionActive = ui.isSessionActive,
-                onStartStop = actions.onStartStop,
-                onSound = actions.onSoundClick,
-                onSets = actions.onSetsClick,
-                onDiscard = actions.onDiscard,
-                onFinish = actions.onFinish,
-                modifier = Modifier.padding(horizontal = ScreenMargin)
+                pulse = ui.pulse,
+                cardStyle = ui.cardStyle,
+                animationStyle = ui.cardAnimationStyle,
+                onSkip = actions.onSkip
+            )
+        } else {
+            StudioPlan(
+                config = config,
+                onFocus = actions.onFocusClick,
+                onBreak = actions.onShortBreakClick,
+                onSets = actions.onSetsClick
             )
         }
     }
+}
+
+@Composable
+private fun StudioControls(ui: HomeUi, actions: HomeActions) {
+    StudioDock(
+        isRunning = ui.isRunning,
+        isSessionActive = ui.isSessionActive,
+        onStartStop = actions.onStartStop,
+        onSound = actions.onSoundClick,
+        onSets = actions.onSetsClick,
+        onDiscard = actions.onDiscard,
+        onFinish = actions.onFinish,
+        modifier = Modifier.padding(horizontal = ScreenMargin)
+    )
 }
 
 /** The side margin of everything on the page; the task text lines up with it. */

@@ -12,6 +12,14 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -98,11 +106,55 @@ fun BottomNavBar(
     }
 }
 
+/**
+ * The same dock stood on its end, for landscape: a sideways phone has width to spare and little
+ * height, so the tabs float down the start edge instead of taking a band off the bottom. The
+ * tabs stay icon-only here (a name sliding out would push the dock wider than the others).
+ */
+@Composable
+fun SideNavDock(
+    items: List<BottomBarScreen>,
+    currentScreen: BottomBarScreen,
+    onSelected: (BottomBarScreen) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .fillMaxHeight()
+            // Clear of a camera cutout or the system's buttons when they sit on this side
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Start + WindowInsetsSides.Vertical))
+            .padding(start = 12.dp, end = 4.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Surface(
+            modifier = Modifier.width(DockHeight),
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.surfaceContainerHigh
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+                modifier = Modifier.padding(vertical = 8.dp)
+            ) {
+                items.forEach { screen ->
+                    DockTab(
+                        screen = screen,
+                        isSelected = screen == currentScreen,
+                        onClick = { if (screen != currentScreen) onSelected(screen) },
+                        showLabel = false
+                    )
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun DockTab(
     screen: BottomBarScreen,
     isSelected: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    showLabel: Boolean = true
 ) {
     val colors = MaterialTheme.colorScheme
     val motion = MaterialTheme.motionScheme
@@ -117,7 +169,7 @@ private fun DockTab(
         label = "dockTabContent"
     )
     val horizontalPad by animateDpAsState(
-        targetValue = if (isSelected) 16.dp else 12.dp,
+        targetValue = if (isSelected && showLabel) 16.dp else 12.dp,
         animationSpec = motion.fastSpatialSpec(),
         label = "dockTabPad"
     )
@@ -151,7 +203,7 @@ private fun DockTab(
         }
         // The name slides out beside the icon on the selected tab only
         AnimatedVisibility(
-            visible = isSelected,
+            visible = isSelected && showLabel,
             enter = fadeIn(motion.fastEffectsSpec()) +
                 expandHorizontally(motion.fastSpatialSpec(), expandFrom = Alignment.Start),
             exit = fadeOut(motion.fastEffectsSpec()) +

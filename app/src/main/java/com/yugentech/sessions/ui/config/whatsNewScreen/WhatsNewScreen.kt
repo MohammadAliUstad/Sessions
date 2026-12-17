@@ -1,5 +1,6 @@
 package com.yugentech.sessions.ui.config.whatsNewScreen
 
+import com.yugentech.sessions.ui.components.readableSidePadding
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedVisibility
@@ -65,7 +66,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
+import com.yugentech.sessions.ui.components.AdaptiveLargeTopAppBar
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.toShape
@@ -83,7 +84,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.yugentech.sessions.theme.tokens.corners
@@ -96,7 +96,6 @@ fun WhatsNewScreen(
     onNavigateBack: () -> Unit
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-    val layoutDirection = LocalLayoutDirection.current
 
     // 6.1.0: everything that changed after the 6.0.0 release
     val v61Updates = listOf(
@@ -372,7 +371,7 @@ fun WhatsNewScreen(
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            LargeTopAppBar(
+            AdaptiveLargeTopAppBar(
                 title = {
                     Column {
                         Text(stringResource(R.string.whats_new_title))
@@ -402,6 +401,8 @@ fun WhatsNewScreen(
         },
         containerColor = MaterialTheme.colorScheme.background
     ) { scaffoldPadding ->
+        // Clear of a sideways phone's cutout and buttons, and a readable column on a wide screen
+        val sidePadding = readableSidePadding(MaterialTheme.spacing.m)
         val navBarPadding = WindowInsets.navigationBars.asPaddingValues()
 
         LazyColumn(
@@ -410,8 +411,8 @@ fun WhatsNewScreen(
                 .padding(top = scaffoldPadding.calculateTopPadding()),
             contentPadding = PaddingValues(
                 bottom = navBarPadding.calculateBottomPadding(),
-                start = MaterialTheme.spacing.m + scaffoldPadding.calculateStartPadding(layoutDirection),
-                end = MaterialTheme.spacing.m + scaffoldPadding.calculateEndPadding(layoutDirection)
+                start = sidePadding,
+                end = sidePadding
             ),
             verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xxs)
         ) {

@@ -30,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import com.yugentech.sessions.theme.tokens.components
 import com.yugentech.sessions.theme.tokens.spacing
 import com.yugentech.sessions.timer.state.TimerMode
@@ -41,7 +42,8 @@ fun TimerDisplay(
     isStudying: Boolean,
     currentMode: TimerMode,
     modifier: Modifier = Modifier,
-    idleLabel: String = stringResource(R.string.timer_idle_classic)
+    idleLabel: String = stringResource(R.string.timer_idle_classic),
+    size: Dp = MaterialTheme.components.timerSize
 ) {
     val targetProgress = if (selectedDuration > 0) {
         val raw = 1f - (displayTime.toFloat() / selectedDuration.toFloat())
@@ -59,7 +61,7 @@ fun TimerDisplay(
     Box(
         modifier = modifier
             .padding(MaterialTheme.spacing.m)
-            .size(MaterialTheme.components.timerSize)
+            .size(size)
             .aspectRatio(1f),
         contentAlignment = Alignment.Center
     ) {

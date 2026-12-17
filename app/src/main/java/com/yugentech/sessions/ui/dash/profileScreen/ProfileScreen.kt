@@ -8,6 +8,12 @@ import com.yugentech.sessions.ui.dash.mainScreen.components.bottomBarInset
 import com.yugentech.sessions.ui.dash.mainScreen.components.topBarInset
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import com.yugentech.sessions.ui.components.isLandscape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -104,7 +110,103 @@ fun ProfileScreen(
         }
     }
 
-    if (profileUiState.sessions.isEmpty()) {
+    val profileCard: @Composable () -> Unit = {
+        ProfileCard(
+            userData = shownUser,
+            onEditName = { showNameSheet = true },
+            onEditAvatar = { showAvatarSheet = true },
+            onViewInsights = onViewInsights,
+            streakCount = profileUiState.streakCount
+        )
+    }
+    val profileHeader: @Composable () -> Unit = {
+        SectionHeader(
+            title = stringResource(R.string.profile_title),
+            icon = Icons.Filled.Person
+        )
+    }
+    // The history, a header per day, week or month with its sessions beneath
+    val historyItems: LazyListScope.() -> Unit = {
+        groupedSessions.entries.forEachIndexed { groupIndex, entry ->
+            val (dateHeader, sessionsInGroup) = entry
+            val totalDuration = sessionsInGroup.sumOf { it.duration.toLong() }
+
+            item(key = "header_$groupIndex") {
+                SectionHeader(
+                    title = dateHeader,
+                    icon = Icons.Default.DateRange,
+                    trailingText = formatTime(totalDuration),
+                    onDelete = {
+                        groupDeleteTitle = dateHeader
+                        sessionsToGroupDelete = sessionsInGroup.map { it.sessionId }
+                        showGroupDeleteDialog = true
+                        haptic.performHapticFeedback(HapticFeedbackType.GestureEnd)
+                    }
+                )
+            }
+
+            itemsIndexed(
+                items = sessionsInGroup,
+                key = { _, session -> session.sessionId }
+            ) { index, session ->
+                Box(modifier = Modifier.animateItem()) {
+                    SessionHistoryItem(
+                        session = session,
+                        index = index,
+                        totalCount = sessionsInGroup.size,
+                        onDelete = {
+                            haptic.performHapticFeedback(HapticFeedbackType.GestureEnd)
+                            sessionToDeleteId = session.sessionId
+                            showDeleteDialog = true
+                        }
+                    )
+                }
+            }
+        }
+    }
+
+    if (isLandscape()) {
+        // Sideways there's width to spare and little height: the profile stays in view on the
+        // left while the history scrolls on its own down the right
+        val listPadding = PaddingValues(top = topBarInset, bottom = bottomBarInset + 8.dp)
+        Row(
+            modifier = modifier
+                .fillMaxSize()
+                .padding(horizontal = MaterialTheme.spacing.m),
+            horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.m)
+        ) {
+            Column(
+                modifier = Modifier
+                    .weight(0.42f)
+                    .fillMaxHeight()
+                    .verticalScroll(rememberScrollState())
+                    .padding(listPadding)
+            ) {
+                profileHeader()
+                profileCard()
+            }
+            if (profileUiState.sessions.isEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .weight(0.58f)
+                        .fillMaxHeight()
+                        .padding(listPadding),
+                    contentAlignment = Alignment.Center
+                ) {
+                    EmptySessionsCard()
+                }
+            } else {
+                LazyColumn(
+                    modifier = Modifier
+                        .weight(0.58f)
+                        .fillMaxHeight(),
+                    contentPadding = listPadding,
+                    verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xxs),
+                    content = historyItems
+                )
+            }
+        }
+    } else if (profileUiState.sessions.isEmpty()) {
         Column(
             modifier = modifier
                 .fillMaxSize()
@@ -115,18 +217,8 @@ fun ProfileScreen(
                     bottom = bottomBarInset + 8.dp
                 )
         ) {
-            SectionHeader(
-                title = stringResource(R.string.profile_title),
-                icon = Icons.Filled.Person
-            )
-
-            ProfileCard(
-                userData = shownUser,
-                onEditName = { showNameSheet = true },
-                onEditAvatar = { showAvatarSheet = true },
-                onViewInsights = onViewInsights,
-                streakCount = profileUiState.streakCount
-            )
+            profileHeader()
+            profileCard()
 
             Box(
                 modifier = Modifier
@@ -148,59 +240,9 @@ fun ProfileScreen(
             ),
             verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xxs)
         ) {
-            item(key = "profile_header") {
-                SectionHeader(
-                    title = stringResource(R.string.profile_title),
-                    icon = Icons.Filled.Person
-                )
-            }
-
-            item(key = "profile_card") {
-                ProfileCard(
-                    userData = shownUser,
-                    onEditName = { showNameSheet = true },
-                    onEditAvatar = { showAvatarSheet = true },
-                    onViewInsights = onViewInsights,
-                    streakCount = profileUiState.streakCount
-                )
-            }
-
-            groupedSessions.entries.forEachIndexed { groupIndex, entry ->
-                val (dateHeader, sessionsInGroup) = entry
-                val totalDuration = sessionsInGroup.sumOf { it.duration.toLong() }
-
-                item(key = "header_$groupIndex") {
-                    SectionHeader(
-                        title = dateHeader,
-                        icon = Icons.Default.DateRange,
-                        trailingText = formatTime(totalDuration),
-                        onDelete = {
-                            groupDeleteTitle = dateHeader
-                            sessionsToGroupDelete = sessionsInGroup.map { it.sessionId }
-                            showGroupDeleteDialog = true
-                            haptic.performHapticFeedback(HapticFeedbackType.GestureEnd)
-                        }
-                    )
-                }
-
-                itemsIndexed(
-                    items = sessionsInGroup,
-                    key = { _, session -> session.sessionId }
-                ) { index, session ->
-                    Box(modifier = Modifier.animateItem()) {
-                        SessionHistoryItem(
-                            session = session,
-                            index = index,
-                            totalCount = sessionsInGroup.size,
-                            onDelete = {
-                                haptic.performHapticFeedback(HapticFeedbackType.GestureEnd)
-                                sessionToDeleteId = session.sessionId
-                                showDeleteDialog = true
-                            }
-                        )
-                    }
-                }
-            }
+            item(key = "profile_header") { profileHeader() }
+            item(key = "profile_card") { profileCard() }
+            historyItems()
         }
     }
 

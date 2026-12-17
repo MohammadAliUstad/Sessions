@@ -6,6 +6,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.material3.MaterialTheme
@@ -46,7 +50,10 @@ fun ScrimTopAppBar(
 
         TopAppBar(
             title = title,
-            windowInsets = WindowInsets.statusBars,
+            // The sides too, so a sideways phone's camera cutout or buttons never cover the title
+            windowInsets = WindowInsets.statusBars.union(
+                WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
+            ),
             colors = TopAppBarDefaults.topAppBarColors(
                 containerColor = Color.Transparent,
                 scrolledContainerColor = Color.Transparent,

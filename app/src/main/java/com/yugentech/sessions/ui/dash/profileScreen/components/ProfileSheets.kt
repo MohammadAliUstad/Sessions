@@ -1,5 +1,7 @@
 package com.yugentech.sessions.ui.dash.profileScreen.components
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -88,6 +90,8 @@ fun AvatarPickerSheet(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    // Scrolls when a sideways screen is too short for all of it
+                    .verticalScroll(rememberScrollState())
                     .padding(bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.s)
             ) {
@@ -185,7 +189,9 @@ fun EditNameSheet(
                     .fillMaxWidth()
                     .padding(horizontal = 24.dp)
                     .padding(bottom = 24.dp)
-                    .imePadding(),
+                    .imePadding()
+                    // Scrolls when a sideways screen (or the keyboard) leaves too little height
+                    .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(20.dp)
             ) {
                 Text(

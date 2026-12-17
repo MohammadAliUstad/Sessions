@@ -6,7 +6,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
+import com.yugentech.sessions.ui.components.AdaptiveLargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -19,7 +19,7 @@ fun AttributionsTopBar(
     scrollBehavior: TopAppBarScrollBehavior,
     onNavigateBack: () -> Unit
 ) {
-    LargeTopAppBar(
+    AdaptiveLargeTopAppBar(
         title = {
             Column {
                 Text(stringResource(R.string.attributions_title))

@@ -1,5 +1,6 @@
 package com.yugentech.sessions.ui.config.insightsScreen
 
+import com.yugentech.sessions.ui.components.readableSidePadding
 import com.yugentech.sessions.ui.dash.util.displayTaskName
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
@@ -36,7 +37,7 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
+import com.yugentech.sessions.ui.components.AdaptiveLargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -45,7 +46,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalLayoutDirection // Added
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.yugentech.sessions.theme.tokens.corners
@@ -79,14 +79,13 @@ fun InsightsScreen(
         ?: stringResource(R.string.insights_no_data)
 
     // 1. Get LayoutDirection and NavBar padding manually
-    val layoutDirection = LocalLayoutDirection.current
     val navBarPadding = WindowInsets.navigationBars.asPaddingValues()
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection), // 2. Moved nestedScroll here
         // 3. Removed contentWindowInsets = WindowInsets.statusBars
         topBar = {
-            LargeTopAppBar(
+            AdaptiveLargeTopAppBar(
                 title = {
                     Column {
                         Text(stringResource(R.string.profile_insights))
@@ -106,6 +105,8 @@ fun InsightsScreen(
             )
         }
     ) { paddingValues ->
+        // Clear of a sideways phone's cutout and buttons, and a readable column on a wide screen
+        val sidePadding = readableSidePadding(MaterialTheme.spacing.m)
         // 4. Wrap in Box to handle Top Padding separately
         Box(
             modifier = Modifier
@@ -116,8 +117,8 @@ fun InsightsScreen(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(
                     bottom = navBarPadding.calculateBottomPadding() + 8.dp,
-                    start = MaterialTheme.spacing.m + paddingValues.calculateStartPadding(layoutDirection),
-                    end = MaterialTheme.spacing.m + paddingValues.calculateEndPadding(layoutDirection)
+                    start = sidePadding,
+                    end = sidePadding
                 ),
                 verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.s)
             ) {
