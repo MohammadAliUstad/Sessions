@@ -1,5 +1,7 @@
 package com.yugentech.sessions.ui.dash.homeScreen.layouts.studio
 
+import com.yugentech.sessions.utils.formatClock
+import com.yugentech.sessions.utils.clockTextScale
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedContent
@@ -123,9 +125,10 @@ fun StudioDial(
 
             RollingClock(
                 seconds = seconds,
+                // An hour or more reads H:MM:SS, two characters longer, so it's set a little smaller
                 style = MaterialTheme.typography.displayLarge.copy(
-                    fontSize = (size.value * 0.24f).sp,
-                    lineHeight = (size.value * 0.27f).sp,
+                    fontSize = (size.value * 0.24f * clockTextScale(seconds)).sp,
+                    lineHeight = (size.value * 0.27f * clockTextScale(seconds)).sp,
                     fontWeight = FontWeight.Light,
                     letterSpacing = (-1.5).sp,
                     fontFeatureSettings = "tnum"
@@ -239,7 +242,7 @@ private fun DrawScope.drawFace(
 /** "MM:SS", each digit rolling down into place as it changes, the way a counter turns over. */
 @Composable
 private fun RollingClock(seconds: Int, style: TextStyle, color: Color) {
-    val text = "%02d:%02d".format(seconds / 60, seconds % 60)
+    val text = formatClock(seconds)
     Row {
         text.forEachIndexed { index, char ->
             AnimatedContent(

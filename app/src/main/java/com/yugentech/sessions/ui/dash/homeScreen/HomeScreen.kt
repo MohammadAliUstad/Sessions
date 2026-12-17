@@ -158,8 +158,10 @@ fun HomeScreen(
                                 title = stringResource(R.string.duration_focus_title),
                                 description = stringResource(R.string.duration_focus_subtitle),
                                 initialValue = currentFocus,
-                                range = 5..120,
+                                // Up to 3 hours, for a full practice exam paper in one block
+                                range = 5..180,
                                 step = 5,
+                                presets = listOf(25, 45, 60, 90, 120, 180),
                                 onDismiss = closeDialog,
                                 onConfirm = { newMins ->
                                     timerViewModel.updateFocusDuration(newMins)
@@ -176,6 +178,7 @@ fun HomeScreen(
                                 initialValue = currentShort,
                                 range = 5..30,
                                 step = 5,
+                                presets = listOf(5, 10, 15),
                                 onDismiss = closeDialog,
                                 onConfirm = { newMins ->
                                     timerViewModel.updateShortBreakDuration(newMins)

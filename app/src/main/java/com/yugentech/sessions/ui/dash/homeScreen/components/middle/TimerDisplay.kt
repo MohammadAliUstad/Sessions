@@ -1,5 +1,6 @@
 package com.yugentech.sessions.ui.dash.homeScreen.components.middle
 
+import com.yugentech.sessions.utils.clockTextScale
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -73,11 +74,18 @@ fun TimerDisplay(
     // ring less the text's side padding (2 × spacing.xl) for five digits' width (about 3.1 × size).
     val baseTimeStyle = MaterialTheme.typography.displayLarge
         .copy(fontWeight = FontWeight.Normal, fontFeatureSettings = "tnum")
-    val timeStyle = if (size == MaterialTheme.components.timerSize) {
+    val sizedStyle = if (size == MaterialTheme.components.timerSize) {
         baseTimeStyle
     } else {
         val fontSize = minOf((size.value - 64f) / 3.1f, size.value * 0.2f).sp
         baseTimeStyle.copy(fontSize = fontSize, lineHeight = fontSize * 1.12f)
+    }
+    // An hour or more reads H:MM:SS, two characters longer, so it's set a little smaller
+    val scale = clockTextScale(displayTime)
+    val timeStyle = if (scale == 1f) {
+        sizedStyle
+    } else {
+        sizedStyle.copy(fontSize = sizedStyle.fontSize * scale, lineHeight = sizedStyle.lineHeight * scale)
     }
 
     val animatedProgress by animateFloatAsState(

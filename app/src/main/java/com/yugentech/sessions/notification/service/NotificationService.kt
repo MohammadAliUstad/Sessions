@@ -1,5 +1,6 @@
 package com.yugentech.sessions.notification.service
 
+import com.yugentech.sessions.utils.formatClock
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -26,7 +27,6 @@ import com.yugentech.sessions.utils.AppConstants
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import timber.log.Timber
-import java.util.Locale
 
 class NotificationService(
     private val context: Context
@@ -173,7 +173,7 @@ class NotificationService(
         val dashboardState = SessionDashboardCalculator.calculate(timerState)
 
         val formattedTime = notification.remainingSeconds?.let { seconds ->
-            String.format(Locale.US, "%02d:%02d", seconds / 60, seconds % 60)
+            formatClock(seconds.toInt())
         }
 
         val title = buildTitle(notification)
