@@ -39,9 +39,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -61,8 +58,8 @@ import java.time.temporal.WeekFields
  * Focus time per weekday as a bar chart. The week starts where the user's locale starts it, the
  * busiest day is picked to begin with, and tapping a day shows its time and share up top.
  *
- * Picking a day fills its bar with the full colour from the base up, like liquid rising, while
- * the bar let go drains back down; the picked bar also widens a touch. The day and its time
+ * Picking a day fades its bar into the full colour while the bar let go fades back; the picked
+ * bar also widens a touch. The day and its time
  * slide in from the side the pick moved toward.
  */
 @Composable
@@ -147,16 +144,12 @@ fun WeeklyRhythmChart(
             days.forEachIndexed { index, day ->
                 val isSelected = index == selected
                 val fraction = if (max > 0) seconds[index].toFloat() / max else 0f
-                // How far the full colour has risen up the bar: up on a soft spring when picked,
-                // draining back down quicker when let go
-                val fill by animateFloatAsState(
-                    targetValue = if (isSelected) 1f else 0f,
-                    animationSpec = if (isSelected) {
-                        spring(dampingRatio = 0.75f, stiffness = Spring.StiffnessLow)
-                    } else {
-                        tween(320, easing = FastOutSlowInEasing)
-                    },
-                    label = "barFill"
+                // The full colour fades in on the picked bar and back out on the one let go
+                val barColor by animateColorAsState(
+                    targetValue = if (isSelected) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
+                    animationSpec = tween(400, easing = FastOutSlowInEasing),
+                    label = "barColor"
                 )
                 // The picked bar stands a touch wider than the rest
                 val width by animateFloatAsState(
@@ -170,7 +163,6 @@ fun WeeklyRhythmChart(
                     animationSpec = tween(300),
                     label = "dayLabelColor"
                 )
-                val primary = MaterialTheme.colorScheme.primary
 
                 Column(
                     modifier = Modifier
@@ -203,16 +195,7 @@ fun WeeklyRhythmChart(
                                     .fillMaxHeight((fraction * grow.value).coerceAtLeast(0.04f))
                                     .graphicsLayer { scaleX = width }
                                     .clip(RoundedCornerShape(MaterialTheme.corners.medium))
-                                    .background(primary.copy(alpha = 0.4f))
-                                    // The full colour, rising from the base as the bar is picked
-                                    .drawBehind {
-                                        val risen = size.height * fill.coerceIn(0f, 1f)
-                                        drawRect(
-                                            color = primary,
-                                            topLeft = Offset(0f, size.height - risen),
-                                            size = Size(size.width, risen)
-                                        )
-                                    }
+                                    .background(barColor)
                             )
                         }
                     }
