@@ -2,7 +2,7 @@
 <!-- Machine-written translation; have a native speaker review before release. -->
 <resources>
     <string name="app_description">Sessions vous aide à développer votre concentration et votre discipline, une session consciente à la fois. Suivez votre temps, protégez votre attention et progressez un peu chaque jour.</string>
-    <string name="version">Version 6.1.0</string>
+    <string name="version">Version %1$s</string>
     <string name="about">À propos</string>
     <string name="back">Retour</string>
     <string name="state_selected">Sélectionné</string>

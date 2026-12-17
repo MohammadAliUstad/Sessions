@@ -2,7 +2,7 @@
 <!-- Machine-written translation; have a native speaker review before release. -->
 <resources>
     <string name="app_description">Sessions помогает развивать сосредоточенность и дисциплину – одна осознанная сессия за другой. Следи за своим временем, береги внимание и становись немного лучше каждый день.</string>
-    <string name="version">Версия 6.1.0</string>
+    <string name="version">Версия %1$s</string>
     <string name="about">О приложении</string>
     <string name="back">Назад</string>
     <string name="state_selected">Выбрано</string>

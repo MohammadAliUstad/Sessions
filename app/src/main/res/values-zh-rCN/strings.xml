@@ -2,7 +2,7 @@
 <!-- Machine-written translation; have a native speaker review before release. -->
 <resources>
     <string name="app_description">Sessions 帮助你通过一次次专注的练习，培养专注力与自律。记录时间，守护注意力，每天进步一点点。</string>
-    <string name="version">版本 6.1.0</string>
+    <string name="version">版本 %1$s</string>
     <string name="about">关于</string>
     <string name="back">返回</string>
     <string name="state_selected">已选择</string>

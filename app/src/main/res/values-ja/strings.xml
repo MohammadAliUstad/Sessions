@@ -2,7 +2,7 @@
 <!-- Machine-written translation; have a native speaker review before release. -->
 <resources>
     <string name="app_description">Sessions は、意識的なセッションを一つずつ重ねて、集中力と習慣づくりを後押しします。時間を記録し、集中を守り、毎日少しずつ成長しましょう。</string>
-    <string name="version">バージョン 6.1.0</string>
+    <string name="version">バージョン %1$s</string>
     <string name="about">アプリについて</string>
     <string name="back">戻る</string>
     <string name="state_selected">選択中</string>

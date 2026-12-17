@@ -2,7 +2,7 @@
 <!-- Machine-written translation; have a native speaker review before release. -->
 <resources>
     <string name="app_description">O Sessions ajuda você a criar foco e disciplina, uma sessão consciente de cada vez. Acompanhe seu tempo, proteja sua atenção e evolua um pouco a cada dia.</string>
-    <string name="version">Versão 6.1.0</string>
+    <string name="version">Versão %1$s</string>
     <string name="about">Sobre</string>
     <string name="back">Voltar</string>
     <string name="state_selected">Selecionado</string>

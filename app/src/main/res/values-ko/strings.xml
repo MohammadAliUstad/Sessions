@@ -2,7 +2,7 @@
 <!-- Machine-written translation; have a native speaker review before release. -->
 <resources>
     <string name="app_description">Sessions는 의식적인 세션을 하나씩 쌓아 집중력과 자기 관리를 기르도록 도와줍니다. 시간을 기록하고, 집중을 지키고, 매일 조금씩 성장하세요.</string>
-    <string name="version">버전 6.1.0</string>
+    <string name="version">버전 %1$s</string>
     <string name="about">정보</string>
     <string name="back">뒤로</string>
     <string name="state_selected">선택됨</string>

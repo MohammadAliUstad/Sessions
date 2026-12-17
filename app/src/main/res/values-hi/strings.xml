@@ -2,7 +2,7 @@
 <!-- Machine-written translation; have a native speaker review before release. -->
 <resources>
     <string name="app_description">Sessions आपको एक-एक सजग सेशन के ज़रिए फ़ोकस और अनुशासन बनाने में मदद करता है। अपना समय ट्रैक करें, अपने ध्यान की रक्षा करें और हर दिन थोड़ा आगे बढ़ें।</string>
-    <string name="version">वर्शन 6.1.0</string>
+    <string name="version">वर्शन %1$s</string>
     <string name="about">जानकारी</string>
     <string name="back">वापस</string>
     <string name="state_selected">चुना गया</string>

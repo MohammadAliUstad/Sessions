@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name" translatable="false">Sessions</string>
     <string name="app_description">Sessions helps you build focus and discipline, one mindful session at a time. Track your time, protect your attention, and grow a little every day.</string>
-    <string name="version">Version 6.1.0</string>
+    <string name="version">Version %1$s</string>
 
 
     <string name="about">About</string>

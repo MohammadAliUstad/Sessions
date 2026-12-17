@@ -358,7 +358,7 @@ fun SettingsScreen(
             item {
                 SettingsListItem(
                     title = stringResource(R.string.settings_about_sessions),
-                    subtitle = stringResource(R.string.version),
+                    subtitle = stringResource(R.string.version, BuildConfig.VERSION_NAME),
                     index = 0,
                     totalCount = 4,
                     onClick = onAbout
