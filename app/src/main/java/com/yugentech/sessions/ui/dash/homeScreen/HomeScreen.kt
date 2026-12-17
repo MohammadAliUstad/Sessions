@@ -176,10 +176,9 @@ fun HomeScreen(
 
                 val stopwatchActions = StopwatchActions(
                     onTaskClick = { activeDialog = ActiveDialog.TaskSelection; gesture() },
-                    onToggle = {
-                        stopwatchViewModel.toggle()
-                        haptic.performHapticFeedback(HapticFeedbackType.GestureEnd)
-                    },
+                    // No haptic here: starting and pausing buzz through the alerts, as the timer's
+                    // play button does (and following the vibration setting)
+                    onToggle = { stopwatchViewModel.toggle() },
                     onLap = {
                         stopwatchViewModel.lap()
                         haptic.performHapticFeedback(HapticFeedbackType.Confirm)
