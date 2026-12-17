@@ -55,6 +55,11 @@
             android:name=".notification.reminders.ReminderReceiver"
             android:enabled="true"
             android:exported="false" />
+        <!-- The stopwatch notification's Pause / Resume and Lap buttons -->
+        <receiver
+            android:name=".stopwatch.StopwatchActionReceiver"
+            android:enabled="true"
+            android:exported="false" />
         <receiver
             android:name=".notification.reminders.BootReceiver"
             android:enabled="true"

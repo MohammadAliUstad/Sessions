@@ -28,7 +28,21 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import com.yugentech.sessions.stopwatch.HomeMode
+import com.yugentech.sessions.stopwatch.StopwatchState
+import com.yugentech.sessions.stopwatch.StopwatchViewModel
 import com.yugentech.sessions.templates.viewmodel.TemplateViewModel
+import com.yugentech.sessions.timer.state.TimerMode
+import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.HomeModeSwitch
+import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.HomeModeSwitchHeight
+import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.StopwatchActions
+import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.StopwatchFinishDialog
+import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.StopwatchHome
 import com.yugentech.sessions.theme.config.HomeLayout
 import com.yugentech.sessions.theme.viewmodel.ThemeViewModel
 import com.yugentech.sessions.timer.viewmodel.TimerViewModel
@@ -58,7 +72,8 @@ fun HomeScreen(
     timerViewModel: TimerViewModel,
     userId: String,
     templateViewModel: TemplateViewModel = koinViewModel(),
-    themeViewModel: ThemeViewModel = koinViewModel()
+    themeViewModel: ThemeViewModel = koinViewModel(),
+    stopwatchViewModel: StopwatchViewModel = koinViewModel()
 ) {
     val themeConfig by themeViewModel.themeConfiguration.collectAsStateWithLifecycle()
     val timerState by timerViewModel.timerState.collectAsStateWithLifecycle()
@@ -68,6 +83,9 @@ fun HomeScreen(
     val showGoalReached by timerViewModel.showGoalReachedDialog.collectAsStateWithLifecycle()
     val setsRemainingToConfirm by timerViewModel.showFinishConfirmation.collectAsStateWithLifecycle()
     val homeDataState by homeViewModel.dataState.collectAsStateWithLifecycle()
+    val stopwatchState by stopwatchViewModel.state.collectAsStateWithLifecycle()
+    val homeMode by stopwatchViewModel.homeMode.collectAsStateWithLifecycle()
+    val stopwatchMode = homeMode == HomeMode.Stopwatch
 
     val config = timerState.timerConfig
     val isSessionActive = !timerState.isIdle
@@ -77,6 +95,7 @@ fun HomeScreen(
     val context = view.context
     val scrollState = rememberScrollState()
     var activeDialog by remember { mutableStateOf(ActiveDialog.None) }
+    var showStopwatchFinish by remember { mutableStateOf(false) }
 
     LaunchedEffect(userId) {
         homeViewModel.initUserData(userId)
@@ -93,14 +112,16 @@ fun HomeScreen(
             val inset = topBarInset
             val bottomInset = bottomBarInset
             // The space between the top bar and the floating nav dock
-            val screenHeight = maxHeight - inset - bottomInset
+            // ...less the Pomodoro / Stopwatch switch, which always keeps its place at the top
+            val screenHeight = maxHeight - inset - bottomInset - HomeModeSwitchHeight
 
             // The newer layouts get a living glow across the top, up under the bar; Classic stays as it was
             if (themeConfig.homeLayout != HomeLayout.CLASSIC && themeConfig.showHomeGradient) {
+                // The stopwatch is always focus time, so it glows in the focus colour
                 AliveGradient(
-                    mode = timerState.currentMode,
-                    running = timerState.isTimerRunning,
-                    sessionActive = !timerState.isIdle,
+                    mode = if (stopwatchMode) TimerMode.Focus else timerState.currentMode,
+                    running = if (stopwatchMode) stopwatchState.isRunning else timerState.isTimerRunning,
+                    sessionActive = if (stopwatchMode) !stopwatchState.isIdle else !timerState.isIdle,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(maxHeight * 0.45f)
@@ -138,11 +159,60 @@ fun HomeScreen(
                     onSkip = { timerViewModel.skipToNextMode() }
                 )
 
-                // The chosen design; every one draws the same session and opens the same sheets
-                when (themeConfig.homeLayout) {
-                    HomeLayout.CLASSIC -> ClassicHome(ui, actions, screenHeight)
-                    HomeLayout.REFINED -> RefinedHome(ui, actions, screenHeight)
-                    HomeLayout.STUDIO -> StudioHome(ui, actions, screenHeight)
+                // Offered only while neither the timer nor the stopwatch is going
+                HomeModeSwitch(
+                    mode = homeMode,
+                    available = timerState.isIdle && stopwatchState.isIdle,
+                    onChange = { mode ->
+                        stopwatchViewModel.setHomeMode(mode)
+                        gesture()
+                    }
+                )
+
+                val stopwatchActions = StopwatchActions(
+                    onTaskClick = { activeDialog = ActiveDialog.TaskSelection; gesture() },
+                    onToggle = {
+                        stopwatchViewModel.toggle()
+                        haptic.performHapticFeedback(HapticFeedbackType.GestureEnd)
+                    },
+                    onLap = {
+                        stopwatchViewModel.lap()
+                        haptic.performHapticFeedback(HapticFeedbackType.Confirm)
+                    },
+                    onFinish = {
+                        gesture()
+                        // Under a minute isn't logged (as with the timer), so there's nothing to ask
+                        if (stopwatchState.elapsedMs() < StopwatchState.MIN_LOGGED_MS) {
+                            stopwatchViewModel.discard()
+                        } else {
+                            stopwatchViewModel.pause()
+                            showStopwatchFinish = true
+                        }
+                    }
+                )
+
+                AnimatedContent(
+                    targetState = stopwatchMode,
+                    transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(200)) },
+                    contentAlignment = Alignment.TopCenter,
+                    label = "homeMode"
+                ) { showStopwatch ->
+                    if (showStopwatch) {
+                        StopwatchHome(
+                            layout = themeConfig.homeLayout,
+                            state = stopwatchState,
+                            task = config.sessionTask,
+                            actions = stopwatchActions,
+                            screenHeight = screenHeight
+                        )
+                    } else {
+                        // The chosen design; every one draws the same session and opens the same sheets
+                        when (themeConfig.homeLayout) {
+                            HomeLayout.CLASSIC -> ClassicHome(ui, actions, screenHeight)
+                            HomeLayout.REFINED -> RefinedHome(ui, actions, screenHeight)
+                            HomeLayout.STUDIO -> StudioHome(ui, actions, screenHeight)
+                        }
+                    }
                 }
 
                 if (activeDialog != ActiveDialog.None) {
@@ -278,6 +348,25 @@ fun HomeScreen(
                 }
 
 
+            }
+
+            if (showStopwatchFinish) {
+                val now = System.currentTimeMillis()
+                StopwatchFinishDialog(
+                    elapsedSeconds = (stopwatchState.elapsedMs(now) / 1000L).toInt(),
+                    questions = stopwatchState.questionsAtFinish(now),
+                    task = config.sessionTask,
+                    onSave = {
+                        stopwatchViewModel.finish(config.sessionTask)
+                        showStopwatchFinish = false
+                    },
+                    onDiscard = {
+                        stopwatchViewModel.discard()
+                        showStopwatchFinish = false
+                    },
+                    // Keeps the run, paused, to carry on with
+                    onDismiss = { showStopwatchFinish = false }
+                )
             }
 
             if (showGoalReached) {

@@ -788,4 +788,23 @@
     <string name="account_import_subtitle">Restaurez à partir d\'un fichier de sauvegarde, même créé en tant qu\'invité. Il sera synchronisé avec votre compte.</string>
     <string name="account_export_subtitle">Créez un fichier de sauvegarde. Ouvrez-le n\'importe où, même en tant qu\'invité.</string>
     <string name="guest_export_and_exit">Exporter et quitter</string>
+
+    <!-- Stopwatch -->
+    <string name="stopwatch_title">Chronomètre</string>
+    <string name="home_mode_pomodoro">Pomodoro</string>
+    <string name="stopwatch_lap">Tour</string>
+    <string name="stopwatch_question">Question %1$d</string>
+    <string name="stopwatch_question_short">Q%1$d</string>
+    <string name="stopwatch_question_timer">Question %1$d · %2$s</string>
+    <string name="stopwatch_paused_at">En pause à %1$s</string>
+    <string name="stopwatch_empty_title">Chronométrez chaque question</string>
+    <string name="stopwatch_empty_body">Touchez Tour après chaque question pour voir le temps passé.</string>
+    <string name="stopwatch_average">Moy. %1$s</string>
+    <string name="stopwatch_timing_for">Chronométrage</string>
+    <string name="stopwatch_finish_title">Enregistrer cet entraînement ?</string>
+    <string name="stopwatch_logged_to">Enregistré dans %1$s</string>
+    <plurals name="stopwatch_questions">
+        <item quantity="one">%d question</item>
+        <item quantity="other">%d questions</item>
+    </plurals>
 </resources>

@@ -946,4 +946,23 @@
     <string name="account_import_subtitle">Restore from a backup file, even one made as a guest. It syncs to your account.</string>
     <string name="account_export_subtitle">Create a backup file. Open it anywhere, even as a guest.</string>
     <string name="guest_export_and_exit">Export and exit</string>
+
+    <!-- Stopwatch -->
+    <string name="stopwatch_title">Stopwatch</string>
+    <string name="home_mode_pomodoro">Pomodoro</string>
+    <string name="stopwatch_lap">Lap</string>
+    <string name="stopwatch_question">Question %1$d</string>
+    <string name="stopwatch_question_short">Q%1$d</string>
+    <string name="stopwatch_question_timer">Question %1$d · %2$s</string>
+    <string name="stopwatch_paused_at">Paused at %1$s</string>
+    <string name="stopwatch_empty_title">Time each question</string>
+    <string name="stopwatch_empty_body">Tap Lap as you finish each one to see how long it took.</string>
+    <string name="stopwatch_average">Avg %1$s</string>
+    <string name="stopwatch_timing_for">Timing</string>
+    <string name="stopwatch_finish_title">Save this practice?</string>
+    <string name="stopwatch_logged_to">Logged to %1$s</string>
+    <plurals name="stopwatch_questions">
+        <item quantity="one">%d question</item>
+        <item quantity="other">%d questions</item>
+    </plurals>
 </resources>

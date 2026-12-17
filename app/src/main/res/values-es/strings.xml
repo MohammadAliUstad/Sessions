@@ -788,4 +788,23 @@
     <string name="account_import_subtitle">Restaura desde un archivo de copia de seguridad, incluso uno creado como invitado. Se sincroniza con tu cuenta.</string>
     <string name="account_export_subtitle">Crea un archivo de copia de seguridad. Ábrelo en cualquier lugar, incluso como invitado.</string>
     <string name="guest_export_and_exit">Exportar y salir</string>
+
+    <!-- Stopwatch -->
+    <string name="stopwatch_title">Cronómetro</string>
+    <string name="home_mode_pomodoro">Pomodoro</string>
+    <string name="stopwatch_lap">Vuelta</string>
+    <string name="stopwatch_question">Pregunta %1$d</string>
+    <string name="stopwatch_question_short">P%1$d</string>
+    <string name="stopwatch_question_timer">Pregunta %1$d · %2$s</string>
+    <string name="stopwatch_paused_at">En pausa en %1$s</string>
+    <string name="stopwatch_empty_title">Cronometra cada pregunta</string>
+    <string name="stopwatch_empty_body">Toca Vuelta al terminar cada una para ver cuánto tardaste.</string>
+    <string name="stopwatch_average">Media %1$s</string>
+    <string name="stopwatch_timing_for">Cronometrando</string>
+    <string name="stopwatch_finish_title">¿Guardar esta práctica?</string>
+    <string name="stopwatch_logged_to">Se guardará en %1$s</string>
+    <plurals name="stopwatch_questions">
+        <item quantity="one">%d pregunta</item>
+        <item quantity="other">%d preguntas</item>
+    </plurals>
 </resources>

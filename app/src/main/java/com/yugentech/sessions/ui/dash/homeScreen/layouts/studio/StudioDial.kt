@@ -160,7 +160,7 @@ fun StudioDial(
     }
 }
 
-private fun DrawScope.drawFace(
+internal fun DrawScope.drawFace(
     faceTop: Color,
     faceBottom: Color,
     rimLight: Color,
@@ -241,7 +241,7 @@ private fun DrawScope.drawFace(
 
 /** "MM:SS", each digit rolling down into place as it changes, the way a counter turns over. */
 @Composable
-private fun RollingClock(seconds: Int, style: TextStyle, color: Color) {
+internal fun RollingClock(seconds: Int, style: TextStyle, color: Color) {
     val text = formatClock(seconds)
     Row {
         text.forEachIndexed { index, char ->

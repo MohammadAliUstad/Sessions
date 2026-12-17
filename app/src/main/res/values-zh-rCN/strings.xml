@@ -758,4 +758,22 @@
     <string name="account_import_subtitle">从备份文件恢复，包括以访客身份创建的备份。它会同步到你的账号。</string>
     <string name="account_export_subtitle">创建备份文件。可在任何地方打开，访客模式下也可以。</string>
     <string name="guest_export_and_exit">导出并退出</string>
+
+    <!-- Stopwatch -->
+    <string name="stopwatch_title">秒表</string>
+    <string name="home_mode_pomodoro">番茄钟</string>
+    <string name="stopwatch_lap">计次</string>
+    <string name="stopwatch_question">第 %1$d 题</string>
+    <string name="stopwatch_question_short">第%1$d题</string>
+    <string name="stopwatch_question_timer">第 %1$d 题 · %2$s</string>
+    <string name="stopwatch_paused_at">暂停于 %1$s</string>
+    <string name="stopwatch_empty_title">为每道题计时</string>
+    <string name="stopwatch_empty_body">每做完一道题就点按“计次”，即可看到用时。</string>
+    <string name="stopwatch_average">平均 %1$s</string>
+    <string name="stopwatch_timing_for">正在计时</string>
+    <string name="stopwatch_finish_title">保存这次练习？</string>
+    <string name="stopwatch_logged_to">将记录到 %1$s</string>
+    <plurals name="stopwatch_questions">
+        <item quantity="other">%d 道题</item>
+    </plurals>
 </resources>

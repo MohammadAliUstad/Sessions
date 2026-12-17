@@ -758,4 +758,22 @@
     <string name="account_import_subtitle">백업 파일에서 복원해요. 게스트일 때 만든 파일도 괜찮아요. 계정에 동기화돼요.</string>
     <string name="account_export_subtitle">백업 파일을 만들어요. 게스트로도 어디서든 열 수 있어요.</string>
     <string name="guest_export_and_exit">내보내고 종료</string>
+
+    <!-- Stopwatch -->
+    <string name="stopwatch_title">스톱워치</string>
+    <string name="home_mode_pomodoro">뽀모도로</string>
+    <string name="stopwatch_lap">랩</string>
+    <string name="stopwatch_question">문제 %1$d</string>
+    <string name="stopwatch_question_short">문%1$d</string>
+    <string name="stopwatch_question_timer">문제 %1$d · %2$s</string>
+    <string name="stopwatch_paused_at">%1$s에서 일시정지</string>
+    <string name="stopwatch_empty_title">문제마다 시간 재기</string>
+    <string name="stopwatch_empty_body">문제를 하나 풀 때마다 랩을 탭하면 걸린 시간을 볼 수 있어요.</string>
+    <string name="stopwatch_average">평균 %1$s</string>
+    <string name="stopwatch_timing_for">측정 중</string>
+    <string name="stopwatch_finish_title">이 연습을 저장할까요?</string>
+    <string name="stopwatch_logged_to">%1$s에 기록됩니다</string>
+    <plurals name="stopwatch_questions">
+        <item quantity="other">%d문제</item>
+    </plurals>
 </resources>
