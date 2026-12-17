@@ -246,6 +246,8 @@ internal fun FocusScene(active: Boolean) {
         progress = 0f
     }
     val accent = modeColor(TimerMode.Focus)
+    // On its side the demo has a short screen's height to itself: a smaller dial, a tighter gap
+    val landscape = isLandscape()
 
     val remaining = (DEMO_FOCUS_SECONDS * (1f - progress)).toInt()
 
@@ -293,8 +295,7 @@ internal fun FocusScene(active: Boolean) {
                     isSessionActive = running || (progress > 0f && !full),
                     idleHint = stringResource(R.string.onboarding_focus_idle),
                     showEndTime = false,
-                    // Smaller on its side, where the dial has the height of a short screen to itself
-                    dialSize = if (isLandscape()) 180.dp else 220.dp,
+                    dialSize = if (landscape) 160.dp else 220.dp,
                     timeFontSize = 48.sp,
                     // A light wash of the ring's own colour, rather than Home's darker surface track
                     trackColor = accent.copy(alpha = 0.18f),
@@ -305,7 +306,7 @@ internal fun FocusScene(active: Boolean) {
                     completeBody = stringResource(R.string.onboarding_focus_complete_body)
                 )
             }
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(if (landscape) 8.dp else 20.dp))
             AnimatedContent(
                 targetState = full,
                 transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(150)) },
