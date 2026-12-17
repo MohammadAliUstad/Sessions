@@ -28,7 +28,7 @@ import com.yugentech.sessions.ui.dash.homeScreen.layouts.shared.minusDialMargin
 
 /**
  * The original Home, exactly as it was: header chips, wavy ring, plan or progress card, button
- * group. In landscape the ring takes the left half and the rest stacks down the right.
+ * group. In landscape the task and ring take the left half, the card and buttons the right.
  */
 @Composable
 fun ClassicHome(ui: HomeUi, actions: HomeActions, screenHeight: Dp) {
@@ -36,9 +36,9 @@ fun ClassicHome(ui: HomeUi, actions: HomeActions, screenHeight: Dp) {
         val margin = MaterialTheme.spacing.m
         HomeLandscapeSplit(
             screenHeight = screenHeight,
+            top = { ClassicHeader(ui, actions) },
             dial = { size -> ClassicTimer(ui, size.minusDialMargin(margin)) }
         ) {
-            ClassicHeader(ui, actions)
             ClassicCard(ui, actions)
             ClassicControls(ui, actions)
         }

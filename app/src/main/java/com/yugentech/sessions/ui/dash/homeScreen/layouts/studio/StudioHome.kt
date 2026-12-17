@@ -49,8 +49,8 @@ import com.yugentech.sessions.ui.dash.homeScreen.layouts.shared.taskTapArea
  * Studio: Home as one calm composition. The day and the task set the scene at the top; the dial
  * holds the middle; the plan (or, once started, the session) sits beneath it; and the controls
  * float in a dock at the bottom. A faint wash of the mode's colour falls from the top of the
- * screen and deepens while the clock runs. In landscape the dial takes the left half and the
- * rest stacks down the right.
+ * screen and deepens while the clock runs. In landscape the task and dial take the left half,
+ * the card and dock the right.
  */
 @Composable
 fun StudioHome(ui: HomeUi, actions: HomeActions, screenHeight: Dp) {
@@ -58,10 +58,9 @@ fun StudioHome(ui: HomeUi, actions: HomeActions, screenHeight: Dp) {
     if (isLandscape()) {
         HomeLandscapeSplit(
             screenHeight = screenHeight,
+            top = { StudioTop(ui, actions) },
             dial = { size -> StudioDialFor(ui, size) }
         ) {
-            StudioTop(ui, actions)
-            Spacer(Modifier.height(8.dp))
             StudioMiddle(ui, actions)
             Spacer(Modifier.height(12.dp))
             StudioControls(ui, actions)

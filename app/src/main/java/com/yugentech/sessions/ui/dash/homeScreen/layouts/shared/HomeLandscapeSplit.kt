@@ -1,7 +1,7 @@
 package com.yugentech.sessions.ui.dash.homeScreen.layouts.shared
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -13,15 +13,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.min
 
 /**
- * Home on its side. A sideways phone is wide and short, so the dial takes the left half at
- * the full height there is, and everything else (the task, the plan or the session, and the
- * controls) stacks down the right. [dial] is told how big it can be; [side] fills the right.
+ * Home on its side. A sideways phone is wide and short, so the page splits in two: the task
+ * ([top]) over the dial on the left, and the plan or session and the controls ([side]) down the
+ * right. Neither half holds more than a short screen's height. [dial] is told how big it can be:
+ * as much as the left half has left under the task, in both directions.
  */
 @Composable
 fun HomeLandscapeSplit(
     screenHeight: Dp,
+    top: @Composable () -> Unit,
     dial: @Composable (size: Dp) -> Unit,
     side: @Composable ColumnScope.() -> Unit
 ) {
@@ -32,13 +35,23 @@ fun HomeLandscapeSplit(
             .heightIn(min = minHeight),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
+        BoxWithConstraints(
             modifier = Modifier
                 .weight(1f)
-                .heightIn(min = minHeight),
-            contentAlignment = Alignment.Center
+                .heightIn(min = minHeight)
         ) {
-            dial(landscapeDialSize(screenHeight))
+            val size = min(screenHeight - TopAllowance - 16.dp, maxWidth - 16.dp)
+                .coerceIn(140.dp, 300.dp)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = minHeight),
+                verticalArrangement = Arrangement.SpaceEvenly,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                top()
+                dial(size)
+            }
         }
         Column(
             modifier = Modifier
@@ -52,9 +65,8 @@ fun HomeLandscapeSplit(
     }
 }
 
-/** As tall as the page allows with a little air above and below, within what still reads well. */
-private fun landscapeDialSize(screenHeight: Dp): Dp =
-    (screenHeight - 24.dp).coerceIn(160.dp, 300.dp)
+/** Room kept for the task above the dial: every layout's header fits in about this much. */
+private val TopAllowance = 80.dp
 
 /** For dials that add their own margin all round (the ring of Classic and Refined). */
-fun Dp.minusDialMargin(margin: Dp): Dp = (this - margin * 2).coerceAtLeast(140.dp)
+fun Dp.minusDialMargin(margin: Dp): Dp = (this - margin * 2).coerceAtLeast(120.dp)

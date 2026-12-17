@@ -24,7 +24,7 @@ import com.yugentech.sessions.ui.dash.homeScreen.layouts.shared.minusDialMargin
 
 /**
  * The calmer take: a status line over the task, the ring in the mode's colour, and a single plan
- * card. In landscape the ring takes the left half and the rest stacks down the right.
+ * card. In landscape the task and ring take the left half, the card and buttons the right.
  */
 @Composable
 fun RefinedHome(ui: HomeUi, actions: HomeActions, screenHeight: Dp) {
@@ -32,9 +32,9 @@ fun RefinedHome(ui: HomeUi, actions: HomeActions, screenHeight: Dp) {
         val margin = MaterialTheme.spacing.m
         HomeLandscapeSplit(
             screenHeight = screenHeight,
+            top = { RefinedTop(ui, actions) },
             dial = { size -> RefinedDial(ui, size.minusDialMargin(margin)) }
         ) {
-            RefinedTop(ui, actions)
             RefinedCard(ui, actions)
             RefinedControls(ui, actions)
         }

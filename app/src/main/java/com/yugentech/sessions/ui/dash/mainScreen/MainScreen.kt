@@ -207,12 +207,16 @@ fun MainScreen(
             .fillMaxSize()
             .nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            TopAppBar(
-                currentScreen = currentScreen,
-                profileViewModel = profileViewModel,
-                onDeleteAllSessions = { showDeleteAllDialog = true },
-                scrollBehavior = scrollBehavior
-            )
+            // Sideways, Home gives the bar's height to the timer: the bar there only carries a
+            // motivating line, and a short screen needs every bit of height
+            if (!(landscape && currentScreen == BottomBarScreen.Home)) {
+                TopAppBar(
+                    currentScreen = currentScreen,
+                    profileViewModel = profileViewModel,
+                    onDeleteAllSessions = { showDeleteAllDialog = true },
+                    scrollBehavior = scrollBehavior
+                )
+            }
         },
         bottomBar = {
             if (!landscape) {
