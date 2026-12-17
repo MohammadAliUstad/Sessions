@@ -28,8 +28,8 @@ android {
         applicationId = "com.yugentech.sessions"
         minSdk = 24
         targetSdk = 37
-        versionCode = 30
-        versionName = "6.1.0"
+        versionCode = 31
+        versionName = "6.2.0"
 
         val webClientId = localProperties.getProperty("WEB_CLIENT_ID") ?: ""
         resValue("string", "web_client_id", webClientId)
