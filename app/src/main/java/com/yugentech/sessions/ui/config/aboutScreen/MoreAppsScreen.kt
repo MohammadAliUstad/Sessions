@@ -168,8 +168,7 @@ fun MoreAppsScreen(
             item { SectionDivider() }
 
             // --- Mynt ---
-            // Not on the Play Store yet, so it shows Coming soon
-            item { MyntHeroSection(onDownloadClick = null) }
+            item { MyntHeroSection(onDownloadClick = { openPlayStore(context, "com.yugentech.mynt") }) }
 
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -181,7 +180,7 @@ fun MoreAppsScreen(
             item { SectionDivider() }
 
             // --- Hajime ---
-            item { HajimeHeroSection() }
+            item { HajimeHeroSection(onDownloadClick = { openPlayStore(context, "com.yugentech.hajime") }) }
 
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -193,7 +192,7 @@ fun MoreAppsScreen(
             item { SectionDivider() }
 
             // --- Ryori ---
-            item { RyoriHeroSection() }
+            item { RyoriHeroSection(onDownloadClick = { openPlayStore(context, "com.yugentech.ryori") }) }
 
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -338,13 +337,13 @@ private fun QuillCapabilitiesCarousel() {
 // ============================== Ryori ==============================
 
 @Composable
-private fun RyoriHeroSection() {
+private fun RyoriHeroSection(onDownloadClick: () -> Unit) {
     AppHeroSection(
         name = "Ryori",
         tagline = stringResource(R.string.ryori_tagline),
         iconBackground = RyoriIconBackground,
         animationMillis = 1200,
-        onDownloadClick = null
+        onDownloadClick = onDownloadClick
     ) { isAnimating ->
         // Fills the tile: the drawable has a margin round the burger (still 64dp), so the buns
         // slide in from the tile's edges.
@@ -471,13 +470,13 @@ private fun MyntCapabilitiesCarousel() {
 // ============================== Hajime ==============================
 
 @Composable
-private fun HajimeHeroSection() {
+private fun HajimeHeroSection(onDownloadClick: () -> Unit) {
     AppHeroSection(
         name = "Hajime",
         tagline = stringResource(R.string.hajime_tagline),
         iconBackground = HajimeIconBackground,
         animationMillis = 1660,
-        onDownloadClick = null
+        onDownloadClick = onDownloadClick
     ) { isAnimating ->
         AnimatedHajimeIcon(
             isAnimating = isAnimating,
@@ -880,13 +879,13 @@ fun MoreFromUsSheet(onDismiss: () -> Unit, onSeeAll: () -> Unit) {
         SheetEntry("Quill", stringResource(R.string.quill_tagline), "com.yugentech.quill", QuillIconBackground, 1900) {
             AnimatedQuillIcon(isAnimating = it, modifier = Modifier.requiredSize(41.dp))
         },
-        SheetEntry("Mynt", stringResource(R.string.mynt_tagline), null, MyntIconBackground, 1300) {
+        SheetEntry("Mynt", stringResource(R.string.mynt_tagline), "com.yugentech.mynt", MyntIconBackground, 1300) {
             AnimatedMyntIcon(isAnimating = it, modifier = Modifier.requiredSize(84.dp))
         },
-        SheetEntry("Hajime", stringResource(R.string.hajime_tagline), null, HajimeIconBackground, 1660) {
+        SheetEntry("Hajime", stringResource(R.string.hajime_tagline), "com.yugentech.hajime", HajimeIconBackground, 1660) {
             AnimatedHajimeIcon(isAnimating = it, modifier = Modifier.requiredSize(100.dp))
         },
-        SheetEntry("Ryori", stringResource(R.string.ryori_tagline), null, RyoriIconBackground, 1200) {
+        SheetEntry("Ryori", stringResource(R.string.ryori_tagline), "com.yugentech.ryori", RyoriIconBackground, 1200) {
             AnimatedRyoriIcon(isAnimating = it, modifier = Modifier.requiredSize(56.dp))
         }
     )
