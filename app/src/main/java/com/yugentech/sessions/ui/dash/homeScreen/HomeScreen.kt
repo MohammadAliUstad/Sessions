@@ -183,8 +183,9 @@ fun HomeScreen(
                         stopwatchViewModel.lap()
                         haptic.performHapticFeedback(HapticFeedbackType.Confirm)
                     },
+                    // No haptic here either: finishing pauses (or ends) the run, which buzzes
+                    // through the stop alert
                     onFinish = {
-                        gesture()
                         // Under a minute isn't logged (as with the timer), so there's nothing to ask
                         if (stopwatchState.elapsedMs() < StopwatchState.MIN_LOGGED_MS) {
                             stopwatchViewModel.discard()
