@@ -30,12 +30,10 @@
 
         <activity
             android:name=".MainActivity"
-            android:configChanges="locale|layoutDirection|screenLayout"
+            android:configChanges="locale|layoutDirection|screenLayout|orientation|screenSize|smallestScreenSize|keyboardHidden"
             android:exported="true"
-            android:screenOrientation="portrait"
             android:theme="@style/Theme.Sessions.SplashScreen"
-            android:windowSoftInputMode="adjustResize"
-            tools:ignore="DiscouragedApi,LockedOrientationActivity">
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -55,6 +53,11 @@
 
         <receiver
             android:name=".notification.reminders.ReminderReceiver"
+            android:enabled="true"
+            android:exported="false" />
+        <!-- The stopwatch notification's Pause / Resume and Lap buttons -->
+        <receiver
+            android:name=".stopwatch.StopwatchActionReceiver"
             android:enabled="true"
             android:exported="false" />
         <receiver

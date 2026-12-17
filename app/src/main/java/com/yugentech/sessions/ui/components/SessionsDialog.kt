@@ -1,5 +1,7 @@
 package com.yugentech.sessions.ui.components
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -72,7 +74,7 @@ fun SessionsDialog(
     BasicAlertDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false),
-        modifier = Modifier.fillMaxWidth(0.86f)
+        modifier = Modifier.dialogWidth(0.86f)
     ) {
         Card(
             shape = RoundedCornerShape(MaterialTheme.corners.extraLarge),
@@ -84,6 +86,7 @@ fun SessionsDialog(
         ) {
             Column(
                 modifier = Modifier
+                    .verticalScroll(rememberScrollState())
                     .padding(MaterialTheme.spacing.l)
                     .fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.m),

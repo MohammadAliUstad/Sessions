@@ -116,10 +116,10 @@ class HomeViewModel(
      * Fills the history with a year of made-up sessions (300 of them) for screenshots and for
      * trying out Insights. Debug builds only, and once per launch so that coming back to Home
      * doesn't add another batch. They save like real sessions, so a signed-in account syncs
-     * them to the cloud.
+     * them to the cloud. Returns whether it started adding them.
      */
-    fun injectDummyData() {
-        if (!BuildConfig.DEBUG || dummyDataInjected) return
+    fun injectDummyData(): Boolean {
+        if (!BuildConfig.DEBUG || dummyDataInjected) return false
         dummyDataInjected = true
 
         viewModelScope.launch {
@@ -204,6 +204,7 @@ class HomeViewModel(
 
             Timber.d("Yearly dummy data injection complete!")
         }
+        return true
     }
 
     fun syncPendingSessions(userId: String? = currentUserId) {

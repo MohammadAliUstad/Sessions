@@ -2,7 +2,7 @@
 <!-- Machine-written translation; have a native speaker review before release. -->
 <resources>
     <string name="app_description">Sessions te ayuda a desarrollar concentración y disciplina, una sesión consciente a la vez. Controla tu tiempo, protege tu atención y crece un poco cada día.</string>
-    <string name="version">Versión 6.1.0</string>
+    <string name="version">Versión %1$s</string>
     <string name="about">Acerca de</string>
     <string name="back">Atrás</string>
     <string name="state_selected">Seleccionado</string>
@@ -512,6 +512,22 @@
     <string name="whats_new_v61_6_body">¿Has iniciado sesión? Ahora también puedes exportar tus sesiones, plantillas y perfil desde Ajustes › Copia de seguridad. ¿Quieres pasarte al modo invitado? Exporta, cierra sesión, toca Invitado e importa el archivo, y todo viene contigo.</string>
     <string name="whats_new_v61_7_title">Estadísticas más vivas</string>
     <string name="whats_new_v61_7_body">Impulso ahora muestra tu racha en una insignia con metas a los 3, 7, 14 y 30 días. Ritmo semanal es un gráfico de barras que puedes tocar día a día, empezando la semana como en tu región, y Reparto de tareas es un gráfico de anillo de en qué se va tu tiempo.</string>
+    <string name="whats_new_v62_1_title">Un cronómetro en Inicio</string>
+    <string name="whats_new_v62_1_body">Cambia Inicio a un cronómetro desde el menú ⋮. Marca vueltas, fija un objetivo por vuelta para llevar el ritmo (o deja que las vueltas empiecen solas para intervalos) y contrólalo desde la notificación. No se guarda en tu historial de sesiones.</string>
+    <string name="whats_new_v62_2_title">Horizontal y tabletas</string>
+    <string name="whats_new_v62_2_body">Sessions ahora gira. Cada pantalla se adapta a un teléfono en horizontal y, en una tableta, Inicio, Perfil y Estadísticas se reparten en dos paneles.</string>
+    <string name="whats_new_v62_3_title">Enfoque de hasta 3 horas</string>
+    <string name="whats_new_v62_3_body">Los bloques de enfoque ahora duran hasta 180 minutos, suficiente para un examen de práctica completo, con duraciones de un toque. Los tiempos largos se ven como 2:59:59 y caben en el dial.</string>
+    <string name="whats_new_v62_4_title">Guardar una plantilla fija la tarea</string>
+    <string name="whats_new_v62_4_body">Al guardar una plantilla nueva, ahora pasa a ser tu tarea actual, así tu próxima sesión se registra con el nombre correcto.</string>
+    <string name="whats_new_v62_5_title">Un dial clásico más sereno</string>
+    <string name="whats_new_v62_5_body">El dial del diseño Clásico ahora brilla suavemente mientras corre, hace rodar sus dígitos y muestra cuándo termina el bloque, sin la etiqueta de modo.</string>
+    <string name="whats_new_v62_6_title">Ritmo semanal más vivo</string>
+    <string name="whats_new_v62_6_body">En Estadísticas, al tocar un día del Ritmo semanal, su barra aparece con un fundido y su tiempo se desliza a la vista.</string>
+    <string name="whats_new_v62_7_title">Funciona desde Android 7</string>
+    <string name="whats_new_v62_7_body">Sessions ahora se instala en teléfonos desde Android 7.</string>
+    <string name="whats_new_v62_8_title">Consigue Mynt, Hajime y Ryori</string>
+    <string name="whats_new_v62_8_body">Las apps de Más de nosotros ya están disponibles: toca Obtener para abrirlas en Google Play.</string>
     <string name="whats_new_v51_1_title">Las plantillas se sincronizan con tu cuenta</string>
     <string name="whats_new_v51_1_body">Tus plantillas de tareas ahora se guardan en tu cuenta. Reinstala la app o inicia sesión en otro teléfono y volverán al instante.</string>
     <string name="whats_new_v51_2_title">Inicio de sesión y registro rediseñados</string>
@@ -632,9 +648,11 @@
     <string name="hajime_feature_6_title">Estadísticas de estudio</string>
     <string name="hajime_feature_6_body">Rachas, un mapa de calor de estudio, tus confusiones más difíciles y tu progreso en cada nivel del JLPT.</string>
     <string name="announcement_got_it">Entendido</string>
-    <string name="announcement_v6_title">Novedades de Sessions 6.0</string>
+    <string name="announcement_v6_title">Novedades de Sessions 6.0.0</string>
     <string name="announcement_v6_message">Hemos añadido el nuevo diseño Studio con un dial estilo reloj, fondos con brillo vivo, animaciones de malla y transiciones más fluidas en toda la app.</string>
-    <string name="announcement_v61_title">Novedades de Sessions 6.1</string>
+    <string name="announcement_v62_title">Novedades de Sessions 6.2.0</string>
+    <string name="announcement_v62_message">Sessions ahora tiene un cronómetro en Inicio, funciona en horizontal y en tabletas, y los bloques de enfoque duran hasta 3 horas.</string>
+    <string name="announcement_v61_title">Novedades de Sessions 6.1.0</string>
     <string name="announcement_v61_message">Sessions ahora habla ruso, estrena un icono más pulido y estadísticas más vivas, y si has iniciado sesión puedes exportar tus datos, incluso para llevarlos al modo invitado.</string>
     <string name="announcement_see_whats_new">Ver novedades</string>
     <string name="announcement_maybe_later">Quizás más tarde</string>
@@ -788,4 +806,31 @@
     <string name="account_import_subtitle">Restaura desde un archivo de copia de seguridad, incluso uno creado como invitado. Se sincroniza con tu cuenta.</string>
     <string name="account_export_subtitle">Crea un archivo de copia de seguridad. Ábrelo en cualquier lugar, incluso como invitado.</string>
     <string name="guest_export_and_exit">Exportar y salir</string>
+
+    <!-- Stopwatch -->
+    <string name="stopwatch_title">Cronómetro</string>
+    <string name="home_mode_pomodoro">Pomodoro</string>
+    <string name="cd_home_mode">Modo de inicio</string>
+    <string name="stopwatch_reset">Reiniciar</string>
+    <string name="stopwatch_lap">Vuelta</string>
+    <string name="stopwatch_lap_number">Vuelta %1$d</string>
+    <string name="stopwatch_lap_timer">Vuelta %1$d · %2$s</string>
+    <string name="stopwatch_paused_at">En pausa en %1$s</string>
+    <string name="stopwatch_empty_title">Marca tus vueltas</string>
+    <string name="stopwatch_empty_body">Toca Vuelta para dividir tu tiempo en partes y ver cuánto duró cada una.</string>
+    <string name="stopwatch_average">Media %1$s</string>
+    <string name="stopwatch_options">Opciones</string>
+    <string name="stopwatch_options_title">Opciones del cronómetro</string>
+    <string name="stopwatch_options_subtitle">Marca el ritmo de tus vueltas o deja que empiecen solas.</string>
+    <string name="stopwatch_lap_target">Objetivo por vuelta</string>
+    <string name="stopwatch_lap_target_body">El anillo se llena hasta él y suena un aviso suave cuando una vuelta lo supera.</string>
+    <string name="stopwatch_lap_target_length">Duración</string>
+    <string name="stopwatch_auto_lap">Vuelta automática</string>
+    <string name="stopwatch_auto_lap_body">Empieza una vuelta nueva cada vez que se cumple el objetivo, para intervalos.</string>
+    <string name="stopwatch_past_target">Vuelta %1$d · pasó %2$s</string>
+    <string name="stopwatch_target_idle">Vueltas de %1$s</string>
+    <plurals name="stopwatch_laps">
+        <item quantity="one">%d vuelta</item>
+        <item quantity="other">%d vueltas</item>
+    </plurals>
 </resources>

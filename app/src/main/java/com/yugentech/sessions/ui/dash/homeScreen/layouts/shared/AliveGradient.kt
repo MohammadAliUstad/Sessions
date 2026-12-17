@@ -53,9 +53,9 @@ private class Mood(
     val reach: Float
 )
 
-private val Idle = Mood(strength = 0.27f, speed = 38f, reach = 0.58f)
-private val Paused = Mood(strength = 0.22f, speed = 18f, reach = 0.58f)
-private val Running = Mood(strength = 0.35f, speed = 72f, reach = 0.68f)
+private val Idle = Mood(strength = 0.36f, speed = 38f, reach = 0.62f)
+private val Paused = Mood(strength = 0.30f, speed = 18f, reach = 0.62f)
+private val Running = Mood(strength = 0.46f, speed = 72f, reach = 0.72f)
 
 /**
  * A living glow across the top of the screen in the selected theme's own colours, built only from
@@ -80,7 +80,7 @@ fun AliveGradient(
     val scheme = MaterialTheme.colorScheme
     val isDark = scheme.background.luminance() < 0.5f
     // Light themes need a gentler hand, or the colour turns muddy over a pale page
-    val themeStrength = if (isDark) 1f else 0.6f
+    val themeStrength = if (isDark) 1f else 0.7f
 
     // The mode's own colour leads; the theme's other two fill in around it
     val (leadTarget, secondTarget, thirdTarget) = when (mode) {
@@ -147,7 +147,8 @@ fun AliveGradient(
 private fun DrawScope.drawCurrents(shift: Float, lead: Color, second: Color, third: Color, alpha: Float) {
     val w = size.width
 
-    val span = w * 1.1f
+    // Narrow enough that each colour reads as its own strip across the screen
+    val span = w * 0.75f
     val front = shift % (span * 2f)
     drawRect(
         brush = Brush.horizontalGradient(
@@ -168,7 +169,8 @@ private fun DrawScope.drawCurrents(shift: Float, lead: Color, second: Color, thi
             endX = back,
             tileMode = TileMode.Mirror
         ),
-        alpha = alpha * 0.6f
+        // Light, so where it crosses the main current the strips stay distinct rather than muddy
+        alpha = alpha * 0.4f
     )
 }
 

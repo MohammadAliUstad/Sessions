@@ -1,5 +1,6 @@
 package com.yugentech.sessions.ui.config.attributionsScreen
 
+import com.yugentech.sessions.ui.components.readableSidePadding
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
@@ -23,7 +24,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalLayoutDirection
 import com.yugentech.sessions.theme.tokens.spacing
 import com.yugentech.sessions.ui.config.attributionsScreen.components.AttributionCarousel // Import the carousel
 import com.yugentech.sessions.ui.config.attributionsScreen.components.AttributionsTopBar
@@ -41,7 +41,6 @@ fun AttributionsScreen(
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val libraries = remember { LicensesContent.libraries }
-    val layoutDirection = LocalLayoutDirection.current
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -53,11 +52,13 @@ fun AttributionsScreen(
         },
         containerColor = MaterialTheme.colorScheme.background
     ) { scaffoldPadding ->
+        // Clear of a sideways phone's cutout and buttons, and a readable column on a wide screen
+        val side = readableSidePadding(MaterialTheme.spacing.m)
         val navBarPadding = WindowInsets.navigationBars.asPaddingValues()
         // The side inset each item takes itself, so the carousel can run edge to edge
         val sidePadding = PaddingValues(
-            start = MaterialTheme.spacing.m + scaffoldPadding.calculateStartPadding(layoutDirection),
-            end = MaterialTheme.spacing.m + scaffoldPadding.calculateEndPadding(layoutDirection)
+            start = side,
+            end = side
         )
 
         LazyColumn(

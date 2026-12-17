@@ -1,5 +1,8 @@
 package com.yugentech.sessions.ui.dash.settingsScreen.components
 
+import com.yugentech.sessions.ui.components.dialogWidth
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import android.content.Context
@@ -40,12 +43,14 @@ fun AlarmPermissionDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false),
-        modifier = Modifier.fillMaxWidth(0.84f),
+        modifier = Modifier.dialogWidth(0.84f),
         title = { Text(text = stringResource(R.string.alarm_permission_title)) },
         text = {
             Column(
                 verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.m),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
             ) {
                 Surface(
                     color = MaterialTheme.colorScheme.surfaceContainerHigh,

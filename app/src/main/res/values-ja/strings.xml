@@ -2,7 +2,7 @@
 <!-- Machine-written translation; have a native speaker review before release. -->
 <resources>
     <string name="app_description">Sessions は、意識的なセッションを一つずつ重ねて、集中力と習慣づくりを後押しします。時間を記録し、集中を守り、毎日少しずつ成長しましょう。</string>
-    <string name="version">バージョン 6.1.0</string>
+    <string name="version">バージョン %1$s</string>
     <string name="about">アプリについて</string>
     <string name="back">戻る</string>
     <string name="state_selected">選択中</string>
@@ -512,6 +512,22 @@
     <string name="whats_new_v61_6_body">サインイン中でも、設定 › バックアップ からセッション、テンプレート、プロフィールをエクスポートできるようになりました。ゲストモードに切り替えたいときは、エクスポートしてサインアウトし、ゲストをタップしてファイルをインポートすれば、すべて引き継げます。</string>
     <string name="whats_new_v61_7_title">もっと見やすいインサイト</string>
     <string name="whats_new_v61_7_body">「勢い」では、連続記録がバッジで表示され、3・7・14・30日のマイルストーンも確認できます。「1 週間のリズム」は日ごとにタップできる棒グラフになり、週の始まりは地域に合わせます。「タスクの配分」は、時間の使い道がわかるドーナツグラフになりました。</string>
+    <string name="whats_new_v62_1_title">ホームにストップウォッチ</string>
+    <string name="whats_new_v62_1_body">⋮ メニューからホームをストップウォッチに切り替えられます。ラップを記録し、ラップの目標でペースをつかみ（インターバルなら自動でラップ）、通知から操作もできます。セッション履歴には残りません。</string>
+    <string name="whats_new_v62_2_title">横向きとタブレット</string>
+    <string name="whats_new_v62_2_body">Sessions が横向きに対応しました。どの画面も横向きのスマホに収まり、タブレットではホーム・プロフィール・インサイトが 2 ペインに広がります。</string>
+    <string name="whats_new_v62_3_title">最長 3 時間の集中</string>
+    <string name="whats_new_v62_3_body">集中ブロックが最長 180 分になり、模試 1 回分にも足ります。長さはワンタップで選べます。長い時間は 2:59:59 と表示され、ダイヤルに収まります。</string>
+    <string name="whats_new_v62_4_title">テンプレートを保存するとタスクに</string>
+    <string name="whats_new_v62_4_body">新しく保存したテンプレートが現在のタスクになり、次のセッションが正しい名前で記録されます。</string>
+    <string name="whats_new_v62_5_title">落ち着いたクラシックのダイヤル</string>
+    <string name="whats_new_v62_5_body">クラシックのダイヤルは動作中にやわらかく光り、数字が回転し、ブロックの終了時刻を表示します。モードのチップはなくなりました。</string>
+    <string name="whats_new_v62_6_title">いきいきとした週のリズム</string>
+    <string name="whats_new_v62_6_body">インサイトの週のリズムで日をタップすると、バーがふわっと色づき、時間がスライドして表示されます。</string>
+    <string name="whats_new_v62_7_title">Android 7 以降に対応</string>
+    <string name="whats_new_v62_7_body">Sessions を Android 7 以降のスマホにインストールできるようになりました。</string>
+    <string name="whats_new_v62_8_title">Mynt・Hajime・Ryori を入手</string>
+    <string name="whats_new_v62_8_body">「その他のアプリ」のアプリが公開されました。入手をタップすると Google Play で開きます。</string>
     <string name="whats_new_v51_1_title">テンプレートをアカウントに同期</string>
     <string name="whats_new_v51_1_body">タスクのテンプレートがアカウントに保存されるようになりました。アプリを再インストールしても、別の端末でログインしても、すぐに戻ってきます。</string>
     <string name="whats_new_v51_2_title">ログインと登録を刷新</string>
@@ -632,9 +648,11 @@
     <string name="hajime_feature_6_title">学習のインサイト</string>
     <string name="hajime_feature_6_body">連続記録、学習のヒートマップ、間違えやすい組み合わせ、各 JLPT レベルの進捗。</string>
     <string name="announcement_got_it">OK</string>
-    <string name="announcement_v6_title">Sessions 6.0 の新機能</string>
+    <string name="announcement_v6_title">Sessions 6.0.0 の新機能</string>
     <string name="announcement_v6_message">時計風のダイヤルを備えた新しいスタジオレイアウト、生きた光の背景、メッシュアニメーション、アプリ全体のよりなめらかなトランジションを追加しました。</string>
-    <string name="announcement_v61_title">Sessions 6.1 の新機能</string>
+    <string name="announcement_v62_title">Sessions 6.2.0 の新機能</string>
+    <string name="announcement_v62_message">ホームにストップウォッチが加わり、横向きとタブレットに対応し、集中ブロックは最長 3 時間になりました。</string>
+    <string name="announcement_v61_title">Sessions 6.1.0 の新機能</string>
     <string name="announcement_v61_message">Sessions がロシア語に対応し、アイコンがより洗練され、インサイトのグラフもいきいきとしました。サインイン中でもデータをエクスポートでき、ゲストモードへの引き継ぎにも使えます。</string>
     <string name="announcement_see_whats_new">新機能を見る</string>
     <string name="announcement_maybe_later">あとで</string>
@@ -758,4 +776,30 @@
     <string name="account_import_subtitle">バックアップファイルから復元します。ゲストのときに作成したものも使えます。アカウントに同期されます。</string>
     <string name="account_export_subtitle">バックアップファイルを作成します。ゲストとしても、どこでも開けます。</string>
     <string name="guest_export_and_exit">エクスポートして終了</string>
+
+    <!-- Stopwatch -->
+    <string name="stopwatch_title">ストップウォッチ</string>
+    <string name="home_mode_pomodoro">ポモドーロ</string>
+    <string name="cd_home_mode">ホームのモード</string>
+    <string name="stopwatch_reset">リセット</string>
+    <string name="stopwatch_lap">ラップ</string>
+    <string name="stopwatch_lap_number">ラップ %1$d</string>
+    <string name="stopwatch_lap_timer">ラップ %1$d · %2$s</string>
+    <string name="stopwatch_paused_at">%1$s で一時停止</string>
+    <string name="stopwatch_empty_title">ラップを記録</string>
+    <string name="stopwatch_empty_body">ラップをタップすると時間を区切り、それぞれにかかった時間がわかります。</string>
+    <string name="stopwatch_average">平均 %1$s</string>
+    <string name="stopwatch_options">オプション</string>
+    <string name="stopwatch_options_title">ストップウォッチのオプション</string>
+    <string name="stopwatch_options_subtitle">ラップのペースを決めたり、自動で始まるようにしたりできます。</string>
+    <string name="stopwatch_lap_target">ラップの目標</string>
+    <string name="stopwatch_lap_target_body">リングが目標に向かって満ちていき、ラップが目標を超えると控えめな通知が鳴ります。</string>
+    <string name="stopwatch_lap_target_length">長さ</string>
+    <string name="stopwatch_auto_lap">自動でラップ</string>
+    <string name="stopwatch_auto_lap_body">目標の時間が来るたびに新しいラップを始めます。インターバルに。</string>
+    <string name="stopwatch_past_target">ラップ %1$d · %2$s 超過</string>
+    <string name="stopwatch_target_idle">%1$s ごとのラップ</string>
+    <plurals name="stopwatch_laps">
+        <item quantity="other">%d ラップ</item>
+    </plurals>
 </resources>

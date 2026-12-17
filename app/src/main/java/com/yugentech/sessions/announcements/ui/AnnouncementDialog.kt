@@ -1,5 +1,8 @@
 package com.yugentech.sessions.announcements.ui
 
+import com.yugentech.sessions.ui.components.dialogWidth
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -48,7 +51,7 @@ fun AnnouncementDialog(
     BasicAlertDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false),
-        modifier = Modifier.fillMaxWidth(0.86f)
+        modifier = Modifier.dialogWidth(0.86f)
     ) {
         Card(
             shape = RoundedCornerShape(MaterialTheme.corners.extraLarge),
@@ -60,6 +63,7 @@ fun AnnouncementDialog(
         ) {
             Column(
                 modifier = Modifier
+                    .verticalScroll(rememberScrollState())
                     .padding(MaterialTheme.spacing.l)
                     .fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.m),

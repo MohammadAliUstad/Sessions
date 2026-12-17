@@ -1,5 +1,6 @@
 package com.yugentech.sessions.ui.config.aboutScreen
 
+import com.yugentech.sessions.ui.components.readableSidePadding
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import android.app.Activity
@@ -24,7 +25,7 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
+import com.yugentech.sessions.ui.components.AdaptiveLargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -40,7 +41,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.core.net.toUri
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -66,7 +66,6 @@ fun AboutScreen(
 ) {
     val context = LocalContext.current
     val activity = context as? Activity
-    val layoutDirection = LocalLayoutDirection.current
     val haptic = LocalHapticFeedback.current
 
     var toastMessage by remember { mutableStateOf<String?>(null) }
@@ -112,7 +111,7 @@ fun AboutScreen(
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            LargeTopAppBar(
+            AdaptiveLargeTopAppBar(
                 title = {
                     Column {
                         Text(stringResource(R.string.about))
@@ -139,6 +138,8 @@ fun AboutScreen(
         },
         containerColor = MaterialTheme.colorScheme.background
     ) { scaffoldPadding ->
+        // Clear of a sideways phone's cutout and buttons, and a readable column on a wide screen
+        val sidePadding = readableSidePadding(MaterialTheme.spacing.m)
         val navBarPadding = WindowInsets.navigationBars.asPaddingValues()
 
         Box(
@@ -151,8 +152,8 @@ fun AboutScreen(
                 verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xxs),
                 contentPadding = PaddingValues(
                     bottom = navBarPadding.calculateBottomPadding() + 8.dp,
-                    start = MaterialTheme.spacing.m + scaffoldPadding.calculateStartPadding(layoutDirection),
-                    end = MaterialTheme.spacing.m + scaffoldPadding.calculateEndPadding(layoutDirection)
+                    start = sidePadding,
+                    end = sidePadding
                 )
             ) {
                 item { AppInfoCard() }

@@ -1,5 +1,6 @@
 package com.yugentech.sessions.ui.config.appearanceScreen
 
+import com.yugentech.sessions.ui.components.readableSidePadding
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
@@ -17,7 +18,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
+import com.yugentech.sessions.ui.components.AdaptiveLargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -26,7 +27,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalLayoutDirection
 import com.yugentech.sessions.theme.tokens.spacing
 import com.yugentech.sessions.theme.viewmodel.ThemeViewModel
 import com.yugentech.sessions.ui.config.appearanceScreen.components.AmoledThemeSelector
@@ -41,12 +41,11 @@ fun AppearanceScreen(
     themeViewModel: ThemeViewModel
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-    val layoutDirection = LocalLayoutDirection.current
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            LargeTopAppBar(
+            AdaptiveLargeTopAppBar(
                 title = {
                     Column {
                         Text(stringResource(R.string.settings_section_appearance))
@@ -76,6 +75,8 @@ fun AppearanceScreen(
         },
         containerColor = MaterialTheme.colorScheme.background
     ) { scaffoldPadding ->
+        // Clear of a sideways phone's cutout and buttons, and a readable column on a wide screen
+        val sidePadding = readableSidePadding(MaterialTheme.spacing.m)
         val navBarPadding = WindowInsets.navigationBars.asPaddingValues()
 
         LazyColumn(
@@ -84,8 +85,8 @@ fun AppearanceScreen(
                 .padding(top = scaffoldPadding.calculateTopPadding()),
             contentPadding = PaddingValues(
                 bottom = navBarPadding.calculateBottomPadding() + 8.dp,
-                start = MaterialTheme.spacing.m + scaffoldPadding.calculateStartPadding(layoutDirection),
-                end = MaterialTheme.spacing.m + scaffoldPadding.calculateEndPadding(layoutDirection)
+                start = sidePadding,
+                end = sidePadding
             ),
             verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xs),
             horizontalAlignment = Alignment.CenterHorizontally

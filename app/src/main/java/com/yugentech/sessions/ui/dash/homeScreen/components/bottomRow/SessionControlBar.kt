@@ -268,7 +268,7 @@ private fun getRightButtonColors(isSessionActive: Boolean, quiet: Boolean) = whe
 }
 
 @Composable
-private fun AnimatedPlayPauseIcon(
+internal fun AnimatedPlayPauseIcon(
     isStudying: Boolean,
     modifier: Modifier = Modifier
 ) {

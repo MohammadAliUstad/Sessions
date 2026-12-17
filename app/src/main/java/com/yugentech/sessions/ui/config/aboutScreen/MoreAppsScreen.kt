@@ -1,5 +1,8 @@
 package com.yugentech.sessions.ui.config.aboutScreen
 
+import com.yugentech.sessions.ui.components.readableSidePadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import android.content.Context
@@ -132,10 +135,16 @@ fun MoreAppsScreen(
         },
         containerColor = MaterialTheme.colorScheme.surface
     ) { innerPadding ->
+        // Each section keeps its own 20dp margin (the carousels scroll under it), so the list only
+        // adds what clears a sideways phone's cutout and buttons and keeps a readable column on a
+        // wide screen
+        val extraSide = readableSidePadding(20.dp) - 20.dp
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
+                start = extraSide,
                 top = innerPadding.calculateTopPadding() + 8.dp,
+                end = extraSide,
                 bottom = innerPadding.calculateBottomPadding() + 8.dp
             ),
             verticalArrangement = Arrangement.spacedBy(24.dp)
@@ -159,8 +168,7 @@ fun MoreAppsScreen(
             item { SectionDivider() }
 
             // --- Mynt ---
-            // Not on the Play Store yet, so it shows Coming soon
-            item { MyntHeroSection(onDownloadClick = null) }
+            item { MyntHeroSection(onDownloadClick = { openPlayStore(context, "com.yugentech.mynt") }) }
 
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -172,7 +180,7 @@ fun MoreAppsScreen(
             item { SectionDivider() }
 
             // --- Hajime ---
-            item { HajimeHeroSection() }
+            item { HajimeHeroSection(onDownloadClick = { openPlayStore(context, "com.yugentech.hajime") }) }
 
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -184,7 +192,7 @@ fun MoreAppsScreen(
             item { SectionDivider() }
 
             // --- Ryori ---
-            item { RyoriHeroSection() }
+            item { RyoriHeroSection(onDownloadClick = { openPlayStore(context, "com.yugentech.ryori") }) }
 
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -329,13 +337,13 @@ private fun QuillCapabilitiesCarousel() {
 // ============================== Ryori ==============================
 
 @Composable
-private fun RyoriHeroSection() {
+private fun RyoriHeroSection(onDownloadClick: () -> Unit) {
     AppHeroSection(
         name = "Ryori",
         tagline = stringResource(R.string.ryori_tagline),
         iconBackground = RyoriIconBackground,
         animationMillis = 1200,
-        onDownloadClick = null
+        onDownloadClick = onDownloadClick
     ) { isAnimating ->
         // Fills the tile: the drawable has a margin round the burger (still 64dp), so the buns
         // slide in from the tile's edges.
@@ -462,13 +470,13 @@ private fun MyntCapabilitiesCarousel() {
 // ============================== Hajime ==============================
 
 @Composable
-private fun HajimeHeroSection() {
+private fun HajimeHeroSection(onDownloadClick: () -> Unit) {
     AppHeroSection(
         name = "Hajime",
         tagline = stringResource(R.string.hajime_tagline),
         iconBackground = HajimeIconBackground,
         animationMillis = 1660,
-        onDownloadClick = null
+        onDownloadClick = onDownloadClick
     ) { isAnimating ->
         AnimatedHajimeIcon(
             isAnimating = isAnimating,
@@ -871,13 +879,13 @@ fun MoreFromUsSheet(onDismiss: () -> Unit, onSeeAll: () -> Unit) {
         SheetEntry("Quill", stringResource(R.string.quill_tagline), "com.yugentech.quill", QuillIconBackground, 1900) {
             AnimatedQuillIcon(isAnimating = it, modifier = Modifier.requiredSize(41.dp))
         },
-        SheetEntry("Mynt", stringResource(R.string.mynt_tagline), null, MyntIconBackground, 1300) {
+        SheetEntry("Mynt", stringResource(R.string.mynt_tagline), "com.yugentech.mynt", MyntIconBackground, 1300) {
             AnimatedMyntIcon(isAnimating = it, modifier = Modifier.requiredSize(84.dp))
         },
-        SheetEntry("Hajime", stringResource(R.string.hajime_tagline), null, HajimeIconBackground, 1660) {
+        SheetEntry("Hajime", stringResource(R.string.hajime_tagline), "com.yugentech.hajime", HajimeIconBackground, 1660) {
             AnimatedHajimeIcon(isAnimating = it, modifier = Modifier.requiredSize(100.dp))
         },
-        SheetEntry("Ryori", stringResource(R.string.ryori_tagline), null, RyoriIconBackground, 1200) {
+        SheetEntry("Ryori", stringResource(R.string.ryori_tagline), "com.yugentech.ryori", RyoriIconBackground, 1200) {
             AnimatedRyoriIcon(isAnimating = it, modifier = Modifier.requiredSize(56.dp))
         }
     )
@@ -914,6 +922,8 @@ fun MoreFromUsSheet(onDismiss: () -> Unit, onSeeAll: () -> Unit) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    // Scrolls when a sideways screen is too short for all of it
+                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = 20.dp)
                     .padding(bottom = 16.dp)
             ) {
@@ -1053,8 +1063,8 @@ private fun openPlayStore(context: Context, packageName: String) {
 
 // Launcher background colours, so each icon sits on the same tile as on the home screen.
 private val QuillIconBackground = Color(0xFF576421)
-private val MyntIconBackground = Color(0xFFFBF6E4)
-private val RyoriIconBackground = Color(0xFFFFFBEB)
+private val MyntIconBackground = Color(0xFFFFF2C4)
+private val RyoriIconBackground = Color(0xFFFDDCB5)
 private val HajimeIconBackground = Color(0xFFF5F0E8)
 
 private data class CapabilityItem(

@@ -1,5 +1,6 @@
 package com.yugentech.sessions.ui.auth.onboardingScreen
 
+import com.yugentech.sessions.ui.components.isCompactHeight
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
@@ -31,7 +32,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
+import com.yugentech.sessions.ui.components.isLandscape
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
@@ -97,6 +102,10 @@ private fun OnboardingContent(onFinish: () -> Unit, finishLabel: String) {
     // Respects the user's haptics setting (SessionsTheme gates LocalHapticFeedback).
     val haptic = LocalHapticFeedback.current
     val onLast = pager.currentPage == scenes.lastIndex
+    // On its side the buttons sit at the end, under the text half
+    val landscape = isLandscape()
+    // A short screen (a phone on its side) also tightens the bars and buttons to save height
+    val compact = isCompactHeight()
     BackHandler(enabled = pager.currentPage > 0) {
         scope.launch { pager.animateScrollToPage(pager.currentPage - 1) }
     }
@@ -105,13 +114,14 @@ private fun OnboardingContent(onFinish: () -> Unit, finishLabel: String) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .systemBarsPadding()
+                // safeDrawing rather than the system bars alone: a sideways camera cutout too
+                .windowInsetsPadding(WindowInsets.safeDrawing)
         ) {
             // Story bars and Skip
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 24.dp, end = 8.dp, top = 12.dp),
+                    .padding(start = 24.dp, end = 8.dp, top = if (compact) 4.dp else 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 StoryBars(pager = pager, count = scenes.size, modifier = Modifier.weight(1f))
@@ -160,7 +170,11 @@ private fun OnboardingContent(onFinish: () -> Unit, finishLabel: String) {
 
             // Back (from the second scene) + the main button
             Row(
-                modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp),
+                modifier = Modifier
+                    .align(if (landscape) Alignment.End else Alignment.CenterHorizontally)
+                    // A phone's width at most, so the button doesn't run across a tablet
+                    .widthIn(max = if (landscape) 420.dp else 480.dp)
+                    .padding(horizontal = 24.dp, vertical = if (compact) 8.dp else 16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 AnimatedVisibility(
@@ -195,7 +209,7 @@ private fun OnboardingContent(onFinish: () -> Unit, finishLabel: String) {
                     shape = CircleShape,
                     modifier = Modifier
                         .weight(1f)
-                        .height(58.dp)
+                        .height(buttonHeight(compact))
                 ) {
                     // Only the label swaps; the arrow stays put beside it and glides to its new
                     // place as the label's width eases to the new text's
@@ -235,13 +249,16 @@ private fun OnboardingContent(onFinish: () -> Unit, finishLabel: String) {
     }
 }
 
+/** The main and back buttons' height: a little lower on a short screen. */
+private fun buttonHeight(compact: Boolean) = if (compact) 52.dp else 58.dp
+
 /** The round back button left of the main button, tinted with the theme's primary. */
 @Composable
 private fun BackAction(onClick: () -> Unit) {
     val primary = MaterialTheme.colorScheme.primary
     Box(
         modifier = Modifier
-            .size(58.dp)
+            .size(buttonHeight(isCompactHeight()))
             .clip(CircleShape)
             .background(primary.copy(alpha = 0.12f))
             .border(1.dp, primary.copy(alpha = 0.3f), CircleShape)

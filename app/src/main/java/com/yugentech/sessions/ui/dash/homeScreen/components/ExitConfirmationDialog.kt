@@ -1,5 +1,8 @@
 package com.yugentech.sessions.ui.dash.homeScreen.components
 
+import com.yugentech.sessions.ui.components.dialogWidth
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
@@ -45,7 +48,7 @@ fun ExitConfirmationDialog(
 
     BasicAlertDialog(
         onDismissRequest = onDismiss,
-        modifier = Modifier.fillMaxWidth(0.84f),
+        modifier = Modifier.dialogWidth(0.84f),
         properties = DialogProperties(usePlatformDefaultWidth = false),
         content = {
             Card(
@@ -62,6 +65,7 @@ fun ExitConfirmationDialog(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
                         .padding(MaterialTheme.spacing.l),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {

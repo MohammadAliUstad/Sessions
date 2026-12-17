@@ -1,5 +1,8 @@
 package com.yugentech.sessions.ui.dash.mainScreen
 
+import com.yugentech.sessions.stopwatch.StopwatchViewModel
+import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.HomeModeMenu
+import com.yugentech.sessions.ui.components.isCompactHeight
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import android.Manifest
@@ -11,6 +14,12 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -54,6 +63,8 @@ import com.yugentech.sessions.ui.dash.homeScreen.components.ExitConfirmationDial
 import com.yugentech.sessions.ui.dash.mainScreen.components.BottomNavBar
 import com.yugentech.sessions.ui.dash.mainScreen.components.LocalBottomBarInset
 import com.yugentech.sessions.ui.dash.mainScreen.components.LocalTopBarInset
+import com.yugentech.sessions.ui.dash.mainScreen.components.SideNavDock
+import com.yugentech.sessions.ui.components.isLandscape
 import com.yugentech.sessions.ui.dash.mainScreen.components.TopAppBar
 import com.yugentech.sessions.ui.dash.mainScreen.components.smoothBottomScrimBrush
 import com.yugentech.sessions.ui.dash.profileScreen.ProfileScreen
@@ -93,8 +104,13 @@ fun MainScreen(
     val haptic = LocalHapticFeedback.current
 
     val timerState by timerViewModel.timerState.collectAsStateWithLifecycle()
+    // Home's mode, chosen from the top bar's three-dot menu; switching waits while either runs
+    val stopwatchViewModel: StopwatchViewModel = koinViewModel()
+    val homeMode by stopwatchViewModel.homeMode.collectAsStateWithLifecycle()
+    val stopwatchState by stopwatchViewModel.state.collectAsStateWithLifecycle()
     val alertsConfiguration by alertsViewModel.alertConfigurations.collectAsStateWithLifecycle()
-    val shouldKeepScreenOn = alertsConfiguration.keepScreenOn && !timerState.isIdle
+    // The stopwatch keeps the screen on too, as the timer does
+    val shouldKeepScreenOn = alertsConfiguration.keepScreenOn && (!timerState.isIdle || stopwatchState.isRunning)
 
     DisposableEffect(view, shouldKeepScreenOn) {
         view.keepScreenOn = shouldKeepScreenOn
@@ -147,6 +163,9 @@ fun MainScreen(
     }
 
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
+    // Sideways, the dock stands down the start edge so the pages keep what little height there is
+    val landscape = isLandscape()
+    val compactHeight = isCompactHeight()
 
     var showDeleteAllDialog by remember { mutableStateOf(false) }
 
@@ -197,21 +216,34 @@ fun MainScreen(
             .fillMaxSize()
             .nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            TopAppBar(
-                currentScreen = currentScreen,
-                profileViewModel = profileViewModel,
-                onDeleteAllSessions = { showDeleteAllDialog = true },
-                scrollBehavior = scrollBehavior
-            )
+            // On a short screen (a phone on its side), Home gives the bar's height to the timer:
+            // the bar there only carries a motivating line. A tablet has the room to keep it.
+            if (!(compactHeight && currentScreen == BottomBarScreen.Home)) {
+                TopAppBar(
+                    currentScreen = currentScreen,
+                    profileViewModel = profileViewModel,
+                    onDeleteAllSessions = { showDeleteAllDialog = true },
+                    scrollBehavior = scrollBehavior,
+                    homeMenu = {
+                        HomeModeMenu(
+                            mode = homeMode,
+                            available = timerState.isIdle && stopwatchState.isIdle,
+                            onChange = stopwatchViewModel::setHomeMode
+                        )
+                    }
+                )
+            }
         },
         bottomBar = {
-            BottomNavBar(
-                items = bottomNavItems,
-                currentScreen = currentScreen,
-                onSelected = { screen ->
-                    currentScreen = screen
-                }
-            )
+            if (!landscape) {
+                BottomNavBar(
+                    items = bottomNavItems,
+                    currentScreen = currentScreen,
+                    onSelected = { screen ->
+                        currentScreen = screen
+                    }
+                )
+            }
         }
     ) { innerPadding ->
         val transitions = rememberNavTransitions()
@@ -224,58 +256,80 @@ fun MainScreen(
             LocalTopBarInset provides innerPadding.calculateTopPadding(),
             LocalBottomBarInset provides bottomInset + DockContentGap
         ) {
-            Box(modifier = Modifier.fillMaxSize()) {
-                AnimatedContent(
-                    targetState = currentScreen,
-                    transitionSpec = {
-                        val navigatingRight =
-                            bottomNavItems.indexOf(targetState) > bottomNavItems.indexOf(initialState)
-                        transitions.tabSwitch(forward = navigatingRight)
-                    },
-                    label = "TabSwitch"
-                ) { screen ->
-                    saveableStateHolder.SaveableStateProvider(screen.route) {
-                        when (screen) {
-                            BottomBarScreen.Home -> HomeScreen(
-                                userId = userId,
-                                timerViewModel = timerViewModel,
-                                homeViewModel = homeViewModel
-                            )
-
-                            BottomBarScreen.Profile -> ProfileScreen(
-                                userId = userId,
-                                onViewInsights = onViewInsights,
-                                profileViewModel = profileViewModel,
-                                isGuest = isGuest
-                            )
-
-                            BottomBarScreen.Settings -> SettingsScreen(
-                                alertsViewModel = alertsViewModel,
-                                notificationViewModel = notificationViewModel,
-                                onSignOut = onSignOut,
-                                isGuest = isGuest,
-                                onExit = onExit,
-                                onAbout = onAbout,
-                                onWhatsNew = onWhatsNew,
-                                onMoreApps = onMoreApps,
-                                onAppearance = onAppearance,
-                                onHomeCustomization = onHomeCustomization,
-                                onLanguage = onLanguage,
-                                onReplayOnboarding = onReplayOnboarding
-                            )
-                        }
-                    }
+            Row(modifier = Modifier.fillMaxSize()) {
+                if (landscape) {
+                    SideNavDock(
+                        items = bottomNavItems,
+                        currentScreen = currentScreen,
+                        onSelected = { screen -> currentScreen = screen }
+                    )
                 }
-
-                // A soft fade into the background along the bottom, under the dock, so the page
-                // dissolves away behind it instead of being cut off at a hard edge
                 Box(
                     modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .fillMaxWidth()
-                        .height(bottomInset + BottomFadeExtra)
-                        .background(smoothBottomScrimBrush(MaterialTheme.colorScheme.background, bottomAlpha = 0.95f))
-                )
+                        .weight(1f)
+                        .fillMaxSize()
+                        // Clear of the system's buttons or a camera cutout at the sides (landscape);
+                        // the dock already keeps the start side clear when it's there
+                        .windowInsetsPadding(
+                            WindowInsets.safeDrawing.only(
+                                if (landscape) WindowInsetsSides.End
+                                else WindowInsetsSides.Horizontal
+                            )
+                        )
+                ) {
+                    AnimatedContent(
+                        targetState = currentScreen,
+                        transitionSpec = {
+                            val navigatingRight =
+                                bottomNavItems.indexOf(targetState) > bottomNavItems.indexOf(initialState)
+                            transitions.tabSwitch(forward = navigatingRight)
+                        },
+                        label = "TabSwitch"
+                    ) { screen ->
+                        saveableStateHolder.SaveableStateProvider(screen.route) {
+                            when (screen) {
+                                BottomBarScreen.Home -> HomeScreen(
+                                    userId = userId,
+                                    timerViewModel = timerViewModel,
+                                    homeViewModel = homeViewModel
+                                )
+
+                                BottomBarScreen.Profile -> ProfileScreen(
+                                    userId = userId,
+                                    onViewInsights = onViewInsights,
+                                    profileViewModel = profileViewModel,
+                                    isGuest = isGuest
+                                )
+
+                                BottomBarScreen.Settings -> SettingsScreen(
+                                    alertsViewModel = alertsViewModel,
+                                    notificationViewModel = notificationViewModel,
+                                    onSignOut = onSignOut,
+                                    isGuest = isGuest,
+                                    onExit = onExit,
+                                    onAbout = onAbout,
+                                    onWhatsNew = onWhatsNew,
+                                    onMoreApps = onMoreApps,
+                                    onAppearance = onAppearance,
+                                    onHomeCustomization = onHomeCustomization,
+                                    onLanguage = onLanguage,
+                                    onReplayOnboarding = onReplayOnboarding,
+                                    onInjectDummyData = homeViewModel::injectDummyData
+                                )
+                            }
+                        }
+                    }
+
+                    // A soft fade into the background along the bottom, under the dock, so the page
+                    // dissolves away behind it instead of being cut off at a hard edge
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .fillMaxWidth()
+                            .height(bottomInset + BottomFadeExtra)
+                            .background(smoothBottomScrimBrush(MaterialTheme.colorScheme.background, bottomAlpha = 0.95f))
+                    )
+                }
             }
         }
 

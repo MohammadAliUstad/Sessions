@@ -51,7 +51,9 @@ fun TopAppBar(
     currentScreen: BottomBarScreen,
     profileViewModel: ProfileViewModel? = null,
     onDeleteAllSessions: (() -> Unit)? = null,
-    scrollBehavior: TopAppBarScrollBehavior? = null
+    scrollBehavior: TopAppBarScrollBehavior? = null,
+    // Home's three-dot menu (Pomodoro or Stopwatch)
+    homeMenu: (@Composable () -> Unit)? = null
 ) {
     var showSortMenu by remember { mutableStateOf(false) }
     val haptic = LocalHapticFeedback.current
@@ -97,6 +99,10 @@ fun TopAppBar(
         },
         scrollBehavior = scrollBehavior,
         actions = {
+            if (currentScreen == BottomBarScreen.Home) {
+                homeMenu?.invoke()
+            }
+
             if (currentScreen == BottomBarScreen.Profile && profileViewModel != null) {
                 val uiState by profileViewModel.uiState.collectAsStateWithLifecycle()
 

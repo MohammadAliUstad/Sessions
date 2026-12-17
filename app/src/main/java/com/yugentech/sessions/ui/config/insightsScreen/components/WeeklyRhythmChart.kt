@@ -1,6 +1,9 @@
 package com.yugentech.sessions.ui.config.insightsScreen.components
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -29,6 +32,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -44,6 +50,10 @@ import java.time.temporal.WeekFields
 /**
  * Focus time per weekday as a bar chart. The week starts where the user's locale starts it, the
  * busiest day is picked to begin with, and tapping a day shows its time and share up top.
+ *
+ * Picking a day fades its bar into the full colour while the bar let go fades back; the picked
+ * bar also widens a touch. The day and its time
+ * slide in from the side the pick moved toward.
  */
 @Composable
 fun WeeklyRhythmChart(
@@ -61,6 +71,7 @@ fun WeeklyRhythmChart(
     val busiest = if (max > 0) seconds.indexOf(max) else 0
 
     var selected by rememberSaveable(busiest) { mutableIntStateOf(busiest) }
+    val haptic = LocalHapticFeedback.current
 
     // Bars grow in from the baseline when the chart first shows
     val grow = remember { Animatable(0f) }
@@ -111,14 +122,23 @@ fun WeeklyRhythmChart(
             days.forEachIndexed { index, day ->
                 val isSelected = index == selected
                 val fraction = if (max > 0) seconds[index].toFloat() / max else 0f
+                // The full colour fades in on the picked bar and back out on the one let go
                 val barColor by animateColorAsState(
                     targetValue = if (isSelected) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
+                    animationSpec = tween(400, easing = FastOutSlowInEasing),
                     label = "barColor"
+                )
+                // The picked bar stands a touch wider than the rest
+                val width by animateFloatAsState(
+                    targetValue = if (isSelected) 1f else 0.86f,
+                    animationSpec = spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMediumLow),
+                    label = "barWidth"
                 )
                 val labelColor by animateColorAsState(
                     targetValue = if (isSelected) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.onSurfaceVariant,
+                    animationSpec = tween(300),
                     label = "dayLabelColor"
                 )
 
@@ -129,7 +149,12 @@ fun WeeklyRhythmChart(
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null
-                        ) { selected = index },
+                        ) {
+                            if (selected != index) {
+                                haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                                selected = index
+                            }
+                        },
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     // A full-height track with the day's bar rising inside it
@@ -146,6 +171,7 @@ fun WeeklyRhythmChart(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .fillMaxHeight((fraction * grow.value).coerceAtLeast(0.04f))
+                                    .graphicsLayer { scaleX = width }
                                     .clip(RoundedCornerShape(MaterialTheme.corners.medium))
                                     .background(barColor)
                             )

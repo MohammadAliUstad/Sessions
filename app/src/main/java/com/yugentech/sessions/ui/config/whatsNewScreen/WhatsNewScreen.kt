@@ -1,6 +1,13 @@
 package com.yugentech.sessions.ui.config.whatsNewScreen
 
+import com.yugentech.sessions.ui.components.readableSidePadding
+import com.yugentech.sessions.BuildConfig
 import com.yugentech.sessions.R
+import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.HourglassTop
+import androidx.compose.material.icons.filled.PhoneAndroid
+import androidx.compose.material.icons.filled.ScreenRotation
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -65,7 +72,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
+import com.yugentech.sessions.ui.components.AdaptiveLargeTopAppBar
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.toShape
@@ -83,7 +90,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.yugentech.sessions.theme.tokens.corners
@@ -96,7 +102,50 @@ fun WhatsNewScreen(
     onNavigateBack: () -> Unit
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-    val layoutDirection = LocalLayoutDirection.current
+
+    // 6.2.0: everything that changed after the 6.1.0 release
+    val v62Updates = listOf(
+        UpdateItem(
+            stringResource(R.string.whats_new_v62_1_title),
+            stringResource(R.string.whats_new_v62_1_body),
+            Icons.Default.Timer
+        ),
+        UpdateItem(
+            stringResource(R.string.whats_new_v62_2_title),
+            stringResource(R.string.whats_new_v62_2_body),
+            Icons.Default.ScreenRotation
+        ),
+        UpdateItem(
+            stringResource(R.string.whats_new_v62_3_title),
+            stringResource(R.string.whats_new_v62_3_body),
+            Icons.Default.HourglassTop
+        ),
+        UpdateItem(
+            stringResource(R.string.whats_new_v62_4_title),
+            stringResource(R.string.whats_new_v62_4_body),
+            Icons.Default.Bookmark
+        ),
+        UpdateItem(
+            stringResource(R.string.whats_new_v62_5_title),
+            stringResource(R.string.whats_new_v62_5_body),
+            Icons.Default.Animation
+        ),
+        UpdateItem(
+            stringResource(R.string.whats_new_v62_6_title),
+            stringResource(R.string.whats_new_v62_6_body),
+            Icons.Default.BarChart
+        ),
+        UpdateItem(
+            stringResource(R.string.whats_new_v62_7_title),
+            stringResource(R.string.whats_new_v62_7_body),
+            Icons.Default.PhoneAndroid
+        ),
+        UpdateItem(
+            stringResource(R.string.whats_new_v62_8_title),
+            stringResource(R.string.whats_new_v62_8_body),
+            Icons.Default.Apps
+        )
+    )
 
     // 6.1.0: everything that changed after the 6.0.0 release
     val v61Updates = listOf(
@@ -364,6 +413,7 @@ fun WhatsNewScreen(
         )
     )
 
+    var v61Expanded by rememberSaveable { mutableStateOf(false) }
     var v6Expanded by rememberSaveable { mutableStateOf(false) }
     var v55Expanded by rememberSaveable { mutableStateOf(false) }
     var v5Expanded by rememberSaveable { mutableStateOf(false) }
@@ -372,12 +422,12 @@ fun WhatsNewScreen(
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            LargeTopAppBar(
+            AdaptiveLargeTopAppBar(
                 title = {
                     Column {
                         Text(stringResource(R.string.whats_new_title))
                         Text(
-                            text = stringResource(R.string.whats_new_current_version, "6.1.0"),
+                            text = stringResource(R.string.whats_new_current_version, BuildConfig.VERSION_NAME),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -402,6 +452,8 @@ fun WhatsNewScreen(
         },
         containerColor = MaterialTheme.colorScheme.background
     ) { scaffoldPadding ->
+        // Clear of a sideways phone's cutout and buttons, and a readable column on a wide screen
+        val sidePadding = readableSidePadding(MaterialTheme.spacing.m)
         val navBarPadding = WindowInsets.navigationBars.asPaddingValues()
 
         LazyColumn(
@@ -410,13 +462,39 @@ fun WhatsNewScreen(
                 .padding(top = scaffoldPadding.calculateTopPadding()),
             contentPadding = PaddingValues(
                 bottom = navBarPadding.calculateBottomPadding(),
-                start = MaterialTheme.spacing.m + scaffoldPadding.calculateStartPadding(layoutDirection),
-                end = MaterialTheme.spacing.m + scaffoldPadding.calculateEndPadding(layoutDirection)
+                start = sidePadding,
+                end = sidePadding
             ),
             verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xxs)
         ) {
-            itemsIndexed(v61Updates) { index, item ->
-                UpdateCard(item, index, v61Updates.size)
+            itemsIndexed(v62Updates) { index, item ->
+                UpdateCard(item, index, v62Updates.size)
+            }
+
+            // 6.1.0 collapsible section
+            item {
+                VersionSectionHeader(
+                    version = "6.1.0",
+                    isLatest = false,
+                    expanded = v61Expanded,
+                    onClick = { v61Expanded = !v61Expanded }
+                )
+            }
+
+            item(key = "v61_collapsible_content") {
+                AnimatedVisibility(
+                    visible = v61Expanded,
+                    enter = fadeIn(tween(AppAnimations.Durations.Standard)) + expandVertically(tween(AppAnimations.Durations.Standard)),
+                    exit = fadeOut(tween(AppAnimations.Durations.Standard)) + shrinkVertically(tween(AppAnimations.Durations.Standard))
+                ) {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xxs)
+                    ) {
+                        v61Updates.forEachIndexed { index, item ->
+                            UpdateCard(item, index, v61Updates.size)
+                        }
+                    }
+                }
             }
 
             // 6.0.0 collapsible section
@@ -583,6 +661,13 @@ private val updateIconShapes = listOf(
 @Composable
 private fun UpdateCard(item: UpdateItem, index: Int, totalCount: Int) {
     val shape = itemShape(index, totalCount)
+    // Each badge takes its own container colour too, cycling with the shapes, as Hajime's do
+    val colors = MaterialTheme.colorScheme
+    val (badgeColor, onBadge) = listOf(
+        colors.primaryContainer to colors.onPrimaryContainer,
+        colors.secondaryContainer to colors.onSecondaryContainer,
+        colors.tertiaryContainer to colors.onTertiaryContainer
+    )[index % 3]
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = shape,
@@ -603,12 +688,12 @@ private fun UpdateCard(item: UpdateItem, index: Int, totalCount: Int) {
                 modifier = Modifier
                     .size(44.dp)
                     .clip(updateIconShapes[index % updateIconShapes.size].toShape())
-                    .background(MaterialTheme.colorScheme.secondaryContainer)
+                    .background(badgeColor)
             ) {
                 Icon(
                     imageVector = item.icon,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                    tint = onBadge,
                     modifier = Modifier.size(22.dp)
                 )
             }

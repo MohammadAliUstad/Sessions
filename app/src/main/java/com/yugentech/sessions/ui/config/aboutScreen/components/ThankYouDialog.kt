@@ -1,5 +1,8 @@
 package com.yugentech.sessions.ui.config.aboutScreen.components
 
+import com.yugentech.sessions.ui.components.dialogWidth
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
@@ -51,11 +54,13 @@ fun ThankYouDialog(
                 contentColor = MaterialTheme.colorScheme.onSurfaceVariant
             ),
             modifier = Modifier
-                .fillMaxWidth(0.84f)
+                .dialogWidth(0.84f)
                 .wrapContentHeight()
         ) {
             Column(
-                modifier = Modifier.padding(MaterialTheme.spacing.l),
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .padding(MaterialTheme.spacing.l),
                 verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.l),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {

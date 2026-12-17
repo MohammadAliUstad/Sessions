@@ -2,7 +2,7 @@
 <!-- Machine-written translation; have a native speaker review before release. -->
 <resources>
     <string name="app_description">Sessions 帮助你通过一次次专注的练习，培养专注力与自律。记录时间，守护注意力，每天进步一点点。</string>
-    <string name="version">版本 6.1.0</string>
+    <string name="version">版本 %1$s</string>
     <string name="about">关于</string>
     <string name="back">返回</string>
     <string name="state_selected">已选择</string>
@@ -512,6 +512,22 @@
     <string name="whats_new_v61_6_body">已登录？现在你也可以在 设置 › 备份 中导出专注记录、模板和个人资料。想切换到访客模式？导出后退出登录，点按“访客”并导入文件，一切都会随你而来。</string>
     <string name="whats_new_v61_7_title">更生动的统计</string>
     <string name="whats_new_v61_7_body">势头现在会用徽章显示你的连续天数，并标出 3、7、14 和 30 天的里程碑。每周节奏变成了可以逐日点按的柱状图，一周的起始日跟随你所在的地区；任务分配则是一张环形图，展示你的时间都花在了哪里。</string>
+    <string name="whats_new_v62_1_title">主页上的秒表</string>
+    <string name="whats_new_v62_1_body">通过 ⋮ 菜单把主页切换为秒表。随时计次，设置计次目标来把握节奏（或在间歇训练时让计次自动开始），还能在通知中直接操作。它不会计入你的专注记录。</string>
+    <string name="whats_new_v62_2_title">横屏与平板</string>
+    <string name="whats_new_v62_2_body">Sessions 现在支持横屏。每个界面都能适配横放的手机；在平板上，主页、个人资料和数据洞察会展开为双栏。</string>
+    <string name="whats_new_v62_3_title">专注最长 3 小时</string>
+    <string name="whats_new_v62_3_body">专注时段现在最长 180 分钟，足够完成一整套模拟试卷，时长一点即选。较长的时间显示为 2:59:59，依然放得进表盘。</string>
+    <string name="whats_new_v62_4_title">保存模板即设为任务</string>
+    <string name="whats_new_v62_4_body">新保存的模板现在会成为当前任务，下一次专注会以正确的名称记录。</string>
+    <string name="whats_new_v62_5_title">更沉静的经典表盘</string>
+    <string name="whats_new_v62_5_body">经典布局的表盘运行时会柔和发光，数字滚动切换，并显示本段结束的时间，不再有模式标签。</string>
+    <string name="whats_new_v62_6_title">更灵动的每周节奏</string>
+    <string name="whats_new_v62_6_body">在数据洞察的每周节奏中点按某一天，它的柱条会渐显上色，时长也会滑入视野。</string>
+    <string name="whats_new_v62_7_title">支持 Android 7 及以上</string>
+    <string name="whats_new_v62_7_body">现在 Android 7 及以上的手机都能安装 Sessions。</string>
+    <string name="whats_new_v62_8_title">获取 Mynt、Hajime 和 Ryori</string>
+    <string name="whats_new_v62_8_body">“更多应用”中的应用现已上线：点按“获取”即可在 Google Play 打开。</string>
     <string name="whats_new_v51_1_title">模板同步到你的账号</string>
     <string name="whats_new_v51_1_body">你的任务模板现在会保存到账号中。重新安装应用或在另一部手机上登录，它们都会立即回来。</string>
     <string name="whats_new_v51_2_title">全新设计的登录与注册</string>
@@ -632,9 +648,11 @@
     <string name="hajime_feature_6_title">学习洞察</string>
     <string name="hajime_feature_6_body">连续记录、学习热力图、你最容易混淆的内容，以及在每个 JLPT 级别的进度。</string>
     <string name="announcement_got_it">知道了</string>
-    <string name="announcement_v6_title">Sessions 6.0 新功能</string>
+    <string name="announcement_v6_title">Sessions 6.0.0 新功能</string>
     <string name="announcement_v6_message">我们新增了配有手表风格表盘的工作室布局、灵动光晕背景、网格动画，并让整个应用的过渡更加顺滑。</string>
-    <string name="announcement_v61_title">Sessions 6.1 新功能</string>
+    <string name="announcement_v62_title">Sessions 6.2.0 新功能</string>
+    <string name="announcement_v62_message">Sessions 现在在主页提供秒表，支持横屏和平板，专注时段最长可达 3 小时。</string>
+    <string name="announcement_v61_title">Sessions 6.1.0 新功能</string>
     <string name="announcement_v61_message">Sessions 现已支持俄语，图标更加精致，统计图表也更生动；已登录用户还可以导出数据，甚至带到访客模式中继续使用。</string>
     <string name="announcement_see_whats_new">查看新功能</string>
     <string name="announcement_maybe_later">以后再说</string>
@@ -758,4 +776,30 @@
     <string name="account_import_subtitle">从备份文件恢复，包括以访客身份创建的备份。它会同步到你的账号。</string>
     <string name="account_export_subtitle">创建备份文件。可在任何地方打开，访客模式下也可以。</string>
     <string name="guest_export_and_exit">导出并退出</string>
+
+    <!-- Stopwatch -->
+    <string name="stopwatch_title">秒表</string>
+    <string name="home_mode_pomodoro">番茄钟</string>
+    <string name="cd_home_mode">主页模式</string>
+    <string name="stopwatch_reset">复位</string>
+    <string name="stopwatch_lap">计次</string>
+    <string name="stopwatch_lap_number">计次 %1$d</string>
+    <string name="stopwatch_lap_timer">计次 %1$d · %2$s</string>
+    <string name="stopwatch_paused_at">暂停于 %1$s</string>
+    <string name="stopwatch_empty_title">记录计次</string>
+    <string name="stopwatch_empty_body">点按“计次”把时间分段，查看每段用时。</string>
+    <string name="stopwatch_average">平均 %1$s</string>
+    <string name="stopwatch_options">选项</string>
+    <string name="stopwatch_options_title">秒表选项</string>
+    <string name="stopwatch_options_subtitle">为每次计次设定节奏，或让它自动开始。</string>
+    <string name="stopwatch_lap_target">计次目标</string>
+    <string name="stopwatch_lap_target_body">圆环会朝目标填满，计次超过目标时会响起轻柔提示。</string>
+    <string name="stopwatch_lap_target_length">时长</string>
+    <string name="stopwatch_auto_lap">自动计次</string>
+    <string name="stopwatch_auto_lap_body">每到目标时间就自动开始新的计次，适合间歇训练。</string>
+    <string name="stopwatch_past_target">计次 %1$d · 已超过 %2$s</string>
+    <string name="stopwatch_target_idle">每 %1$s 计次</string>
+    <plurals name="stopwatch_laps">
+        <item quantity="other">%d 次计次</item>
+    </plurals>
 </resources>

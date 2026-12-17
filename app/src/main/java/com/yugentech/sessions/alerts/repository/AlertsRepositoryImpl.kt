@@ -1,5 +1,10 @@
 package com.yugentech.sessions.alerts.repository
 
+import com.yugentech.sessions.stopwatch.StopwatchEffect
+import com.yugentech.sessions.stopwatch.StopwatchRepository
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import android.view.View
 import com.yugentech.sessions.alerts.service.BackgroundService
 import com.yugentech.sessions.alerts.service.HapticService
@@ -21,6 +26,7 @@ import timber.log.Timber
 class AlertsRepositoryImpl(
     externalScope: CoroutineScope,
     private val timerRepository: TimerRepository,
+    private val stopwatchRepository: StopwatchRepository,
     private val alertsDataStore: AlertsDataStore,
     private val hapticService: HapticService,
     private val soundService: SoundService,
@@ -29,9 +35,26 @@ class AlertsRepositoryImpl(
 
     init {
         // Observe timer state to handle background sound toggling and mode changes
+        // ...and the stopwatch's, which plays the same ambience while it runs
         externalScope.launch {
-            timerRepository.timerState.collect { state ->
-                handleBackgroundSoundState(state)
+            combine(
+                timerRepository.timerState,
+                stopwatchRepository.state.map { it.isRunning }.distinctUntilChanged()
+            ) { state, stopwatchRunning -> state to stopwatchRunning }
+                .collect { (state, stopwatchRunning) ->
+                    handleBackgroundSoundState(state, stopwatchRunning)
+                }
+        }
+
+        // The stopwatch's start and pause sound as the timer's do; a lap reaching its target
+        // gets the same gentle chime (each following the sound and vibration settings)
+        externalScope.launch {
+            stopwatchRepository.effects.collect { effect ->
+                when (effect) {
+                    StopwatchEffect.Started -> playStartAlert(null)
+                    StopwatchEffect.Paused -> playStopAlert(null)
+                    StopwatchEffect.LapTargetReached -> playStopAlert(null)
+                }
             }
         }
     }
@@ -41,9 +64,9 @@ class AlertsRepositoryImpl(
     private var lastSoundId: String? = null
     private var lastMode: TimerMode? = null
 
-    private fun handleBackgroundSoundState(state: TimerState) {
+    private fun handleBackgroundSoundState(state: TimerState, stopwatchRunning: Boolean) {
         val config = state.timerConfig
-        val isRunning = state.isTimerRunning
+        val isRunning = state.isTimerRunning || stopwatchRunning
         val isAmbientEnabled = config.isAmbientEnabled
         val soundId = config.activeBackgroundSoundId
         val mode = state.currentMode

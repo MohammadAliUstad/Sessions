@@ -469,7 +469,12 @@ fun TaskSelectionSheet(
                                         onDismiss()
                                     }
                                 } else {
-                                    onSaveTemplate(taskName.trim())
+                                    // Saving makes it the current task too, so the sheet closes
+                                    // as it does after Set task or picking a template
+                                    scope.launch {
+                                        sheetState.hide()
+                                        onSaveTemplate(taskName.trim())
+                                    }
                                 }
                             }
                         ) {

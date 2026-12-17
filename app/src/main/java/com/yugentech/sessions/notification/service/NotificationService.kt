@@ -1,5 +1,6 @@
 package com.yugentech.sessions.notification.service
 
+import com.yugentech.sessions.utils.formatClock
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -26,7 +27,6 @@ import com.yugentech.sessions.utils.AppConstants
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import timber.log.Timber
-import java.util.Locale
 
 class NotificationService(
     private val context: Context
@@ -51,11 +51,14 @@ class NotificationService(
     // region Channels
 
     fun createNotificationChannels() {
+        // Channels only exist from Android 8.0; older versions use the builder's priority.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         Timber.d("Creating notification channels")
         // The reminders' channels are made by ReminderReceiver, as in Quill.
         notificationManager.createNotificationChannel(buildActiveChannel())
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun buildActiveChannel(): NotificationChannel =
         NotificationChannel(
             ACTIVE_CHANNEL_ID,
@@ -117,6 +120,8 @@ class NotificationService(
             .setSmallIcon(R.drawable.ic_notification)
             .setContentIntent(openAppIntent())
             .setOnlyAlertOnce(true)
+            // Matches the channel's IMPORTANCE_LOW on Android 7.x, which has no channels
+            .setPriority(NotificationCompat.PRIORITY_LOW)
             .setShowWhen(false)
             .setOngoing(notification.isOngoing)
             .setAutoCancel(!notification.isOngoing)
@@ -168,7 +173,7 @@ class NotificationService(
         val dashboardState = SessionDashboardCalculator.calculate(timerState)
 
         val formattedTime = notification.remainingSeconds?.let { seconds ->
-            String.format(Locale.US, "%02d:%02d", seconds / 60, seconds % 60)
+            formatClock(seconds.toInt())
         }
 
         val title = buildTitle(notification)

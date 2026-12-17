@@ -26,10 +26,10 @@ android {
 
     defaultConfig {
         applicationId = "com.yugentech.sessions"
-        minSdk = 26
+        minSdk = 24
         targetSdk = 37
-        versionCode = 30
-        versionName = "6.1.0"
+        versionCode = 31
+        versionName = "6.2.0"
 
         val webClientId = localProperties.getProperty("WEB_CLIENT_ID") ?: ""
         resValue("string", "web_client_id", webClientId)
@@ -70,6 +70,7 @@ android {
     }
 
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
@@ -87,6 +88,7 @@ android {
 }
 
 dependencies {
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
 
     implementation(libs.lottie.compose)
 

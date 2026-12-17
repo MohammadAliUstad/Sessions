@@ -1,10 +1,12 @@
 package com.yugentech.sessions.ui.auth.components
 
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import com.yugentech.sessions.ui.components.isLandscape
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -110,15 +112,7 @@ private fun AuthFrame(
                     .windowInsetsPadding(WindowInsets.safeDrawing)
             ) {
                 val screenHeight = maxHeight
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState())
-                        .heightIn(min = screenHeight)
-                        .padding(horizontal = MaterialTheme.spacing.l, vertical = MaterialTheme.spacing.l),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
+                val headerBlock: @Composable () -> Unit = {
                     Box(
                         modifier = Modifier
                             .padding(vertical = MaterialTheme.spacing.s)
@@ -156,9 +150,8 @@ private fun AuthFrame(
                                 .riseIn(shown, order = 2, rise = rise)
                         )
                     }
-
-                    Spacer(modifier = Modifier.height(MaterialTheme.spacing.xl))
-
+                }
+                val formCard: @Composable () -> Unit = {
                     // The form on a floating card in the app's own colours
                     OnPaper {
                         Surface(
@@ -195,6 +188,58 @@ private fun AuthFrame(
                                 content()
                             }
                         }
+                    }
+                }
+
+                if (isLandscape()) {
+                    // Sideways there's too little height to stack them: the greeting holds the
+                    // left half, and the form scrolls on its own down the right (with the
+                    // keyboard up, it's all that's left to scroll)
+                    Row(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(horizontal = MaterialTheme.spacing.l)
+                            // Kept together in the middle of a wide tablet
+                            .wrapContentWidth()
+                            .widthIn(max = 1000.dp),
+                        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xl)
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .verticalScroll(rememberScrollState())
+                                .heightIn(min = screenHeight)
+                                .padding(vertical = MaterialTheme.spacing.m),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            headerBlock()
+                        }
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .verticalScroll(rememberScrollState())
+                                .heightIn(min = screenHeight)
+                                .padding(vertical = MaterialTheme.spacing.m),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            formCard()
+                        }
+                    }
+                } else {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .verticalScroll(rememberScrollState())
+                            .heightIn(min = screenHeight)
+                            .padding(horizontal = MaterialTheme.spacing.l, vertical = MaterialTheme.spacing.l),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        headerBlock()
+                        Spacer(modifier = Modifier.height(MaterialTheme.spacing.xl))
+                        formCard()
                     }
                 }
             }

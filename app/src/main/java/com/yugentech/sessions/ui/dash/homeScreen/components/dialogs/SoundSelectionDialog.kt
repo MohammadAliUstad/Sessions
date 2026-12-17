@@ -1,5 +1,7 @@
 package com.yugentech.sessions.ui.dash.homeScreen.components.dialogs
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.Spring
@@ -126,6 +128,8 @@ fun SoundSelectionSheet(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    // Scrolls when a sideways screen is too short for all of it
+                    .verticalScroll(rememberScrollState())
                     .padding(start = 24.dp, end = 24.dp, bottom = 40.dp),
                 verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.l)
             ) {

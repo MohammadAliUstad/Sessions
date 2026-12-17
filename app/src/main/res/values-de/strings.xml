@@ -2,7 +2,7 @@
 <!-- Machine-written translation; have a native speaker review before release. -->
 <resources>
     <string name="app_description">Sessions hilft dir, Fokus und Disziplin aufzubauen – eine achtsame Session nach der anderen. Behalte deine Zeit im Blick, schütze deine Aufmerksamkeit und wachse jeden Tag ein bisschen.</string>
-    <string name="version">Version 6.1.0</string>
+    <string name="version">Version %1$s</string>
     <string name="about">Über</string>
     <string name="back">Zurück</string>
     <string name="state_selected">Ausgewählt</string>
@@ -512,6 +512,22 @@
     <string name="whats_new_v61_6_body">Angemeldet? Du kannst deine Sessions, Vorlagen und dein Profil jetzt auch unter Einstellungen › Sicherung exportieren. Lieber als Gast weitermachen? Exportieren, abmelden, auf Gast tippen und die Datei importieren – alles kommt mit.</string>
     <string name="whats_new_v61_7_title">Lebendigere Statistiken</string>
     <string name="whats_new_v61_7_body">Schwung zeigt deine Serie jetzt auf einem Abzeichen mit Meilensteinen bei 3, 7, 14 und 30 Tagen. Wochenrhythmus ist ein Balkendiagramm, das du Tag für Tag antippen kannst, mit dem Wochenbeginn deiner Region, und Aufgabenverteilung zeigt als Ringdiagramm, wohin deine Zeit geht.</string>
+    <string name="whats_new_v62_1_title">Eine Stoppuhr auf dem Startbildschirm</string>
+    <string name="whats_new_v62_1_body">Schalte den Startbildschirm über das ⋮-Menü auf eine Stoppuhr um. Markiere Runden, setze ein Rundenziel als Tempo (oder lass Runden für Intervalle von selbst starten) und steuere sie über die Benachrichtigung. Sie bleibt aus deinem Sitzungsverlauf heraus.</string>
+    <string name="whats_new_v62_2_title">Querformat und Tablets</string>
+    <string name="whats_new_v62_2_body">Sessions lässt sich jetzt drehen. Jeder Bildschirm passt auf ein quer gehaltenes Handy, und auf einem Tablet verteilen sich Start, Profil und Statistiken auf zwei Bereiche.</string>
+    <string name="whats_new_v62_3_title">Fokus bis zu 3 Stunden</string>
+    <string name="whats_new_v62_3_body">Fokusblöcke dauern jetzt bis zu 180 Minuten, lang genug für eine ganze Übungsprüfung, mit Längen zum Antippen. Lange Zeiten erscheinen als 2:59:59 und passen trotzdem ins Zifferblatt.</string>
+    <string name="whats_new_v62_4_title">Eine Vorlage speichern setzt die Aufgabe</string>
+    <string name="whats_new_v62_4_body">Eine neu gespeicherte Vorlage wird jetzt deine aktuelle Aufgabe, damit deine nächste Sitzung unter dem richtigen Namen gespeichert wird.</string>
+    <string name="whats_new_v62_5_title">Ein ruhigeres klassisches Zifferblatt</string>
+    <string name="whats_new_v62_5_body">Das Zifferblatt des klassischen Layouts leuchtet jetzt sanft, während es läuft, rollt seine Ziffern und zeigt, wann der Block endet – ohne den Modus-Chip.</string>
+    <string name="whats_new_v62_6_title">Lebendigerer Wochenrhythmus</string>
+    <string name="whats_new_v62_6_body">Tippst du in den Statistiken auf einen Tag im Wochenrhythmus, blendet sein Balken jetzt ein und seine Zeit gleitet ins Bild.</string>
+    <string name="whats_new_v62_7_title">Läuft ab Android 7</string>
+    <string name="whats_new_v62_7_body">Sessions lässt sich jetzt auf Handys ab Android 7 installieren.</string>
+    <string name="whats_new_v62_8_title">Mynt, Hajime und Ryori laden</string>
+    <string name="whats_new_v62_8_body">Die Apps unter „Mehr von uns“ sind jetzt erschienen: Tippe auf Laden, um sie bei Google Play zu öffnen.</string>
     <string name="whats_new_v51_1_title">Vorlagen werden mit deinem Konto synchronisiert</string>
     <string name="whats_new_v51_1_body">Deine Aufgabenvorlagen werden jetzt in deinem Konto gespeichert. Installiere die App neu oder melde dich auf einem anderen Telefon an, und sie sind sofort wieder da.</string>
     <string name="whats_new_v51_2_title">Neu gestaltete Anmeldung und Registrierung</string>
@@ -632,9 +648,11 @@
     <string name="hajime_feature_6_title">Lernstatistiken</string>
     <string name="hajime_feature_6_body">Serien, eine Lern-Heatmap, deine kniffligsten Verwechslungen und dein Fortschritt durch jede JLPT-Stufe.</string>
     <string name="announcement_got_it">Verstanden</string>
-    <string name="announcement_v6_title">Neu in Sessions 6.0</string>
+    <string name="announcement_v6_title">Neu in Sessions 6.0.0</string>
     <string name="announcement_v6_message">Neu sind das Studio-Layout mit Ziffernblatt im Uhrenstil, lebendig schimmernde Hintergründe, Mesh-Animationen und flüssigere Übergänge in der ganzen App.</string>
-    <string name="announcement_v61_title">Neu in Sessions 6.1</string>
+    <string name="announcement_v62_title">Neu in Sessions 6.2.0</string>
+    <string name="announcement_v62_message">Sessions hat jetzt eine Stoppuhr auf dem Startbildschirm, funktioniert im Querformat und auf Tablets, und Fokusblöcke dauern bis zu 3 Stunden.</string>
+    <string name="announcement_v61_title">Neu in Sessions 6.1.0</string>
     <string name="announcement_v61_message">Sessions spricht jetzt Russisch, hat ein überarbeitetes Icon und lebendigere Statistiken, und angemeldet kannst du deine Daten exportieren, sogar um sie in den Gastmodus mitzunehmen.</string>
     <string name="announcement_see_whats_new">Neuigkeiten ansehen</string>
     <string name="announcement_maybe_later">Vielleicht später</string>
@@ -773,4 +791,31 @@
     <string name="account_import_subtitle">Stelle aus einer Sicherungsdatei wieder her, auch aus einer, die du als Gast erstellt hast. Sie wird mit deinem Konto synchronisiert.</string>
     <string name="account_export_subtitle">Erstelle eine Sicherungsdatei. Öffne sie überall, auch als Gast.</string>
     <string name="guest_export_and_exit">Exportieren und beenden</string>
+
+    <!-- Stopwatch -->
+    <string name="stopwatch_title">Stoppuhr</string>
+    <string name="home_mode_pomodoro">Pomodoro</string>
+    <string name="cd_home_mode">Startmodus</string>
+    <string name="stopwatch_reset">Zurücksetzen</string>
+    <string name="stopwatch_lap">Runde</string>
+    <string name="stopwatch_lap_number">Runde %1$d</string>
+    <string name="stopwatch_lap_timer">Runde %1$d · %2$s</string>
+    <string name="stopwatch_paused_at">Pausiert bei %1$s</string>
+    <string name="stopwatch_empty_title">Runden markieren</string>
+    <string name="stopwatch_empty_body">Tippe auf Runde, um deine Zeit in Abschnitte zu teilen und zu sehen, wie lange jeder gedauert hat.</string>
+    <string name="stopwatch_average">Ø %1$s</string>
+    <string name="stopwatch_options">Optionen</string>
+    <string name="stopwatch_options_title">Stoppuhr-Optionen</string>
+    <string name="stopwatch_options_subtitle">Gib deinen Runden ein Tempo vor oder lass sie von selbst starten.</string>
+    <string name="stopwatch_lap_target">Rundenziel</string>
+    <string name="stopwatch_lap_target_body">Der Ring füllt sich bis dorthin, und ein sanfter Hinweis ertönt, wenn eine Runde länger dauert.</string>
+    <string name="stopwatch_lap_target_length">Länge</string>
+    <string name="stopwatch_auto_lap">Automatisch neue Runde</string>
+    <string name="stopwatch_auto_lap_body">Startet jedes Mal eine neue Runde, wenn das Ziel erreicht ist, für Intervalle.</string>
+    <string name="stopwatch_past_target">Runde %1$d · über %2$s</string>
+    <string name="stopwatch_target_idle">Runden à %1$s</string>
+    <plurals name="stopwatch_laps">
+        <item quantity="one">%d Runde</item>
+        <item quantity="other">%d Runden</item>
+    </plurals>
 </resources>

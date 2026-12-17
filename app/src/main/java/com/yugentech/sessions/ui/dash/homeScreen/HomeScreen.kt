@@ -1,5 +1,6 @@
 package com.yugentech.sessions.ui.dash.homeScreen
 
+import androidx.compose.ui.Alignment
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import android.content.ActivityNotFoundException
@@ -27,7 +28,33 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.FastOutLinearInEasing
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import com.yugentech.sessions.stopwatch.HomeMode
+import com.yugentech.sessions.stopwatch.StopwatchViewModel
 import com.yugentech.sessions.templates.viewmodel.TemplateViewModel
+import com.yugentech.sessions.timer.state.TimerMode
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.ui.unit.dp
+import com.yugentech.sessions.ui.components.isCompactHeight
+import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.HomeModeMenu
+import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.StopwatchOptionsSheet
+import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.StopwatchActions
+import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.StopwatchHome
 import com.yugentech.sessions.theme.config.HomeLayout
 import com.yugentech.sessions.theme.viewmodel.ThemeViewModel
 import com.yugentech.sessions.timer.viewmodel.TimerViewModel
@@ -57,7 +84,8 @@ fun HomeScreen(
     timerViewModel: TimerViewModel,
     userId: String,
     templateViewModel: TemplateViewModel = koinViewModel(),
-    themeViewModel: ThemeViewModel = koinViewModel()
+    themeViewModel: ThemeViewModel = koinViewModel(),
+    stopwatchViewModel: StopwatchViewModel = koinViewModel()
 ) {
     val themeConfig by themeViewModel.themeConfiguration.collectAsStateWithLifecycle()
     val timerState by timerViewModel.timerState.collectAsStateWithLifecycle()
@@ -67,6 +95,10 @@ fun HomeScreen(
     val showGoalReached by timerViewModel.showGoalReachedDialog.collectAsStateWithLifecycle()
     val setsRemainingToConfirm by timerViewModel.showFinishConfirmation.collectAsStateWithLifecycle()
     val homeDataState by homeViewModel.dataState.collectAsStateWithLifecycle()
+    val stopwatchState by stopwatchViewModel.state.collectAsStateWithLifecycle()
+    val homeMode by stopwatchViewModel.homeMode.collectAsStateWithLifecycle()
+    val stopwatchSettings by stopwatchViewModel.settings.collectAsStateWithLifecycle()
+    val stopwatchMode = homeMode == HomeMode.Stopwatch
 
     val config = timerState.timerConfig
     val isSessionActive = !timerState.isIdle
@@ -76,6 +108,7 @@ fun HomeScreen(
     val context = view.context
     val scrollState = rememberScrollState()
     var activeDialog by remember { mutableStateOf(ActiveDialog.None) }
+    var showStopwatchOptions by remember { mutableStateOf(false) }
 
     LaunchedEffect(userId) {
         homeViewModel.initUserData(userId)
@@ -96,13 +129,14 @@ fun HomeScreen(
 
             // The newer layouts get a living glow across the top, up under the bar; Classic stays as it was
             if (themeConfig.homeLayout != HomeLayout.CLASSIC && themeConfig.showHomeGradient) {
+                // The stopwatch is always focus time, so it glows in the focus colour
                 AliveGradient(
-                    mode = timerState.currentMode,
-                    running = timerState.isTimerRunning,
-                    sessionActive = !timerState.isIdle,
+                    mode = if (stopwatchMode) TimerMode.Focus else timerState.currentMode,
+                    running = if (stopwatchMode) stopwatchState.isRunning else timerState.isTimerRunning,
+                    sessionActive = if (stopwatchMode) !stopwatchState.isIdle else !timerState.isIdle,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(maxHeight * 0.45f)
+                        .height(maxHeight * 0.34f)
                 )
             }
 
@@ -110,7 +144,9 @@ fun HomeScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(scrollState)
-                    .padding(top = inset, bottom = bottomInset)
+                    .padding(top = inset, bottom = bottomInset),
+                // The layouts cap their width on a tablet; this keeps them in the middle
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 val ui = HomeUi(
                     timer = timerState,
@@ -135,11 +171,60 @@ fun HomeScreen(
                     onSkip = { timerViewModel.skipToNextMode() }
                 )
 
-                // The chosen design; every one draws the same session and opens the same sheets
-                when (themeConfig.homeLayout) {
-                    HomeLayout.CLASSIC -> ClassicHome(ui, actions, screenHeight)
-                    HomeLayout.REFINED -> RefinedHome(ui, actions, screenHeight)
-                    HomeLayout.STUDIO -> StudioHome(ui, actions, screenHeight)
+                val stopwatchActions = StopwatchActions(
+                    // No haptic here: starting and pausing buzz through the alerts, as the timer's
+                    // play button does (and following the vibration setting)
+                    onToggle = { stopwatchViewModel.toggle() },
+                    onLap = {
+                        stopwatchViewModel.lap()
+                        haptic.performHapticFeedback(HapticFeedbackType.Confirm)
+                    },
+                    // Only once paused, so no stop alert fires: the button gives its own buzz.
+                    // Nothing is saved; the stopwatch stays out of the session history
+                    onReset = {
+                        gesture()
+                        stopwatchViewModel.reset()
+                    },
+                    // The same ambient sounds as the timer's, playing while the stopwatch runs
+                    onSound = { activeDialog = ActiveDialog.Sound; gesture() },
+                    onOptions = { showStopwatchOptions = true; gesture() }
+                )
+
+                // Moving between the modes reads as depth, not a tab change: toward the stopwatch
+                // the timer grows past and fades while the stopwatch grows in from just behind it
+                // and settles on a soft spring; back to the timer, the reverse
+                AnimatedContent(
+                    targetState = stopwatchMode,
+                    transitionSpec = {
+                        val forward = targetState
+                        val settle = spring<Float>(dampingRatio = 0.82f, stiffness = Spring.StiffnessMediumLow)
+                        (fadeIn(tween(durationMillis = 260, delayMillis = 90, easing = LinearOutSlowInEasing)) +
+                            scaleIn(settle, initialScale = if (forward) 0.9f else 1.08f))
+                            .togetherWith(
+                                fadeOut(tween(durationMillis = 120, easing = FastOutLinearInEasing)) +
+                                    scaleOut(tween(220, easing = FastOutLinearInEasing), targetScale = if (forward) 1.08f else 0.9f)
+                            )
+                            .using(SizeTransform(clip = false))
+                    },
+                    contentAlignment = Alignment.TopCenter,
+                    label = "homeMode"
+                ) { showStopwatch ->
+                    if (showStopwatch) {
+                        StopwatchHome(
+                            layout = themeConfig.homeLayout,
+                            state = stopwatchState,
+                            settings = stopwatchSettings,
+                            actions = stopwatchActions,
+                            screenHeight = screenHeight
+                        )
+                    } else {
+                        // The chosen design; every one draws the same session and opens the same sheets
+                        when (themeConfig.homeLayout) {
+                            HomeLayout.CLASSIC -> ClassicHome(ui, actions, screenHeight)
+                            HomeLayout.REFINED -> RefinedHome(ui, actions, screenHeight)
+                            HomeLayout.STUDIO -> StudioHome(ui, actions, screenHeight)
+                        }
+                    }
                 }
 
                 if (activeDialog != ActiveDialog.None) {
@@ -155,8 +240,10 @@ fun HomeScreen(
                                 title = stringResource(R.string.duration_focus_title),
                                 description = stringResource(R.string.duration_focus_subtitle),
                                 initialValue = currentFocus,
-                                range = 5..120,
+                                // Up to 3 hours, for a full practice exam paper in one block
+                                range = 5..180,
                                 step = 5,
+                                presets = listOf(25, 45, 60, 90, 120, 180),
                                 onDismiss = closeDialog,
                                 onConfirm = { newMins ->
                                     timerViewModel.updateFocusDuration(newMins)
@@ -173,6 +260,7 @@ fun HomeScreen(
                                 initialValue = currentShort,
                                 range = 5..30,
                                 step = 5,
+                                presets = listOf(5, 10, 15),
                                 onDismiss = closeDialog,
                                 onConfirm = { newMins ->
                                     timerViewModel.updateShortBreakDuration(newMins)
@@ -233,6 +321,12 @@ fun HomeScreen(
                                 },
                                 onSaveTemplate = { name ->
                                     templateViewModel.saveTemplate(name, config)
+                                    // A template just saved is the one in use: the session takes
+                                    // its name, so it isn't logged under the task from before.
+                                    // Its timings are the current ones already, so only the name
+                                    // changes (allowed mid-session too).
+                                    timerViewModel.updateSessionTask(name)
+                                    closeDialog()
                                 },
                                 onDeleteTemplate = { id ->
                                     templateViewModel.deleteTemplate(id)
@@ -267,6 +361,32 @@ fun HomeScreen(
 
 
             }
+
+            // A phone on its side has no top bar on Home, so the mode menu sits in the corner
+            if (isCompactHeight()) {
+                HomeModeMenu(
+                    mode = homeMode,
+                    available = timerState.isIdle && stopwatchState.isIdle,
+                    onChange = stopwatchViewModel::setHomeMode,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.End))
+                        .padding(4.dp)
+                )
+            }
+
+            if (showStopwatchOptions) {
+                StopwatchOptionsSheet(
+                    current = stopwatchSettings,
+                    onSave = { options ->
+                        stopwatchViewModel.setSettings(options)
+                        showStopwatchOptions = false
+                    },
+                    onDismiss = { showStopwatchOptions = false },
+                    onHaptic = { haptic.performHapticFeedback(HapticFeedbackType.GestureEnd) }
+                )
+            }
+
 
             if (showGoalReached) {
                 GoalReachedDialog(

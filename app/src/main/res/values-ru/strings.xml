@@ -2,7 +2,7 @@
 <!-- Machine-written translation; have a native speaker review before release. -->
 <resources>
     <string name="app_description">Sessions помогает развивать сосредоточенность и дисциплину – одна осознанная сессия за другой. Следи за своим временем, береги внимание и становись немного лучше каждый день.</string>
-    <string name="version">Версия 6.1.0</string>
+    <string name="version">Версия %1$s</string>
     <string name="about">О приложении</string>
     <string name="back">Назад</string>
     <string name="state_selected">Выбрано</string>
@@ -602,6 +602,22 @@
     <string name="whats_new_v61_6_body">Вошёл в аккаунт? Теперь ты тоже можешь экспортировать сессии, шаблоны и профиль в Настройках › Резервная копия. Хочешь перейти в гостевой режим? Экспортируй, выйди из аккаунта, нажми «Гость» и импортируй файл – всё перенесётся.</string>
     <string name="whats_new_v61_7_title">Статистика стала живее</string>
     <string name="whats_new_v61_7_body">«Импульс» теперь показывает серию на значке с вехами на 3, 7, 14 и 30 днях. «Недельный ритм» стал столбчатой диаграммой, где можно нажимать на каждый день, а неделя начинается как принято в твоём регионе. «Распределение задач» – кольцевая диаграмма того, куда уходит твоё время.</string>
+    <string name="whats_new_v62_1_title">Секундомер на главном экране</string>
+    <string name="whats_new_v62_1_body">Переключите главный экран на секундомер через меню ⋮. Отмечайте круги, задайте цель на круг для темпа (или пусть круги начинаются сами — для интервалов) и управляйте им из уведомления. В историю сессий он не попадает.</string>
+    <string name="whats_new_v62_2_title">Альбомная ориентация и планшеты</string>
+    <string name="whats_new_v62_2_body">Sessions теперь поворачивается. Каждый экран помещается на телефон в горизонтальном положении, а на планшете главный экран, профиль и статистика раскладываются на две панели.</string>
+    <string name="whats_new_v62_3_title">Фокус до 3 часов</string>
+    <string name="whats_new_v62_3_body">Блоки фокуса теперь длятся до 180 минут — хватит на целый пробный экзамен, а длительность выбирается в одно касание. Долгое время показывается как 2:59:59 и умещается на циферблате.</string>
+    <string name="whats_new_v62_4_title">Сохранённый шаблон задаёт задачу</string>
+    <string name="whats_new_v62_4_body">Только что сохранённый шаблон теперь становится текущей задачей, и следующая сессия записывается под правильным названием.</string>
+    <string name="whats_new_v62_5_title">Более спокойный классический циферблат</string>
+    <string name="whats_new_v62_5_body">Циферблат классической раскладки теперь мягко светится во время работы, прокручивает цифры и показывает, когда закончится блок, — без метки режима.</string>
+    <string name="whats_new_v62_6_title">Живой недельный ритм</string>
+    <string name="whats_new_v62_6_body">В статистике при нажатии на день в недельном ритме его столбец плавно проявляется, а время выезжает на экран.</string>
+    <string name="whats_new_v62_7_title">Работает с Android 7</string>
+    <string name="whats_new_v62_7_body">Sessions теперь устанавливается на телефоны с Android 7 и новее.</string>
+    <string name="whats_new_v62_8_title">Установите Mynt, Hajime и Ryori</string>
+    <string name="whats_new_v62_8_body">Приложения из раздела «Другие наши приложения» вышли: нажмите «Установить», чтобы открыть их в Google Play.</string>
     <string name="whats_new_v51_1_title">Шаблоны синхронизируются с аккаунтом</string>
     <string name="whats_new_v51_1_body">Шаблоны задач теперь сохраняются в аккаунте. Переустанови приложение или войди на другом телефоне – они вернутся.</string>
     <string name="whats_new_v51_2_title">Новые экраны входа и регистрации</string>
@@ -722,9 +738,11 @@
     <string name="hajime_feature_6_title">Статистика учёбы</string>
     <string name="hajime_feature_6_body">Серии, тепловая карта занятий, самые частые ошибки и прогресс по всем уровням JLPT.</string>
     <string name="announcement_got_it">Понятно</string>
-    <string name="announcement_v6_title">Что нового в Sessions 6.0</string>
+    <string name="announcement_v6_title">Что нового в Sessions 6.0.0</string>
     <string name="announcement_v6_message">Мы добавили новый макет «Студия» с циферблатом в стиле часов, живое свечение на фоне, сетчатые анимации и более плавные переходы по всему приложению.</string>
-    <string name="announcement_v61_title">Что нового в Sessions 6.1</string>
+    <string name="announcement_v62_title">Что нового в Sessions 6.2.0</string>
+    <string name="announcement_v62_message">В Sessions появился секундомер на главном экране, поддержка альбомной ориентации и планшетов, а блоки фокуса теперь длятся до 3 часов.</string>
+    <string name="announcement_v61_title">Что нового в Sessions 6.1.0</string>
     <string name="announcement_v61_message">Sessions теперь говорит по-русски, получил обновлённую иконку и более живые графики статистики, а если ты вошёл в аккаунт, можешь экспортировать свои данные – даже чтобы перенести их в гостевой режим.</string>
     <string name="announcement_see_whats_new">Что нового</string>
     <string name="announcement_maybe_later">Может, позже</string>
@@ -800,4 +818,33 @@
     <string name="account_import_subtitle">Восстанови из файла резервной копии, даже созданного в гостевом режиме. Данные синхронизируются с аккаунтом.</string>
     <string name="account_export_subtitle">Создай файл резервной копии. Открой его где угодно, даже в гостевом режиме.</string>
     <string name="guest_export_and_exit">Экспортировать и выйти</string>
+
+    <!-- Stopwatch -->
+    <string name="stopwatch_title">Секундомер</string>
+    <string name="home_mode_pomodoro">Помодоро</string>
+    <string name="cd_home_mode">Режим главного экрана</string>
+    <string name="stopwatch_reset">Сброс</string>
+    <string name="stopwatch_lap">Круг</string>
+    <string name="stopwatch_lap_number">Круг %1$d</string>
+    <string name="stopwatch_lap_timer">Круг %1$d · %2$s</string>
+    <string name="stopwatch_paused_at">Пауза на %1$s</string>
+    <string name="stopwatch_empty_title">Отмечайте круги</string>
+    <string name="stopwatch_empty_body">Нажимайте «Круг», чтобы делить время на отрезки и видеть длительность каждого.</string>
+    <string name="stopwatch_average">В среднем %1$s</string>
+    <string name="stopwatch_options">Параметры</string>
+    <string name="stopwatch_options_title">Параметры секундомера</string>
+    <string name="stopwatch_options_subtitle">Задайте темп кругов или пусть они начинаются сами.</string>
+    <string name="stopwatch_lap_target">Цель на круг</string>
+    <string name="stopwatch_lap_target_body">Кольцо заполняется до неё, а когда круг её превышает, звучит мягкий сигнал.</string>
+    <string name="stopwatch_lap_target_length">Длительность</string>
+    <string name="stopwatch_auto_lap">Автоматический круг</string>
+    <string name="stopwatch_auto_lap_body">Новый круг начинается каждый раз, когда цель достигнута, — для интервалов.</string>
+    <string name="stopwatch_past_target">Круг %1$d · больше %2$s</string>
+    <string name="stopwatch_target_idle">Круги по %1$s</string>
+    <plurals name="stopwatch_laps">
+        <item quantity="one">%d круг</item>
+        <item quantity="few">%d круга</item>
+        <item quantity="many">%d кругов</item>
+        <item quantity="other">%d круга</item>
+    </plurals>
 </resources>

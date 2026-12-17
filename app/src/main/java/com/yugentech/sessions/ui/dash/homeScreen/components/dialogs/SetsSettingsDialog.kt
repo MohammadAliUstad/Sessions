@@ -230,8 +230,9 @@ fun SetsSettingsSheet(
                                 valueDisplay = stringResource(R.string.duration_minutes_short, longBreak.roundToInt()),
                                 icon = Icons.Outlined.HourglassEmpty,
                                 value = longBreak,
-                                valueRange = 15f..45f,
-                                steps = 5,
+                                // 5 to 60 minutes, so a long break suits the longer focus blocks too
+                                valueRange = 5f..60f,
+                                steps = 10,
                                 onValueChange = {
                                     val newLongBreak = (it / 5).roundToInt() * 5f
                                     if (newLongBreak != longBreak) onHaptic()

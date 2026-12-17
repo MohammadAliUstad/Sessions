@@ -58,23 +58,25 @@ class HapticService(
             } else {
                 if (isSpecial) {
                     // Refined "Success" sequence: two short sharp pulses
-                    vibrator.vibrate(
-                        VibrationEffect.createWaveform(
-                            longArrayOf(0, 50, 100, 50),
-                            -1
-                        )
-                    )
+                    val pattern = longArrayOf(0, 50, 100, 50)
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        vibrator.vibrate(VibrationEffect.createWaveform(pattern, -1))
+                    } else {
+                        vibrator.vibrate(pattern, -1)
+                    }
                 } else {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                         // Single sharp click
                         vibrator.vibrate(VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK))
-                    } else {
+                    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                         vibrator.vibrate(
                             VibrationEffect.createOneShot(
                                 15,
                                 VibrationEffect.DEFAULT_AMPLITUDE
                             )
                         )
+                    } else {
+                        vibrator.vibrate(15)
                     }
                 }
             }

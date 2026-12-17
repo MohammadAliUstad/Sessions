@@ -1,5 +1,7 @@
 package com.yugentech.sessions.ui.dash.homeScreen.layouts.refined
 
+import com.yugentech.sessions.utils.formatClock
+import com.yugentech.sessions.utils.clockTextScale
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedContent
@@ -199,18 +201,20 @@ fun RefinedTimer(
 
             Spacer(Modifier.height(MaterialTheme.spacing.xs))
 
+            // An hour or more reads H:MM:SS, two characters longer, so it's set a little smaller
+            val fontSize = timeFontSize * clockTextScale(displayTime)
             val timeStyle = MaterialTheme.typography.displayLarge.copy(
                 fontWeight = FontWeight.Normal,
                 fontFeatureSettings = "tnum",
-                fontSize = timeFontSize,
-                lineHeight = timeFontSize * 1.0625f
+                fontSize = fontSize,
+                lineHeight = fontSize * 1.0625f
             )
             if (rollingDigits) {
                 RollingTime(seconds = displayTime, style = timeStyle, color = MaterialTheme.colorScheme.onSurface)
             } else {
                 // Plain digits, as the Classic layout's timer shows them
                 Text(
-                    text = "%02d:%02d".format(displayTime / 60, displayTime % 60),
+                    text = formatClock(displayTime),
                     style = timeStyle,
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onSurface
@@ -259,10 +263,10 @@ fun RefinedTimer(
     }
 }
 
-/** "MM:SS" with each digit rolling down into place as it changes, the way a counter turns over. */
+/** The clock ("MM:SS", or "H:MM:SS" from an hour) with each digit rolling down into place as it changes, the way a counter turns over. */
 @Composable
-private fun RollingTime(seconds: Int, style: TextStyle, color: Color) {
-    val text = "%02d:%02d".format(seconds / 60, seconds % 60)
+internal fun RollingTime(seconds: Int, style: TextStyle, color: Color) {
+    val text = formatClock(seconds)
     Row {
         text.forEachIndexed { index, char ->
             AnimatedContent(

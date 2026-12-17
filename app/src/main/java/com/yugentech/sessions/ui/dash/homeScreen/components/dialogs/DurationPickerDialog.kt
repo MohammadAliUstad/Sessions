@@ -1,5 +1,13 @@
 package com.yugentech.sessions.ui.dash.homeScreen.components.dialogs
 
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.ui.graphics.Color
+import com.yugentech.sessions.ui.components.dialogWidth
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
@@ -29,6 +37,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import com.yugentech.sessions.theme.tokens.spacing
 import kotlin.math.roundToInt
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DurationPickerDialog(
     title: String,
@@ -37,6 +46,8 @@ fun DurationPickerDialog(
     range: IntRange,
     step: Int,
     onDismiss: () -> Unit,
+    // Common lengths, one tap away above the slider (an exam paper's 180 among them)
+    presets: List<Int> = emptyList(),
     onConfirm: (Int) -> Unit,
     onHaptic: () -> Unit = {}
 ) {
@@ -48,7 +59,7 @@ fun DurationPickerDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false),
-        modifier = Modifier.fillMaxWidth(0.84f),
+        modifier = Modifier.dialogWidth(0.84f),
         title = {
             Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.s)) {
                 Text(
@@ -68,7 +79,9 @@ fun DurationPickerDialog(
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.l),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
             ) {
                 Text(
                     text = stringResource(R.string.duration_minutes, sliderValue.roundToInt()),
@@ -78,6 +91,35 @@ fun DurationPickerDialog(
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
                 )
+
+                if (presets.isNotEmpty()) {
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xs, Alignment.CenterHorizontally),
+                        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xs)
+                    ) {
+                        presets.forEach { minutes ->
+                            val selected = sliderValue.roundToInt() == minutes
+                            FilterChip(
+                                selected = selected,
+                                onClick = {
+                                    if (!selected) onHaptic()
+                                    sliderValue = minutes.toFloat()
+                                },
+                                label = {
+                                    Text(
+                                        text = stringResource(R.string.duration_minutes_short, minutes),
+                                        style = MaterialTheme.typography.labelLarge
+                                    )
+                                },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                            )
+                        }
+                    }
+                }
 
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Slider(
@@ -95,8 +137,10 @@ fun DurationPickerDialog(
                             thumbColor = MaterialTheme.colorScheme.primary,
                             activeTrackColor = MaterialTheme.colorScheme.primary,
                             inactiveTrackColor = MaterialTheme.colorScheme.surfaceVariant,
-                            activeTickColor = MaterialTheme.colorScheme.surface,
-                            inactiveTickColor = MaterialTheme.colorScheme.onSurfaceVariant
+                            // Snaps to each step without marking them: over a long range the
+                            // marks would crowd into a dotted line
+                            activeTickColor = Color.Transparent,
+                            inactiveTickColor = Color.Transparent
                         )
                     )
 

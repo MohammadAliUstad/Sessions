@@ -1,5 +1,8 @@
 package com.yugentech.sessions.ui.auth.onboardingScreen.components
 
+import androidx.compose.foundation.layout.wrapContentWidth
+import com.yugentech.sessions.ui.components.isCompactHeight
+import com.yugentech.sessions.ui.components.isLargeScreen
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import androidx.annotation.StringRes
@@ -21,6 +24,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -28,7 +32,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import com.yugentech.sessions.ui.components.isLandscape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Forest
@@ -145,16 +152,61 @@ private fun Pill(text: String, icon: ImageVector, modifier: Modifier = Modifier)
     }
 }
 
-/** Every scene's frame: centred, with room at the sides. */
+/**
+ * Every scene's frame: its [visual] (the demo) and its [text], centred with room at the sides,
+ * [gap] apart, the text under the demo or above it with [textFirst]. On its side the screen is too
+ * short to stack them, so the demo takes the left half and the text the right, each scrolling if
+ * it still doesn't fit.
+ */
 @Composable
-private fun SceneColumn(content: @Composable () -> Unit) {
+private fun SceneColumn(
+    gap: Dp,
+    textFirst: Boolean = false,
+    visual: @Composable () -> Unit,
+    text: @Composable () -> Unit
+) {
+    if (isLandscape()) {
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 28.dp)
+                // On a tablet the two halves stay together in the middle rather than drifting
+                // to the screen's edges
+                .wrapContentWidth()
+                .widthIn(max = 960.dp),
+            horizontalArrangement = Arrangement.spacedBy(32.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            listOf(visual, text).forEach { part ->
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(
+                        modifier = Modifier.verticalScroll(rememberScrollState()),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) { part() }
+                }
+            }
+        }
+        return
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 28.dp),
+            .padding(horizontal = 28.dp)
+            // A phone's width at most, centred, so the cards and tiles don't stretch on a tablet
+            .wrapContentWidth()
+            .widthIn(max = 480.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
-    ) { content() }
+    ) {
+        if (textFirst) text() else visual()
+        Spacer(Modifier.height(gap))
+        if (textFirst) visual() else text()
+    }
 }
 
 // ---------------------------------------------------------------- 1. Focus
@@ -204,76 +256,87 @@ internal fun FocusScene(active: Boolean) {
         progress = 0f
     }
     val accent = modeColor(TimerMode.Focus)
+    // A short screen (a phone on its side) gets a smaller dial and a tighter gap; a tablet a
+    // bigger one. The clock inside grows and shrinks with it, so 05:00 always fits on one line.
+    val compact = isCompactHeight()
+    val dialSize = when {
+        compact -> 160.dp
+        isLargeScreen() -> 280.dp
+        else -> 220.dp
+    }
 
     val remaining = (DEMO_FOCUS_SECONDS * (1f - progress)).toInt()
 
-    SceneColumn {
-        // Home's own timer (the Refined layout's), so the demo looks exactly like the app
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .rise({ dialIn.value }, 40.dp)
-                // Two rings that spread out from the ring's edge and fade as a block completes
-                .drawBehind {
-                    val t = ripple.value
-                    if (t <= 0f || t >= 1f) return@drawBehind
-                    val edge = size.minDimension / 2f - 16.dp.toPx()
-                    for (i in 0..1) {
-                        val p = ((t - i * 0.18f) / 0.82f).coerceIn(0f, 1f)
-                        if (p <= 0f) continue
-                        drawCircle(
-                            color = accent.copy(alpha = 0.35f * (1f - p)),
-                            radius = edge + 44.dp.toPx() * p,
-                            style = Stroke(width = 3.dp.toPx() * (1f - p) + 1.dp.toPx())
+    SceneColumn(
+        gap = 40.dp,
+        visual = {
+            // Home's own timer (the Refined layout's), so the demo looks exactly like the app
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .rise({ dialIn.value }, 40.dp)
+                    // Two rings that spread out from the ring's edge and fade as a block completes
+                    .drawBehind {
+                        val t = ripple.value
+                        if (t <= 0f || t >= 1f) return@drawBehind
+                        val edge = size.minDimension / 2f - 16.dp.toPx()
+                        for (i in 0..1) {
+                            val p = ((t - i * 0.18f) / 0.82f).coerceIn(0f, 1f)
+                            if (p <= 0f) continue
+                            drawCircle(
+                                color = accent.copy(alpha = 0.35f * (1f - p)),
+                                radius = edge + 44.dp.toPx() * p,
+                                style = Stroke(width = 3.dp.toPx() * (1f - p) + 1.dp.toPx())
+                            )
+                        }
+                    }
+                    .pressClickable(shape = CircleShape) {
+                        if (progress >= 1f) {
+                            // A tap on the end state starts over straight away
+                            haptic.performHapticFeedback(HapticFeedbackType.GestureEnd)
+                            progress = 0f
+                            return@pressClickable
+                        }
+                        haptic.performHapticFeedback(
+                            if (running) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn
                         )
+                        running = !running
                     }
+            ) {
+                RefinedTimer(
+                    displayTime = remaining,
+                    selectedDuration = DEMO_FOCUS_SECONDS,
+                    isStudying = running,
+                    currentMode = TimerMode.Focus,
+                    isSessionActive = running || (progress > 0f && !full),
+                    idleHint = stringResource(R.string.onboarding_focus_idle),
+                    showEndTime = false,
+                    dialSize = dialSize,
+                    timeFontSize = (dialSize.value * 0.218f).sp,
+                    // A light wash of the ring's own colour, rather than Home's darker surface track
+                    trackColor = accent.copy(alpha = 0.18f),
+                    rollingDigits = false,
+                    animateProgress = false,
+                    isComplete = full,
+                    completeTitle = stringResource(R.string.timer_session_complete),
+                    completeBody = stringResource(R.string.onboarding_focus_complete_body)
+                )
+            }
+            Spacer(Modifier.height(if (compact) 8.dp else 20.dp))
+            AnimatedContent(
+                targetState = full,
+                transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(150)) },
+                modifier = Modifier.rise({ hintIn.value }, 12.dp),
+                label = "focusHint"
+            ) { done ->
+                if (done) {
+                    Pill(stringResource(R.string.onboarding_focus_again), Icons.Default.TouchApp)
+                } else {
+                    Pill(stringResource(R.string.onboarding_focus_tap), Icons.Default.TouchApp)
                 }
-                .pressClickable(shape = CircleShape) {
-                    if (progress >= 1f) {
-                        // A tap on the end state starts over straight away
-                        haptic.performHapticFeedback(HapticFeedbackType.GestureEnd)
-                        progress = 0f
-                        return@pressClickable
-                    }
-                    haptic.performHapticFeedback(
-                        if (running) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn
-                    )
-                    running = !running
-                }
-        ) {
-            RefinedTimer(
-                displayTime = remaining,
-                selectedDuration = DEMO_FOCUS_SECONDS,
-                isStudying = running,
-                currentMode = TimerMode.Focus,
-                isSessionActive = running || (progress > 0f && !full),
-                idleHint = stringResource(R.string.onboarding_focus_idle),
-                showEndTime = false,
-                dialSize = 220.dp,
-                timeFontSize = 48.sp,
-                // A light wash of the ring's own colour, rather than Home's darker surface track
-                trackColor = accent.copy(alpha = 0.18f),
-                rollingDigits = false,
-                animateProgress = false,
-                isComplete = full,
-                completeTitle = stringResource(R.string.timer_session_complete),
-                completeBody = stringResource(R.string.onboarding_focus_complete_body)
-            )
-        }
-        Spacer(Modifier.height(20.dp))
-        AnimatedContent(
-            targetState = full,
-            transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(150)) },
-            modifier = Modifier.rise({ hintIn.value }, 12.dp),
-            label = "focusHint"
-        ) { done ->
-            if (done) {
-                Pill(stringResource(R.string.onboarding_focus_again), Icons.Default.TouchApp)
-            } else {
-                Pill(stringResource(R.string.onboarding_focus_tap), Icons.Default.TouchApp)
             }
         }
-        Spacer(Modifier.height(40.dp))
+    ) {
         SceneText(
             title = stringResource(R.string.onboarding_focus_title),
             body = stringResource(R.string.onboarding_focus_body),
@@ -336,88 +399,91 @@ internal fun SessionScene(active: Boolean) {
     val onBreak = current < DemoSchedule.size && DemoSchedule[current] != Block.Focus
     val finished = current >= DemoSchedule.size
 
-    SceneColumn {
-        OnPaper {
-            val colors = MaterialTheme.colorScheme
-            Surface(
-                shape = RoundedCornerShape(28.dp),
-                color = colors.surfaceContainer,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .rise({ cardIn.value }, 32.dp)
-            ) {
-                Column(modifier = Modifier.padding(20.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            AnimatedContent(
-                                targetState = when {
-                                    finished -> stringResource(R.string.timer_session_complete)
-                                    onBreak -> stringResource(R.string.onboarding_sets_on_break)
-                                    else -> stringResource(R.string.timer_hint_focusing)
-                                },
-                                transitionSpec = { fadeIn(tween(220)).togetherWith(fadeOut(tween(120))) },
-                                label = "sessionPhase"
-                            ) { phase ->
-                                Text(
-                                    text = phase,
-                                    style = MaterialTheme.typography.labelLarge,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = colors.onSurfaceVariant
-                                )
-                            }
-                            Row(verticalAlignment = Alignment.Bottom) {
+    SceneColumn(
+        gap = 44.dp,
+        visual = {
+            OnPaper {
+                val colors = MaterialTheme.colorScheme
+                Surface(
+                    shape = RoundedCornerShape(28.dp),
+                    color = colors.surfaceContainer,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .rise({ cardIn.value }, 32.dp)
+                ) {
+                    Column(modifier = Modifier.padding(20.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Column(modifier = Modifier.weight(1f)) {
                                 AnimatedContent(
-                                    targetState = setsDone,
+                                    targetState = when {
+                                        finished -> stringResource(R.string.timer_session_complete)
+                                        onBreak -> stringResource(R.string.onboarding_sets_on_break)
+                                        else -> stringResource(R.string.timer_hint_focusing)
+                                    },
                                     transitionSpec = { fadeIn(tween(220)).togetherWith(fadeOut(tween(120))) },
-                                    label = "sessionSets"
-                                ) { done ->
+                                    label = "sessionPhase"
+                                ) { phase ->
                                     Text(
-                                        text = "$done",
-                                        style = MaterialTheme.typography.displaySmall,
-                                        fontWeight = FontWeight.Bold,
-                                        color = colors.onSurface
+                                        text = phase,
+                                        style = MaterialTheme.typography.labelLarge,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = colors.onSurfaceVariant
                                     )
                                 }
-                                Text(
-                                    text = "/$DEMO_SETS",
-                                    style = MaterialTheme.typography.headlineSmall,
-                                    color = colors.onSurface.copy(alpha = 0.5f),
-                                    modifier = Modifier.padding(start = 2.dp, bottom = 4.dp)
-                                )
-                            }
-                        }
-                        val skipAlpha by animateFloatAsState(if (finished) 0.4f else 1f, tween(250), label = "demoSkip")
-                        Surface(
-                            shape = CircleShape,
-                            color = colors.primary,
-                            contentColor = colors.onPrimary,
-                            modifier = Modifier
-                                .graphicsLayer { alpha = skipAlpha }
-                                .pressClickable(shape = CircleShape, enabled = !finished) {
-                                    haptic.performHapticFeedback(HapticFeedbackType.GestureEnd)
-                                    current++
+                                Row(verticalAlignment = Alignment.Bottom) {
+                                    AnimatedContent(
+                                        targetState = setsDone,
+                                        transitionSpec = { fadeIn(tween(220)).togetherWith(fadeOut(tween(120))) },
+                                        label = "sessionSets"
+                                    ) { done ->
+                                        Text(
+                                            text = "$done",
+                                            style = MaterialTheme.typography.displaySmall,
+                                            fontWeight = FontWeight.Bold,
+                                            color = colors.onSurface
+                                        )
+                                    }
+                                    Text(
+                                        text = "/$DEMO_SETS",
+                                        style = MaterialTheme.typography.headlineSmall,
+                                        color = colors.onSurface.copy(alpha = 0.5f),
+                                        modifier = Modifier.padding(start = 2.dp, bottom = 4.dp)
+                                    )
                                 }
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+                            }
+                            val skipAlpha by animateFloatAsState(if (finished) 0.4f else 1f, tween(250), label = "demoSkip")
+                            Surface(
+                                shape = CircleShape,
+                                color = colors.primary,
+                                contentColor = colors.onPrimary,
+                                modifier = Modifier
+                                    .graphicsLayer { alpha = skipAlpha }
+                                    .pressClickable(shape = CircleShape, enabled = !finished) {
+                                        haptic.performHapticFeedback(HapticFeedbackType.GestureEnd)
+                                        current++
+                                    }
                             ) {
-                                Icon(Icons.Default.SkipNext, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(4.dp))
-                                Text(stringResource(R.string.skip), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+                                ) {
+                                    Icon(Icons.Default.SkipNext, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(Modifier.width(4.dp))
+                                    Text(stringResource(R.string.skip), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                                }
                             }
                         }
+                        Spacer(Modifier.height(20.dp))
+                        SessionTimeline(
+                            items = items,
+                            progress = blockProgress.value,
+                            ink = colors.onSurface
+                        )
                     }
-                    Spacer(Modifier.height(20.dp))
-                    SessionTimeline(
-                        items = items,
-                        progress = blockProgress.value,
-                        ink = colors.onSurface
-                    )
                 }
             }
         }
-        Spacer(Modifier.height(44.dp))
+    ) {
         SceneText(
             title = stringResource(R.string.onboarding_sets_title),
             body = stringResource(R.string.onboarding_sets_body),
@@ -446,22 +512,25 @@ private val Sounds = listOf(
  */
 @Composable
 internal fun AmbienceScene(active: Boolean) {
-    SceneColumn {
-        Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Sounds.chunked(3).forEachIndexed { row, sounds ->
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    sounds.forEachIndexed { column, sound ->
-                        val index = row * 3 + column
-                        SoundTile(
-                            sound = sound,
-                            entrance = rememberEntrance(active, 200 + index * 90),
-                            modifier = Modifier.weight(1f)
-                        )
+    SceneColumn(
+        gap = 40.dp,
+        visual = {
+            Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Sounds.chunked(3).forEachIndexed { row, sounds ->
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        sounds.forEachIndexed { column, sound ->
+                            val index = row * 3 + column
+                            SoundTile(
+                                sound = sound,
+                                entrance = rememberEntrance(active, 200 + index * 90),
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
                     }
                 }
             }
         }
-        Spacer(Modifier.height(40.dp))
+    ) {
         SceneText(
             title = stringResource(R.string.onboarding_ambience_title),
             body = stringResource(R.string.onboarding_ambience_body),
@@ -544,58 +613,62 @@ internal fun GrowthScene(active: Boolean) {
         }
     }
 
-    SceneColumn {
+    SceneColumn(
+        gap = 32.dp,
+        textFirst = true,
+        visual = {
+            Surface(
+                shape = RoundedCornerShape(28.dp),
+                color = colors.surfaceContainer,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .rise({ cardIn.value }, 28.dp)
+            ) {
+                Column(modifier = Modifier.padding(20.dp)) {
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        repeat(HEAT_WEEKS) { week ->
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                repeat(7) { day ->
+                                    val amount = days[week * 7 + day]
+                                    // Each week's column lights up as the fill sweeps past it
+                                    val lit = (fill.value - week).coerceIn(0f, 1f)
+                                    Box(
+                                        modifier = Modifier
+                                            .size(16.dp)
+                                            .clip(RoundedCornerShape(4.dp))
+                                            .background(colors.onSurfaceVariant.copy(alpha = 0.10f))
+                                            .graphicsLayer { alpha = lit }
+                                            .background(colors.primary.copy(alpha = amount))
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(18.dp))
+                    Row(verticalAlignment = Alignment.Bottom) {
+                        Text(
+                            text = stringResource(R.string.onboarding_hours_short, hours),
+                            style = MaterialTheme.typography.displaySmall,
+                            fontWeight = FontWeight.Black,
+                            color = colors.primary
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            text = stringResource(R.string.onboarding_growth_caption),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = colors.onSurfaceVariant,
+                            modifier = Modifier.padding(bottom = 6.dp)
+                        )
+                    }
+                }
+            }
+        }
+    ) {
         SceneText(
             title = stringResource(R.string.onboarding_growth_title),
             body = stringResource(R.string.onboarding_growth_body),
             active = active,
             delayMs = 100
         )
-        Spacer(Modifier.height(32.dp))
-        Surface(
-            shape = RoundedCornerShape(28.dp),
-            color = colors.surfaceContainer,
-            modifier = Modifier
-                .fillMaxWidth()
-                .rise({ cardIn.value }, 28.dp)
-        ) {
-            Column(modifier = Modifier.padding(20.dp)) {
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    repeat(HEAT_WEEKS) { week ->
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            repeat(7) { day ->
-                                val amount = days[week * 7 + day]
-                                // Each week's column lights up as the fill sweeps past it
-                                val lit = (fill.value - week).coerceIn(0f, 1f)
-                                Box(
-                                    modifier = Modifier
-                                        .size(16.dp)
-                                        .clip(RoundedCornerShape(4.dp))
-                                        .background(colors.onSurfaceVariant.copy(alpha = 0.10f))
-                                        .graphicsLayer { alpha = lit }
-                                        .background(colors.primary.copy(alpha = amount))
-                                )
-                            }
-                        }
-                    }
-                }
-                Spacer(Modifier.height(18.dp))
-                Row(verticalAlignment = Alignment.Bottom) {
-                    Text(
-                        text = stringResource(R.string.onboarding_hours_short, hours),
-                        style = MaterialTheme.typography.displaySmall,
-                        fontWeight = FontWeight.Black,
-                        color = colors.primary
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        text = stringResource(R.string.onboarding_growth_caption),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = colors.onSurfaceVariant,
-                        modifier = Modifier.padding(bottom = 6.dp)
-                    )
-                }
-            }
-        }
     }
 }

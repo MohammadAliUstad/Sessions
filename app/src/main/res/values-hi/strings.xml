@@ -2,7 +2,7 @@
 <!-- Machine-written translation; have a native speaker review before release. -->
 <resources>
     <string name="app_description">Sessions आपको एक-एक सजग सेशन के ज़रिए फ़ोकस और अनुशासन बनाने में मदद करता है। अपना समय ट्रैक करें, अपने ध्यान की रक्षा करें और हर दिन थोड़ा आगे बढ़ें।</string>
-    <string name="version">वर्शन 6.1.0</string>
+    <string name="version">वर्शन %1$s</string>
     <string name="about">जानकारी</string>
     <string name="back">वापस</string>
     <string name="state_selected">चुना गया</string>
@@ -512,6 +512,22 @@
     <string name="whats_new_v61_6_body">साइन इन हैं? अब आप सेटिंग › बैकअप से अपने सेशन, टेम्पलेट और प्रोफ़ाइल भी एक्सपोर्ट कर सकते हैं। गेस्ट मोड में जाना चाहते हैं? एक्सपोर्ट करें, साइन आउट करें, गेस्ट पर टैप करें और फ़ाइल इम्पोर्ट करें, सब कुछ आपके साथ आ जाएगा।</string>
     <string name="whats_new_v61_7_title">और जीवंत इनसाइट्स</string>
     <string name="whats_new_v61_7_body">रफ़्तार अब आपकी स्ट्रीक को एक बैज पर दिखाता है, 3, 7, 14 और 30 दिनों के माइलस्टोन के साथ। साप्ताहिक लय अब एक बार चार्ट है जिसे आप दिन-ब-दिन टैप कर सकते हैं, और हफ़्ता आपके क्षेत्र के हिसाब से शुरू होता है। काम का बंटवारा एक डोनट चार्ट है जो दिखाता है कि आपका समय कहाँ जाता है।</string>
+    <string name="whats_new_v62_1_title">होम पर स्टॉपवॉच</string>
+    <string name="whats_new_v62_1_body">⋮ मेन्यू से होम को स्टॉपवॉच पर बदलें। लैप दर्ज करें, रफ़्तार के लिए लैप लक्ष्य रखें (या अंतराल के लिए लैप अपने-आप शुरू होने दें), और सूचना से ही इसे चलाएँ। यह आपके सत्र इतिहास में नहीं जुड़ती।</string>
+    <string name="whats_new_v62_2_title">लैंडस्केप और टैबलेट</string>
+    <string name="whats_new_v62_2_body">Sessions अब घूमता है। हर स्क्रीन आड़े फ़ोन पर फ़िट होती है, और टैबलेट पर होम, प्रोफ़ाइल और इनसाइट्स दो हिस्सों में फैल जाते हैं।</string>
+    <string name="whats_new_v62_3_title">3 घंटे तक फ़ोकस</string>
+    <string name="whats_new_v62_3_body">फ़ोकस ब्लॉक अब 180 मिनट तक चलते हैं, पूरे अभ्यास पेपर के लिए काफ़ी, और पिकर में एक टैप वाली अवधियाँ हैं। लंबा समय 2:59:59 जैसा दिखता है और डायल में फ़िट रहता है।</string>
+    <string name="whats_new_v62_4_title">टेम्पलेट सहेजने से कार्य सेट होता है</string>
+    <string name="whats_new_v62_4_body">नया टेम्पलेट सहेजने पर वह अब आपका मौजूदा कार्य बन जाता है, ताकि अगला सत्र सही नाम से दर्ज हो।</string>
+    <string name="whats_new_v62_5_title">शांत क्लासिक डायल</string>
+    <string name="whats_new_v62_5_body">क्लासिक लेआउट का डायल अब चलते समय हल्का चमकता है, अंक घुमाता है और बताता है कि ब्लॉक कब ख़त्म होगा, बिना मोड चिप के।</string>
+    <string name="whats_new_v62_6_title">जीवंत साप्ताहिक लय</string>
+    <string name="whats_new_v62_6_body">इनसाइट्स में साप्ताहिक लय के किसी दिन पर टैप करने पर उसका बार अब धीरे से उभरता है और उसका समय सरककर सामने आता है।</string>
+    <string name="whats_new_v62_7_title">Android 7 और नए पर चलता है</string>
+    <string name="whats_new_v62_7_body">Sessions अब Android 7 तक के फ़ोन पर इंस्टॉल होता है।</string>
+    <string name="whats_new_v62_8_title">Mynt, Hajime और Ryori पाएँ</string>
+    <string name="whats_new_v62_8_body">‘हमारे और ऐप’ वाले ऐप अब उपलब्ध हैं: Google Play पर खोलने के लिए पाएँ पर टैप करें।</string>
     <string name="whats_new_v51_1_title">टेम्पलेट आपके खाते में सिंक होते हैं</string>
     <string name="whats_new_v51_1_body">आपके काम के टेम्पलेट अब आपके खाते में सेव होते हैं। ऐप दोबारा इंस्टॉल करें या दूसरे फ़ोन पर साइन इन करें, वे तुरंत वापस आ जाएंगे।</string>
     <string name="whats_new_v51_2_title">नया साइन इन और साइन अप</string>
@@ -632,9 +648,11 @@
     <string name="hajime_feature_6_title">पढ़ाई की इनसाइट</string>
     <string name="hajime_feature_6_body">स्ट्रीक, स्टडी हीटमैप, आपकी सबसे मुश्किल उलझनें और हर JLPT स्तर में प्रगति।</string>
     <string name="announcement_got_it">समझ गया</string>
-    <string name="announcement_v6_title">Sessions 6.0 में नया क्या है</string>
+    <string name="announcement_v6_title">Sessions 6.0.0 में नया क्या है</string>
     <string name="announcement_v6_message">हमने घड़ी जैसे डायल वाला नया स्टूडियो लेआउट, जीवंत चमक वाले बैकग्राउंड, मेश एनिमेशन और पूरे ऐप में स्मूद ट्रांज़िशन जोड़े हैं।</string>
-    <string name="announcement_v61_title">Sessions 6.1 में नया क्या है</string>
+    <string name="announcement_v62_title">Sessions 6.2.0 में नया क्या है</string>
+    <string name="announcement_v62_message">Sessions में अब होम पर स्टॉपवॉच है, यह लैंडस्केप और टैबलेट पर चलता है, और फ़ोकस ब्लॉक 3 घंटे तक चल सकते हैं।</string>
+    <string name="announcement_v61_title">Sessions 6.1.0 में नया क्या है</string>
     <string name="announcement_v61_message">Sessions अब रूसी में भी है, इसका आइकन और निखरा है, इनसाइट्स के चार्ट और जीवंत हैं, और साइन इन किए यूज़र अपना डेटा एक्सपोर्ट कर सकते हैं, गेस्ट मोड में ले जाने के लिए भी।</string>
     <string name="announcement_see_whats_new">नया क्या है देखें</string>
     <string name="announcement_maybe_later">बाद में</string>
@@ -773,4 +791,31 @@
     <string name="account_import_subtitle">बैकअप फ़ाइल से रीस्टोर करें, चाहे वह गेस्ट के रूप में बनी हो। यह आपके खाते से सिंक हो जाएगा।</string>
     <string name="account_export_subtitle">एक बैकअप फ़ाइल बनाएँ। इसे कहीं भी खोलें, गेस्ट के रूप में भी।</string>
     <string name="guest_export_and_exit">एक्सपोर्ट करें और बाहर निकलें</string>
+
+    <!-- Stopwatch -->
+    <string name="stopwatch_title">स्टॉपवॉच</string>
+    <string name="home_mode_pomodoro">पोमोडोरो</string>
+    <string name="cd_home_mode">होम मोड</string>
+    <string name="stopwatch_reset">रीसेट</string>
+    <string name="stopwatch_lap">लैप</string>
+    <string name="stopwatch_lap_number">लैप %1$d</string>
+    <string name="stopwatch_lap_timer">लैप %1$d · %2$s</string>
+    <string name="stopwatch_paused_at">%1$s पर रुका</string>
+    <string name="stopwatch_empty_title">अपने लैप दर्ज करें</string>
+    <string name="stopwatch_empty_body">अपना समय हिस्सों में बाँटने और हर हिस्से में लगा समय देखने के लिए लैप दबाएँ।</string>
+    <string name="stopwatch_average">औसत %1$s</string>
+    <string name="stopwatch_options">विकल्प</string>
+    <string name="stopwatch_options_title">स्टॉपवॉच विकल्प</string>
+    <string name="stopwatch_options_subtitle">अपने लैप की रफ़्तार तय करें, या उन्हें अपने-आप शुरू होने दें।</string>
+    <string name="stopwatch_lap_target">लैप लक्ष्य</string>
+    <string name="stopwatch_lap_target_body">रिंग उस तक भरती है, और लैप उससे आगे जाने पर एक हल्की सूचना बजती है।</string>
+    <string name="stopwatch_lap_target_length">अवधि</string>
+    <string name="stopwatch_auto_lap">अपने-आप लैप</string>
+    <string name="stopwatch_auto_lap_body">हर बार लक्ष्य पूरा होने पर नया लैप शुरू करें, अंतराल के लिए।</string>
+    <string name="stopwatch_past_target">लैप %1$d · %2$s से ज़्यादा</string>
+    <string name="stopwatch_target_idle">%1$s के लैप</string>
+    <plurals name="stopwatch_laps">
+        <item quantity="one">%d लैप</item>
+        <item quantity="other">%d लैप</item>
+    </plurals>
 </resources>

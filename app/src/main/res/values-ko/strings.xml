@@ -2,7 +2,7 @@
 <!-- Machine-written translation; have a native speaker review before release. -->
 <resources>
     <string name="app_description">Sessions는 의식적인 세션을 하나씩 쌓아 집중력과 자기 관리를 기르도록 도와줍니다. 시간을 기록하고, 집중을 지키고, 매일 조금씩 성장하세요.</string>
-    <string name="version">버전 6.1.0</string>
+    <string name="version">버전 %1$s</string>
     <string name="about">정보</string>
     <string name="back">뒤로</string>
     <string name="state_selected">선택됨</string>
@@ -512,6 +512,22 @@
     <string name="whats_new_v61_6_body">로그인한 상태에서도 이제 설정 › 백업에서 세션, 템플릿, 프로필을 내보낼 수 있어요. 게스트 모드로 바꾸고 싶다면 내보내고, 로그아웃한 뒤 게스트를 누르고 파일을 가져오면 모두 그대로 옮겨져요.</string>
     <string name="whats_new_v61_7_title">더 생생해진 인사이트</string>
     <string name="whats_new_v61_7_body">탄력은 이제 연속 기록을 배지로 보여주고, 3·7·14·30일 마일스톤도 함께 표시해요. 주간 리듬은 요일별로 탭할 수 있는 막대 그래프가 되었고, 한 주는 지역에 맞춰 시작해요. 할 일 분배는 시간이 어디에 쓰였는지 보여주는 도넛 차트예요.</string>
+    <string name="whats_new_v62_1_title">홈에 스톱워치</string>
+    <string name="whats_new_v62_1_body">⋮ 메뉴에서 홈을 스톱워치로 바꿀 수 있어요. 랩을 기록하고, 랩 목표로 속도를 맞추고(인터벌이라면 랩이 자동으로 시작되게), 알림에서 바로 조작하세요. 세션 기록에는 남지 않아요.</string>
+    <string name="whats_new_v62_2_title">가로 모드와 태블릿</string>
+    <string name="whats_new_v62_2_body">Sessions가 이제 가로로도 돌아가요. 모든 화면이 가로로 든 휴대폰에 맞고, 태블릿에서는 홈·프로필·인사이트가 두 칸으로 펼쳐져요.</string>
+    <string name="whats_new_v62_3_title">최대 3시간 집중</string>
+    <string name="whats_new_v62_3_body">집중 블록이 최대 180분까지 늘어나 모의고사 한 번도 거뜬해요. 길이는 한 번에 고를 수 있어요. 긴 시간은 2:59:59로 표시되고 다이얼에 맞게 들어가요.</string>
+    <string name="whats_new_v62_4_title">템플릿을 저장하면 작업으로 설정</string>
+    <string name="whats_new_v62_4_body">새로 저장한 템플릿이 현재 작업이 되어, 다음 세션이 올바른 이름으로 기록돼요.</string>
+    <string name="whats_new_v62_5_title">차분해진 클래식 다이얼</string>
+    <string name="whats_new_v62_5_body">클래식 레이아웃의 다이얼이 실행 중에 은은하게 빛나고, 숫자가 굴러가며, 블록이 끝나는 시각을 보여줘요. 모드 칩은 없어졌어요.</string>
+    <string name="whats_new_v62_6_title">생동감 있는 주간 리듬</string>
+    <string name="whats_new_v62_6_body">인사이트의 주간 리듬에서 요일을 탭하면 막대가 부드럽게 물들고 시간이 미끄러지듯 나타나요.</string>
+    <string name="whats_new_v62_7_title">Android 7 이상 지원</string>
+    <string name="whats_new_v62_7_body">이제 Android 7 이상 휴대폰에 Sessions를 설치할 수 있어요.</string>
+    <string name="whats_new_v62_8_title">Mynt, Hajime, Ryori 받기</string>
+    <string name="whats_new_v62_8_body">\'더 많은 앱\'의 앱들이 출시됐어요. 받기를 탭하면 Google Play에서 열려요.</string>
     <string name="whats_new_v51_1_title">템플릿이 계정에 동기화</string>
     <string name="whats_new_v51_1_body">할 일 템플릿이 이제 계정에 저장돼요. 앱을 다시 설치하거나 다른 휴대전화에서 로그인해도 바로 돌아와요.</string>
     <string name="whats_new_v51_2_title">새롭게 디자인한 로그인 및 가입</string>
@@ -632,9 +648,11 @@
     <string name="hajime_feature_6_title">학습 인사이트</string>
     <string name="hajime_feature_6_body">연속 기록, 학습 히트맵, 가장 헷갈리는 항목, 그리고 각 JLPT 레벨의 진행 상황.</string>
     <string name="announcement_got_it">확인</string>
-    <string name="announcement_v6_title">Sessions 6.0의 새로운 기능</string>
+    <string name="announcement_v6_title">Sessions 6.0.0의 새로운 기능</string>
     <string name="announcement_v6_message">시계 스타일 다이얼의 새 스튜디오 레이아웃, 살아 있는 빛 배경, 메시 애니메이션, 앱 전반의 더 부드러운 전환 효과를 추가했어요.</string>
-    <string name="announcement_v61_title">Sessions 6.1의 새로운 기능</string>
+    <string name="announcement_v62_title">Sessions 6.2.0의 새로운 기능</string>
+    <string name="announcement_v62_message">이제 홈에 스톱워치가 생겼고, 가로 모드와 태블릿을 지원하며, 집중 블록을 최대 3시간까지 설정할 수 있어요.</string>
+    <string name="announcement_v61_title">Sessions 6.1.0의 새로운 기능</string>
     <string name="announcement_v61_message">Sessions가 이제 러시아어를 지원하고, 더 다듬어진 아이콘과 더 생생한 인사이트 차트를 갖췄어요. 로그인한 상태에서도 데이터를 내보낼 수 있어 게스트 모드로 옮겨 갈 수도 있어요.</string>
     <string name="announcement_see_whats_new">새로운 기능 보기</string>
     <string name="announcement_maybe_later">나중에</string>
@@ -758,4 +776,30 @@
     <string name="account_import_subtitle">백업 파일에서 복원해요. 게스트일 때 만든 파일도 괜찮아요. 계정에 동기화돼요.</string>
     <string name="account_export_subtitle">백업 파일을 만들어요. 게스트로도 어디서든 열 수 있어요.</string>
     <string name="guest_export_and_exit">내보내고 종료</string>
+
+    <!-- Stopwatch -->
+    <string name="stopwatch_title">스톱워치</string>
+    <string name="home_mode_pomodoro">뽀모도로</string>
+    <string name="cd_home_mode">홈 모드</string>
+    <string name="stopwatch_reset">초기화</string>
+    <string name="stopwatch_lap">랩</string>
+    <string name="stopwatch_lap_number">랩 %1$d</string>
+    <string name="stopwatch_lap_timer">랩 %1$d · %2$s</string>
+    <string name="stopwatch_paused_at">%1$s에서 일시정지</string>
+    <string name="stopwatch_empty_title">랩 기록하기</string>
+    <string name="stopwatch_empty_body">랩을 탭해 시간을 구간으로 나누고 구간마다 걸린 시간을 확인하세요.</string>
+    <string name="stopwatch_average">평균 %1$s</string>
+    <string name="stopwatch_options">옵션</string>
+    <string name="stopwatch_options_title">스톱워치 옵션</string>
+    <string name="stopwatch_options_subtitle">랩의 속도를 정하거나 자동으로 시작되게 하세요.</string>
+    <string name="stopwatch_lap_target">랩 목표</string>
+    <string name="stopwatch_lap_target_body">링이 목표를 향해 채워지고, 랩이 목표를 넘으면 부드러운 알림이 울려요.</string>
+    <string name="stopwatch_lap_target_length">길이</string>
+    <string name="stopwatch_auto_lap">자동 랩</string>
+    <string name="stopwatch_auto_lap_body">목표 시간이 지날 때마다 새 랩을 시작해요. 인터벌용이에요.</string>
+    <string name="stopwatch_past_target">랩 %1$d · %2$s 초과</string>
+    <string name="stopwatch_target_idle">%1$s 랩</string>
+    <plurals name="stopwatch_laps">
+        <item quantity="other">%d랩</item>
+    </plurals>
 </resources>
