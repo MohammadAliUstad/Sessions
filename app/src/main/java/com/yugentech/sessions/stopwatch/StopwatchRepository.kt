@@ -2,7 +2,9 @@ package com.yugentech.sessions.stopwatch
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -12,7 +14,15 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
@@ -44,6 +54,8 @@ class StopwatchRepository(
         val RUNNING_SINCE = longPreferencesKey("stopwatch_running_since")
         val LAPS = stringPreferencesKey("stopwatch_laps")
         val HOME_MODE = stringPreferencesKey("home_mode")
+        val LAP_TARGET = intPreferencesKey("stopwatch_lap_target_minutes")
+        val AUTO_LAP = booleanPreferencesKey("stopwatch_auto_lap")
     }
 
     private val _state = MutableStateFlow(StopwatchState())
@@ -53,6 +65,20 @@ class StopwatchRepository(
         .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
         .map { prefs -> HomeMode.entries.firstOrNull { it.name == prefs[Keys.HOME_MODE] } ?: HomeMode.Pomodoro }
         .distinctUntilChanged()
+
+    val settings: StateFlow<StopwatchSettings> = dataStore.data
+        .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
+        .map { prefs ->
+            StopwatchSettings(
+                lapTargetMinutes = prefs[Keys.LAP_TARGET] ?: 0,
+                autoLap = prefs[Keys.AUTO_LAP] ?: false
+            )
+        }
+        .distinctUntilChanged()
+        .stateIn(scope, SharingStarted.Eagerly, StopwatchSettings())
+
+    private val _effects = MutableSharedFlow<StopwatchEffect>(extraBufferCapacity = 8)
+    val effects: SharedFlow<StopwatchEffect> = _effects.asSharedFlow()
 
     private val mutex = Mutex()
     private val loaded = CompletableDeferred<Unit>()
@@ -74,6 +100,62 @@ class StopwatchRepository(
             // A run left going when the app last closed gets its notification back
             notifier.show(_state.value)
         }
+
+        // While a run is going with a lap target, watch for each lap reaching it; restarted
+        // whenever the run starts or stops or the options change
+        scope.launch {
+            loaded.await()
+            combine(_state.map { it.isRunning }.distinctUntilChanged(), settings) { running, options ->
+                running to options
+            }.collectLatest { (running, options) ->
+                if (running && options.hasLapTarget) watchLapTarget(options)
+            }
+        }
+    }
+
+    fun setSettings(options: StopwatchSettings): Job = scope.launch {
+        try {
+            dataStore.edit { prefs ->
+                prefs[Keys.LAP_TARGET] = options.lapTargetMinutes.coerceIn(0, 60)
+                prefs[Keys.AUTO_LAP] = options.autoLap
+            }
+        } catch (e: IOException) {
+            Timber.e(e, "Couldn't save the stopwatch options")
+        }
+    }
+
+    /**
+     * Alerts once as each lap passes the target, or with auto-lap starts the next lap exactly at
+     * the target. Laps missed while the app was closed are caught up quietly, all at once.
+     */
+    private suspend fun watchLapTarget(options: StopwatchSettings) {
+        val target = options.lapTargetMs
+        // A lap already past its target when watching starts (the app reopening) was alerted for
+        var alertedLap = _state.value.let { if (it.currentLapMs() >= target) it.laps.size else -1 }
+        while (true) {
+            val now = System.currentTimeMillis()
+            val current = _state.value
+            if (!current.isRunning) return
+            if (current.currentLapMs(now) >= target) {
+                if (options.autoLap) {
+                    mutex.withLock {
+                        var next = _state.value
+                        var added = 0
+                        while (next.isRunning && next.currentLapMs(now) >= target && next.laps.size < StopwatchState.MAX_LAPS) {
+                            next = next.copy(laps = next.laps + ((next.laps.lastOrNull() ?: 0L) + target))
+                            added++
+                        }
+                        if (added > 0) commit(next)
+                        if (added == 1) _effects.tryEmit(StopwatchEffect.LapTargetReached)
+                    }
+                } else if (alertedLap != current.laps.size) {
+                    alertedLap = current.laps.size
+                    _effects.tryEmit(StopwatchEffect.LapTargetReached)
+                }
+            }
+            val untilTarget = target - _state.value.currentLapMs(System.currentTimeMillis())
+            delay(untilTarget.coerceIn(250L, 1_000L))
+        }
     }
 
     fun start(): Job = update { s, now -> if (s.isRunning) s else s.copy(runningSince = now) }
@@ -84,7 +166,7 @@ class StopwatchRepository(
 
     /** Closes the current lap; only while running, and not twice within a second. */
     fun lap(): Job = update { s, now ->
-        if (!s.isRunning || s.currentLapMs(now) < StopwatchState.MIN_LAP_MS) s
+        if (!s.isRunning || s.currentLapMs(now) < StopwatchState.MIN_LAP_MS || s.laps.size >= StopwatchState.MAX_LAPS) s
         else s.copy(laps = s.laps + s.elapsedMs(now))
     }
 
@@ -123,7 +205,12 @@ class StopwatchRepository(
         mutex.withLock {
             val current = _state.value
             val next = transform(current, System.currentTimeMillis())
-            if (next != current) commit(next)
+            if (next != current) {
+                commit(next)
+                // The sounds and buzz for starting and stopping, from Home or the notification
+                if (!current.isRunning && next.isRunning) _effects.tryEmit(StopwatchEffect.Started)
+                if (current.isRunning && !next.isRunning) _effects.tryEmit(StopwatchEffect.Paused)
+            }
         }
     }
 

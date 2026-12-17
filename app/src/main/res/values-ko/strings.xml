@@ -773,6 +773,16 @@
     <string name="stopwatch_timing_for">측정 중</string>
     <string name="stopwatch_finish_title">이 세션을 저장할까요?</string>
     <string name="stopwatch_logged_to">%1$s에 기록됩니다</string>
+    <string name="stopwatch_options">옵션</string>
+    <string name="stopwatch_options_title">스톱워치 옵션</string>
+    <string name="stopwatch_options_subtitle">랩의 속도를 정하거나 자동으로 시작되게 하세요.</string>
+    <string name="stopwatch_lap_target">랩 목표</string>
+    <string name="stopwatch_lap_target_body">링이 목표를 향해 채워지고, 랩이 목표를 넘으면 부드러운 알림이 울려요.</string>
+    <string name="stopwatch_lap_target_length">길이</string>
+    <string name="stopwatch_auto_lap">자동 랩</string>
+    <string name="stopwatch_auto_lap_body">목표 시간이 지날 때마다 새 랩을 시작해요. 인터벌용이에요.</string>
+    <string name="stopwatch_past_target">랩 %1$d · %2$s 초과</string>
+    <string name="stopwatch_target_idle">%1$s 랩</string>
     <plurals name="stopwatch_laps">
         <item quantity="other">%d랩</item>
     </plurals>

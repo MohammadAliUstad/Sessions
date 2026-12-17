@@ -815,6 +815,16 @@
     <string name="stopwatch_timing_for">Засекаем</string>
     <string name="stopwatch_finish_title">Сохранить эту сессию?</string>
     <string name="stopwatch_logged_to">Будет записано в «%1$s»</string>
+    <string name="stopwatch_options">Параметры</string>
+    <string name="stopwatch_options_title">Параметры секундомера</string>
+    <string name="stopwatch_options_subtitle">Задайте темп кругов или пусть они начинаются сами.</string>
+    <string name="stopwatch_lap_target">Цель на круг</string>
+    <string name="stopwatch_lap_target_body">Кольцо заполняется до неё, а когда круг её превышает, звучит мягкий сигнал.</string>
+    <string name="stopwatch_lap_target_length">Длительность</string>
+    <string name="stopwatch_auto_lap">Автоматический круг</string>
+    <string name="stopwatch_auto_lap_body">Новый круг начинается каждый раз, когда цель достигнута, — для интервалов.</string>
+    <string name="stopwatch_past_target">Круг %1$d · больше %2$s</string>
+    <string name="stopwatch_target_idle">Круги по %1$s</string>
     <plurals name="stopwatch_laps">
         <item quantity="one">%d круг</item>
         <item quantity="few">%d круга</item>

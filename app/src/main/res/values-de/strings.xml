@@ -788,6 +788,16 @@
     <string name="stopwatch_timing_for">Gestoppt für</string>
     <string name="stopwatch_finish_title">Diese Sitzung speichern?</string>
     <string name="stopwatch_logged_to">Wird unter %1$s gespeichert</string>
+    <string name="stopwatch_options">Optionen</string>
+    <string name="stopwatch_options_title">Stoppuhr-Optionen</string>
+    <string name="stopwatch_options_subtitle">Gib deinen Runden ein Tempo vor oder lass sie von selbst starten.</string>
+    <string name="stopwatch_lap_target">Rundenziel</string>
+    <string name="stopwatch_lap_target_body">Der Ring füllt sich bis dorthin, und ein sanfter Hinweis ertönt, wenn eine Runde länger dauert.</string>
+    <string name="stopwatch_lap_target_length">Länge</string>
+    <string name="stopwatch_auto_lap">Automatisch neue Runde</string>
+    <string name="stopwatch_auto_lap_body">Startet jedes Mal eine neue Runde, wenn das Ziel erreicht ist, für Intervalle.</string>
+    <string name="stopwatch_past_target">Runde %1$d · über %2$s</string>
+    <string name="stopwatch_target_idle">Runden à %1$s</string>
     <plurals name="stopwatch_laps">
         <item quantity="one">%d Runde</item>
         <item quantity="other">%d Runden</item>

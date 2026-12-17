@@ -773,6 +773,16 @@
     <string name="stopwatch_timing_for">正在计时</string>
     <string name="stopwatch_finish_title">保存这次计时？</string>
     <string name="stopwatch_logged_to">将记录到 %1$s</string>
+    <string name="stopwatch_options">选项</string>
+    <string name="stopwatch_options_title">秒表选项</string>
+    <string name="stopwatch_options_subtitle">为每次计次设定节奏，或让它自动开始。</string>
+    <string name="stopwatch_lap_target">计次目标</string>
+    <string name="stopwatch_lap_target_body">圆环会朝目标填满，计次超过目标时会响起轻柔提示。</string>
+    <string name="stopwatch_lap_target_length">时长</string>
+    <string name="stopwatch_auto_lap">自动计次</string>
+    <string name="stopwatch_auto_lap_body">每到目标时间就自动开始新的计次，适合间歇训练。</string>
+    <string name="stopwatch_past_target">计次 %1$d · 已超过 %2$s</string>
+    <string name="stopwatch_target_idle">每 %1$s 计次</string>
     <plurals name="stopwatch_laps">
         <item quantity="other">%d 次计次</item>
     </plurals>

@@ -45,7 +45,7 @@ import com.yugentech.sessions.utils.clockTextScale
 
 /**
  * The stopwatch in the chosen layout's own dial: Classic's and Refined's wavy ring, or Studio's
- * watch face. The ring sweeps once a minute, the time counts up with rolling digits, and a quiet
+ * watch face, drawn in [accent]. The ring sweeps once a minute (or fills toward a lap target), the time counts up with rolling digits, and a quiet
  * line underneath says which lap is running (or that it's paused). A soft glow breathes
  * behind it while it runs, as it does for the timer.
  *
@@ -57,13 +57,13 @@ import com.yugentech.sessions.utils.clockTextScale
 fun StopwatchDial(
     seconds: Int,
     minuteProgress: () -> Float,
+    accent: Color,
     isRunning: Boolean,
     status: String,
     layout: HomeLayout,
     size: Dp,
     modifier: Modifier = Modifier
 ) {
-    val accent = MaterialTheme.colorScheme.primary
     val scheme = MaterialTheme.colorScheme
     val glowLevel by animateFloatAsState(if (isRunning) 1f else 0f, tween(900), label = "stopwatchGlow")
     val breath = if (isRunning) {

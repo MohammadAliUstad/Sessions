@@ -12,6 +12,8 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.outlined.Flag
+import androidx.compose.material.icons.outlined.GraphicEq
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.DropdownMenuItem
@@ -39,9 +41,9 @@ import com.yugentech.sessions.theme.tokens.spacing
 import com.yugentech.sessions.ui.dash.homeScreen.components.bottomRow.AnimatedPlayPauseIcon
 
 /**
- * The stopwatch's three buttons, built like the timer's control bar so the two feel the same:
- * Finish on the left (once there's time to finish), play / pause in the middle, and Lap on the
- * right, under the thumb, while it runs.
+ * The stopwatch's three buttons, built like the timer's control bar so the two feel the same.
+ * Before a run: Sound, play, Options (as the timer has Sound, play, Sets). Once started: Finish,
+ * play / pause, and Lap on the right, under the thumb, while it runs.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -51,11 +53,27 @@ fun StopwatchControlBar(
     onToggle: () -> Unit,
     onLap: () -> Unit,
     onFinish: () -> Unit,
+    onSound: () -> Unit,
+    onOptions: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val interactionSources = remember { List(3) { MutableInteractionSource() } }
-    val finishLabel = stringResource(R.string.action_finish)
-    val lapLabel = stringResource(R.string.stopwatch_lap)
+    val leftLabel = if (hasStarted) stringResource(R.string.action_finish) else stringResource(R.string.action_sound)
+    val leftIcon = if (hasStarted) Icons.Filled.Check else Icons.Outlined.GraphicEq
+    val onLeft = if (hasStarted) onFinish else onSound
+    val rightLabel = if (hasStarted) stringResource(R.string.stopwatch_lap) else stringResource(R.string.stopwatch_options)
+    val rightIcon = if (hasStarted) Icons.Outlined.Flag else Icons.Outlined.Tune
+    val onRight = if (hasStarted) onLap else onOptions
+    // Lap only while running; everything else is always there to tap
+    val rightEnabled = !hasStarted || isRunning
+    val sideColors = if (hasStarted) {
+        IconButtonDefaults.filledTonalIconButtonColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+        )
+    } else {
+        IconButtonDefaults.filledTonalIconButtonColors()
+    }
 
     CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides MaterialTheme.spacing.none) {
         ButtonGroup(
@@ -74,28 +92,23 @@ fun StopwatchControlBar(
             customItem(
                 {
                     FilledTonalIconButton(
-                        onClick = onFinish,
-                        enabled = hasStarted,
-                        colors = IconButtonDefaults.filledTonalIconButtonColors(
-                            containerColor = MaterialTheme.colorScheme.primaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                        ),
+                        onClick = onLeft,
+                        colors = sideColors,
                         shapes = IconButtonDefaults.shapes(),
                         interactionSource = interactionSources[0],
                         modifier = Modifier
                             .size(MaterialTheme.components.controlBarItemSize)
                             .animateWidth(interactionSources[0])
                     ) {
-                        SideButtonContent(Icons.Filled.Check, finishLabel)
+                        SideButtonContent(leftIcon, leftLabel)
                     }
                 },
                 { state ->
                     DropdownMenuItem(
-                        leadingIcon = { Icon(Icons.Filled.Check, contentDescription = null) },
-                        text = { Text(finishLabel) },
-                        enabled = hasStarted,
+                        leadingIcon = { Icon(leftIcon, contentDescription = null) },
+                        text = { Text(leftLabel) },
                         onClick = {
-                            onFinish()
+                            onLeft()
                             state.dismiss()
                         }
                     )
@@ -156,28 +169,32 @@ fun StopwatchControlBar(
             customItem(
                 {
                     FilledTonalIconButton(
-                        onClick = onLap,
-                        enabled = isRunning,
-                        colors = IconButtonDefaults.filledTonalIconButtonColors(
-                            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onTertiaryContainer
-                        ),
+                        onClick = onRight,
+                        enabled = rightEnabled,
+                        colors = if (hasStarted) {
+                            IconButtonDefaults.filledTonalIconButtonColors(
+                                containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                                contentColor = MaterialTheme.colorScheme.onTertiaryContainer
+                            )
+                        } else {
+                            IconButtonDefaults.filledTonalIconButtonColors()
+                        },
                         shapes = IconButtonDefaults.shapes(),
                         interactionSource = interactionSources[2],
                         modifier = Modifier
                             .size(MaterialTheme.components.controlBarItemSize)
                             .animateWidth(interactionSources[2])
                     ) {
-                        SideButtonContent(Icons.Outlined.Flag, lapLabel)
+                        SideButtonContent(rightIcon, rightLabel)
                     }
                 },
                 { state ->
                     DropdownMenuItem(
-                        leadingIcon = { Icon(Icons.Outlined.Flag, contentDescription = null) },
-                        text = { Text(lapLabel) },
-                        enabled = isRunning,
+                        leadingIcon = { Icon(rightIcon, contentDescription = null) },
+                        text = { Text(rightLabel) },
+                        enabled = rightEnabled,
                         onClick = {
-                            onLap()
+                            onRight()
                             state.dismiss()
                         }
                     )

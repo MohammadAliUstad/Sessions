@@ -46,7 +46,8 @@ val alertsModule = module {
             soundService = get(),
             backgroundSoundService = get(),
             externalScope = CoroutineScope(Dispatchers.IO + SupervisorJob()),
-            timerRepository = get()
+            timerRepository = get(),
+            stopwatchRepository = get()
         )
     }
 }

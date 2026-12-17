@@ -46,6 +46,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.ui.unit.dp
 import com.yugentech.sessions.ui.components.isCompactHeight
 import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.HomeModeMenu
+import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.StopwatchOptionsSheet
 import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.StopwatchActions
 import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.StopwatchFinishDialog
 import com.yugentech.sessions.ui.dash.homeScreen.stopwatch.StopwatchHome
@@ -91,6 +92,7 @@ fun HomeScreen(
     val homeDataState by homeViewModel.dataState.collectAsStateWithLifecycle()
     val stopwatchState by stopwatchViewModel.state.collectAsStateWithLifecycle()
     val homeMode by stopwatchViewModel.homeMode.collectAsStateWithLifecycle()
+    val stopwatchSettings by stopwatchViewModel.settings.collectAsStateWithLifecycle()
     val stopwatchMode = homeMode == HomeMode.Stopwatch
 
     val config = timerState.timerConfig
@@ -102,6 +104,7 @@ fun HomeScreen(
     val scrollState = rememberScrollState()
     var activeDialog by remember { mutableStateOf(ActiveDialog.None) }
     var showStopwatchFinish by remember { mutableStateOf(false) }
+    var showStopwatchOptions by remember { mutableStateOf(false) }
 
     LaunchedEffect(userId) {
         homeViewModel.initUserData(userId)
@@ -183,7 +186,10 @@ fun HomeScreen(
                             stopwatchViewModel.pause()
                             showStopwatchFinish = true
                         }
-                    }
+                    },
+                    // The same ambient sounds as the timer's, playing while the stopwatch runs
+                    onSound = { activeDialog = ActiveDialog.Sound; gesture() },
+                    onOptions = { showStopwatchOptions = true; gesture() }
                 )
 
                 AnimatedContent(
@@ -196,6 +202,7 @@ fun HomeScreen(
                         StopwatchHome(
                             layout = themeConfig.homeLayout,
                             state = stopwatchState,
+                            settings = stopwatchSettings,
                             task = config.sessionTask,
                             actions = stopwatchActions,
                             screenHeight = screenHeight
@@ -355,6 +362,18 @@ fun HomeScreen(
                         .align(Alignment.TopEnd)
                         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.End))
                         .padding(4.dp)
+                )
+            }
+
+            if (showStopwatchOptions) {
+                StopwatchOptionsSheet(
+                    current = stopwatchSettings,
+                    onSave = { options ->
+                        stopwatchViewModel.setSettings(options)
+                        showStopwatchOptions = false
+                    },
+                    onDismiss = { showStopwatchOptions = false },
+                    onHaptic = { haptic.performHapticFeedback(HapticFeedbackType.GestureEnd) }
                 )
             }
 

@@ -26,7 +26,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import com.yugentech.sessions.R
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import com.yugentech.sessions.stopwatch.StopwatchSettings
 import com.yugentech.sessions.stopwatch.StopwatchState
+import com.yugentech.sessions.utils.formatClock
 import com.yugentech.sessions.theme.config.HomeLayout
 import com.yugentech.sessions.theme.tokens.components
 import com.yugentech.sessions.theme.tokens.spacing
@@ -44,7 +48,9 @@ class StopwatchActions(
     val onTaskClick: () -> Unit,
     val onToggle: () -> Unit,
     val onLap: () -> Unit,
-    val onFinish: () -> Unit
+    val onFinish: () -> Unit,
+    val onSound: () -> Unit,
+    val onOptions: () -> Unit
 )
 
 /**
@@ -57,6 +63,7 @@ class StopwatchActions(
 fun StopwatchHome(
     layout: HomeLayout,
     state: StopwatchState,
+    settings: StopwatchSettings,
     task: String,
     actions: StopwatchActions,
     screenHeight: Dp
@@ -76,11 +83,34 @@ fun StopwatchHome(
     val lapSeconds by remember(state) {
         derivedStateOf { ((elapsedMs - (state.laps.lastOrNull() ?: 0L)) / 1000L).toInt() }
     }
-    val minuteProgress = remember(state) { { (elapsedMs % 60_000L) / 60_000f } }
+    // With a lap target the ring fills toward it, lap by lap; otherwise it sweeps once a minute
+    val target = settings.lapTargetMs
+    val ringProgress = remember(state, target) {
+        {
+            if (target > 0) {
+                ((elapsedMs - (state.laps.lastOrNull() ?: 0L)).toFloat() / target).coerceIn(0f, 1f)
+            } else {
+                (elapsedMs % 60_000L) / 60_000f
+            }
+        }
+    }
+    // A lap past its target turns the ring to the tertiary tone, a quiet nudge to move on
+    val overTarget = target > 0 && lapSeconds * 1000L >= target && !state.isIdle
+    val accent by animateColorAsState(
+        if (overTarget) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
+        tween(600),
+        label = "stopwatchAccent"
+    )
 
     val status = when {
+        state.isRunning && overTarget -> stringResource(
+            R.string.stopwatch_past_target,
+            state.currentLap,
+            formatClock((target / 1000L).toInt())
+        )
         state.isRunning -> stringResource(R.string.stopwatch_lap_number, state.currentLap)
         !state.isIdle -> stringResource(R.string.timer_paused)
+        target > 0 -> stringResource(R.string.stopwatch_target_idle, formatClock((target / 1000L).toInt()))
         else -> stringResource(R.string.onboarding_focus_idle)
     }
 
@@ -88,7 +118,8 @@ fun StopwatchHome(
     val dial = @Composable { size: Dp ->
         StopwatchDial(
             seconds = seconds,
-            minuteProgress = minuteProgress,
+            minuteProgress = ringProgress,
+            accent = accent,
             isRunning = state.isRunning,
             status = status,
             layout = layout,
@@ -111,7 +142,9 @@ fun StopwatchHome(
             hasStarted = !state.isIdle,
             onToggle = actions.onToggle,
             onLap = actions.onLap,
-            onFinish = actions.onFinish
+            onFinish = actions.onFinish,
+            onSound = actions.onSound,
+            onOptions = actions.onOptions
         )
     }
 

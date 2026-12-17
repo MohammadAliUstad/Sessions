@@ -788,6 +788,16 @@
     <string name="stopwatch_timing_for">समय नाप रहे हैं</string>
     <string name="stopwatch_finish_title">यह सत्र सहेजें?</string>
     <string name="stopwatch_logged_to">%1$s में सहेजा जाएगा</string>
+    <string name="stopwatch_options">विकल्प</string>
+    <string name="stopwatch_options_title">स्टॉपवॉच विकल्प</string>
+    <string name="stopwatch_options_subtitle">अपने लैप की रफ़्तार तय करें, या उन्हें अपने-आप शुरू होने दें।</string>
+    <string name="stopwatch_lap_target">लैप लक्ष्य</string>
+    <string name="stopwatch_lap_target_body">रिंग उस तक भरती है, और लैप उससे आगे जाने पर एक हल्की सूचना बजती है।</string>
+    <string name="stopwatch_lap_target_length">अवधि</string>
+    <string name="stopwatch_auto_lap">अपने-आप लैप</string>
+    <string name="stopwatch_auto_lap_body">हर बार लक्ष्य पूरा होने पर नया लैप शुरू करें, अंतराल के लिए।</string>
+    <string name="stopwatch_past_target">लैप %1$d · %2$s से ज़्यादा</string>
+    <string name="stopwatch_target_idle">%1$s के लैप</string>
     <plurals name="stopwatch_laps">
         <item quantity="one">%d लैप</item>
         <item quantity="other">%d लैप</item>

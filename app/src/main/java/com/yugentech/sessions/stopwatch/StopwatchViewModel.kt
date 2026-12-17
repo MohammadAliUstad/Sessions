@@ -16,6 +16,12 @@ class StopwatchViewModel(
     val homeMode: StateFlow<HomeMode> = repository.homeMode
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeMode.Pomodoro)
 
+    val settings: StateFlow<StopwatchSettings> = repository.settings
+
+    fun setSettings(options: StopwatchSettings) {
+        repository.setSettings(options)
+    }
+
     fun setHomeMode(mode: HomeMode) {
         repository.setHomeMode(mode)
     }

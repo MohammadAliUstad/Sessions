@@ -803,6 +803,16 @@
     <string name="stopwatch_timing_for">Cronometrando</string>
     <string name="stopwatch_finish_title">Salvar esta sessão?</string>
     <string name="stopwatch_logged_to">Será salvo em %1$s</string>
+    <string name="stopwatch_options">Opções</string>
+    <string name="stopwatch_options_title">Opções do cronômetro</string>
+    <string name="stopwatch_options_subtitle">Dê ritmo às suas voltas ou deixe que comecem sozinhas.</string>
+    <string name="stopwatch_lap_target">Meta por volta</string>
+    <string name="stopwatch_lap_target_body">O anel se enche até ela, e um alerta suave toca quando uma volta passa dela.</string>
+    <string name="stopwatch_lap_target_length">Duração</string>
+    <string name="stopwatch_auto_lap">Volta automática</string>
+    <string name="stopwatch_auto_lap_body">Começa uma nova volta sempre que a meta é atingida, para intervalos.</string>
+    <string name="stopwatch_past_target">Volta %1$d · passou de %2$s</string>
+    <string name="stopwatch_target_idle">Voltas de %1$s</string>
     <plurals name="stopwatch_laps">
         <item quantity="one">%d volta</item>
         <item quantity="other">%d voltas</item>

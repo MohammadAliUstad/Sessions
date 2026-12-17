@@ -803,6 +803,16 @@
     <string name="stopwatch_timing_for">Chronométrage</string>
     <string name="stopwatch_finish_title">Enregistrer cette session ?</string>
     <string name="stopwatch_logged_to">Enregistré dans %1$s</string>
+    <string name="stopwatch_options">Options</string>
+    <string name="stopwatch_options_title">Options du chronomètre</string>
+    <string name="stopwatch_options_subtitle">Rythmez vos tours, ou laissez-les démarrer d’eux-mêmes.</string>
+    <string name="stopwatch_lap_target">Objectif par tour</string>
+    <string name="stopwatch_lap_target_body">L’anneau se remplit jusqu’à lui, et une alerte douce sonne quand un tour le dépasse.</string>
+    <string name="stopwatch_lap_target_length">Durée</string>
+    <string name="stopwatch_auto_lap">Tour automatique</string>
+    <string name="stopwatch_auto_lap_body">Démarre un nouveau tour chaque fois que l’objectif est atteint, pour les intervalles.</string>
+    <string name="stopwatch_past_target">Tour %1$d · au-delà de %2$s</string>
+    <string name="stopwatch_target_idle">Tours de %1$s</string>
     <plurals name="stopwatch_laps">
         <item quantity="one">%d tour</item>
         <item quantity="other">%d tours</item>

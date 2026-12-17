@@ -6,6 +6,23 @@ import androidx.compose.runtime.Immutable
 enum class HomeMode { Pomodoro, Stopwatch }
 
 /**
+ * The stopwatch's own options. A lap target paces each lap: the ring fills toward it, and a
+ * gentle alert sounds when a lap runs past it. With [autoLap], a new lap starts on its own each
+ * time the target passes, for intervals.
+ */
+@Immutable
+data class StopwatchSettings(
+    val lapTargetMinutes: Int = 0,
+    val autoLap: Boolean = false
+) {
+    val hasLapTarget: Boolean get() = lapTargetMinutes > 0
+    val lapTargetMs: Long get() = lapTargetMinutes * 60_000L
+}
+
+/** Moments the alerts follow: the run starting and stopping, and a lap reaching its target. */
+enum class StopwatchEffect { Started, Paused, LapTargetReached }
+
+/**
  * A stopwatch kept as moments rather than ticks, so it stays right across rotation, the app
  * closing and the phone sleeping: the time banked before the last pause, when the current run
  * began (null while paused), and the total elapsed at each lap. Each lap closes one part of the run.
@@ -50,6 +67,9 @@ data class StopwatchState(
 
         /** A lap needs a second at least, so a double tap doesn't make an empty lap. */
         const val MIN_LAP_MS = 1_000L
+
+        /** Plenty for any real run, and a bound on auto-laps caught up after a long gap. */
+        const val MAX_LAPS = 999
 
         private const val TAIL_COUNTS_MS = 10_000L
     }

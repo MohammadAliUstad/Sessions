@@ -961,6 +961,16 @@
     <string name="stopwatch_timing_for">Timing</string>
     <string name="stopwatch_finish_title">Save this session?</string>
     <string name="stopwatch_logged_to">Logged to %1$s</string>
+    <string name="stopwatch_options">Options</string>
+    <string name="stopwatch_options_title">Stopwatch options</string>
+    <string name="stopwatch_options_subtitle">Pace your laps, or let them start on their own.</string>
+    <string name="stopwatch_lap_target">Lap target</string>
+    <string name="stopwatch_lap_target_body">The ring fills toward it, and a gentle alert sounds when a lap runs past it.</string>
+    <string name="stopwatch_lap_target_length">Length</string>
+    <string name="stopwatch_auto_lap">Lap automatically</string>
+    <string name="stopwatch_auto_lap_body">Start a new lap each time the target passes, for intervals.</string>
+    <string name="stopwatch_past_target">Lap %1$d · past %2$s</string>
+    <string name="stopwatch_target_idle">Laps of %1$s</string>
     <plurals name="stopwatch_laps">
         <item quantity="one">%d lap</item>
         <item quantity="other">%d laps</item>

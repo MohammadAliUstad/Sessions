@@ -773,6 +773,16 @@
     <string name="stopwatch_timing_for">計測中</string>
     <string name="stopwatch_finish_title">このセッションを保存しますか?</string>
     <string name="stopwatch_logged_to">%1$s に記録されます</string>
+    <string name="stopwatch_options">オプション</string>
+    <string name="stopwatch_options_title">ストップウォッチのオプション</string>
+    <string name="stopwatch_options_subtitle">ラップのペースを決めたり、自動で始まるようにしたりできます。</string>
+    <string name="stopwatch_lap_target">ラップの目標</string>
+    <string name="stopwatch_lap_target_body">リングが目標に向かって満ちていき、ラップが目標を超えると控えめな通知が鳴ります。</string>
+    <string name="stopwatch_lap_target_length">長さ</string>
+    <string name="stopwatch_auto_lap">自動でラップ</string>
+    <string name="stopwatch_auto_lap_body">目標の時間が来るたびに新しいラップを始めます。インターバルに。</string>
+    <string name="stopwatch_past_target">ラップ %1$d · %2$s 超過</string>
+    <string name="stopwatch_target_idle">%1$s ごとのラップ</string>
     <plurals name="stopwatch_laps">
         <item quantity="other">%d ラップ</item>
     </plurals>
