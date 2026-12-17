@@ -236,6 +236,12 @@ fun HomeScreen(
                                 },
                                 onSaveTemplate = { name ->
                                     templateViewModel.saveTemplate(name, config)
+                                    // A template just saved is the one in use: the session takes
+                                    // its name, so it isn't logged under the task from before.
+                                    // Its timings are the current ones already, so only the name
+                                    // changes (allowed mid-session too).
+                                    timerViewModel.updateSessionTask(name)
+                                    closeDialog()
                                 },
                                 onDeleteTemplate = { id ->
                                     templateViewModel.deleteTemplate(id)
