@@ -83,7 +83,6 @@ private fun ClassicTimer(ui: HomeUi, size: Dp) {
         displayTime = ui.timer.currentTime.toInt(),
         selectedDuration = ui.timer.totalTime.toInt(),
         isStudying = ui.isRunning,
-        currentMode = ui.mode,
         idleLabel = ui.errorMessage ?: stringResource(R.string.timer_idle_classic),
         size = size
     )

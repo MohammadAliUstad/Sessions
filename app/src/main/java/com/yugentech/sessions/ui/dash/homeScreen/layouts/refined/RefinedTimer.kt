@@ -261,7 +261,7 @@ fun RefinedTimer(
 
 /** "MM:SS" with each digit rolling down into place as it changes, the way a counter turns over. */
 @Composable
-private fun RollingTime(seconds: Int, style: TextStyle, color: Color) {
+internal fun RollingTime(seconds: Int, style: TextStyle, color: Color) {
     val text = "%02d:%02d".format(seconds / 60, seconds % 60)
     Row {
         text.forEachIndexed { index, char ->
