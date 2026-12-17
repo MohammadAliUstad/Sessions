@@ -26,6 +26,20 @@ object AnnouncementsCatalog {
      * ones matching the current app version that haven't been seen yet.
      */
     val ALL_ANNOUNCEMENTS: List<Announcement> = listOf(
+        // Version 6.2.0 (versionCode 31)
+        Announcement(
+            id = "v6_2_0_whats_new",
+            minVersionCode = 31,
+            maxVersionCode = 31,
+            priority = 100,
+            style = AnnouncementStyle.DIALOG,
+            title = R.string.announcement_v62_title,
+            message = R.string.announcement_v62_message,
+            icon = Icons.Default.AutoAwesome,
+            primaryAction = AnnouncementAction.OpenWhatsNew,
+            primaryActionLabel = R.string.announcement_see_whats_new,
+            dismissLabel = R.string.announcement_maybe_later
+        ),
         // Version 6.1.0 (versionCodes 29 and 30, both 6.1.0 builds; seen on one means seen)
         Announcement(
             id = "v6_1_0_whats_new",
