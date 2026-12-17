@@ -1053,8 +1053,8 @@ private fun openPlayStore(context: Context, packageName: String) {
 
 // Launcher background colours, so each icon sits on the same tile as on the home screen.
 private val QuillIconBackground = Color(0xFF576421)
-private val MyntIconBackground = Color(0xFFFBF6E4)
-private val RyoriIconBackground = Color(0xFFFFFBEB)
+private val MyntIconBackground = Color(0xFFFFF2C4)
+private val RyoriIconBackground = Color(0xFFFDDCB5)
 private val HajimeIconBackground = Color(0xFFF5F0E8)
 
 private data class CapabilityItem(
