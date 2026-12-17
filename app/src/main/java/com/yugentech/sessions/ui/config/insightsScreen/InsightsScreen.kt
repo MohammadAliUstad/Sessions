@@ -1,5 +1,7 @@
 package com.yugentech.sessions.ui.config.insightsScreen
 
+import com.yugentech.sessions.ui.components.isLandscape
+import com.yugentech.sessions.ui.components.ReadableContentWidth
 import com.yugentech.sessions.ui.components.readableSidePadding
 import com.yugentech.sessions.ui.dash.util.displayTaskName
 import com.yugentech.sessions.R
@@ -105,8 +107,175 @@ fun InsightsScreen(
             )
         }
     ) { paddingValues ->
-        // Clear of a sideways phone's cutout and buttons, and a readable column on a wide screen
-        val sidePadding = readableSidePadding(MaterialTheme.spacing.m)
+        val landscape = isLandscape()
+        // Clear of the cutout and system buttons; on a sideways screen the sections pair up, so
+        // the column may be wider before it stops reading well
+        val sidePadding = readableSidePadding(
+            MaterialTheme.spacing.m,
+            maxContentWidth = if (landscape) 1000.dp else ReadableContentWidth
+        )
+        // Each section on its own, so landscape can pair them side by side
+        val summary: @Composable () -> Unit = {
+            val topSectionCount = if (taskDistribution.isNotEmpty()) 3 else 2
+
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                MetricCard(
+                    title = stringResource(R.string.insights_total_title),
+                    value = totalTime,
+                    subtitle = stringResource(R.string.insights_total_subtitle),
+                    icon = Icons.Default.Timer,
+                    shape = itemShape(index = 0, count = topSectionCount)
+                )
+
+                if (taskDistribution.isNotEmpty()) {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = itemShape(index = 1, count = topSectionCount),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                        )
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(MaterialTheme.spacing.m),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                Icons.Default.AutoAwesome,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.secondary,
+                                modifier = Modifier.size(MaterialTheme.icons.medium)
+                            )
+
+                            Spacer(Modifier.width(MaterialTheme.spacing.m))
+
+                            Column {
+                                Text(
+                                    stringResource(R.string.insights_primary_focus),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(
+                                        alpha = 0.7f
+                                    )
+                                )
+
+                                Text(
+                                    topTask,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                    }
+                }
+
+                PeakHourCard(
+                    peakHour = peakHour,
+                    shape = itemShape(
+                        index = if (taskDistribution.isNotEmpty()) 2 else 1,
+                        count = topSectionCount
+                    )
+                )
+            }
+        }
+        val heatmap: @Composable () -> Unit = {
+            Heatmap(
+                data = heatmapHistory,
+                focusTimeByDate = focusTimeByDate
+            )
+        }
+        val momentum: @Composable () -> Unit = {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(MaterialTheme.corners.large),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
+            ) {
+                Column(
+                    Modifier.padding(MaterialTheme.spacing.m)
+                ) {
+                    InsightSectionHeader(
+                        title = stringResource(R.string.insights_momentum),
+                        subtitle = stringResource(R.string.insights_momentum_subtitle),
+                        icon = Icons.Rounded.LocalFireDepartment,
+                        shape = MaterialShapes.Cookie9Sided
+                    )
+
+                    Spacer(Modifier.height(MaterialTheme.spacing.s))
+
+                    ConsistencyCard(
+                        streakCount = streakCount
+                    )
+                }
+            }
+        }
+        val weekly: @Composable () -> Unit = {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(MaterialTheme.corners.large),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
+            ) {
+                Column(
+                    Modifier.padding(MaterialTheme.spacing.m)
+                ) {
+                    InsightSectionHeader(
+                        title = stringResource(R.string.insights_weekly),
+                        subtitle = stringResource(R.string.insights_weekly_subtitle),
+                        icon = Icons.Rounded.BarChart,
+                        shape = MaterialShapes.Clover4Leaf
+                    )
+
+                    Spacer(Modifier.height(MaterialTheme.spacing.m))
+
+                    if (taskDistribution.isEmpty()) {
+                        EmptyDistributionPlaceholder(
+                            stringResource(R.string.insights_weekly_empty)
+                        )
+                    } else {
+                        WeeklyRhythmChart(
+                            dailyVolume = dailyVolume
+                        )
+                    }
+                }
+            }
+        }
+        val tasks: @Composable () -> Unit = {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(MaterialTheme.corners.large),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
+            ) {
+                Column(
+                    Modifier.padding(MaterialTheme.spacing.m)
+                ) {
+                    InsightSectionHeader(
+                        title = stringResource(R.string.insights_tasks),
+                        subtitle = stringResource(R.string.insights_tasks_subtitle),
+                        icon = Icons.Rounded.DonutLarge,
+                        shape = MaterialShapes.Sunny
+                    )
+
+                    Spacer(Modifier.height(MaterialTheme.spacing.s))
+
+                    if (taskDistribution.isEmpty()) {
+                        EmptyDistributionPlaceholder(
+                            stringResource(R.string.insights_tasks_empty)
+                        )
+                    } else {
+                        TaskDistributionList(
+                            taskDistribution = taskDistribution
+                        )
+                    }
+                }
+            }
+        }
         // 4. Wrap in Box to handle Top Padding separately
         Box(
             modifier = Modifier
@@ -122,173 +291,32 @@ fun InsightsScreen(
                 ),
                 verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.s)
             ) {
-                item {
-                    val topSectionCount = if (taskDistribution.isNotEmpty()) 3 else 2
-
-                    Column(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(2.dp)
-                    ) {
-                        MetricCard(
-                            title = stringResource(R.string.insights_total_title),
-                            value = totalTime,
-                            subtitle = stringResource(R.string.insights_total_subtitle),
-                            icon = Icons.Default.Timer,
-                            shape = itemShape(index = 0, count = topSectionCount)
-                        )
-
-                        if (taskDistribution.isNotEmpty()) {
-                            Card(
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = itemShape(index = 1, count = topSectionCount),
-                                colors = CardDefaults.cardColors(
-                                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                                )
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(MaterialTheme.spacing.m),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(
-                                        Icons.Default.AutoAwesome,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.secondary,
-                                        modifier = Modifier.size(MaterialTheme.icons.medium)
-                                    )
-
-                                    Spacer(Modifier.width(MaterialTheme.spacing.m))
-
-                                    Column {
-                                        Text(
-                                            stringResource(R.string.insights_primary_focus),
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = MaterialTheme.colorScheme.onSecondaryContainer.copy(
-                                                alpha = 0.7f
-                                            )
-                                        )
-
-                                        Text(
-                                            topTask,
-                                            style = MaterialTheme.typography.titleMedium,
-                                            fontWeight = FontWeight.Bold
-                                        )
-                                    }
-                                }
-                            }
-                        }
-
-                        PeakHourCard(
-                            peakHour = peakHour,
-                            shape = itemShape(
-                                index = if (taskDistribution.isNotEmpty()) 2 else 1,
-                                count = topSectionCount
-                            )
-                        )
-                    }
-                }
-
-
-                item {
-                    Heatmap(
-                        data = heatmapHistory,
-                        focusTimeByDate = focusTimeByDate
-                    )
-                }
-
-                item {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(MaterialTheme.corners.large),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer
-                        )
-                    ) {
-                        Column(
-                            Modifier.padding(MaterialTheme.spacing.m)
-                        ) {
-                            InsightSectionHeader(
-                                title = stringResource(R.string.insights_momentum),
-                                subtitle = stringResource(R.string.insights_momentum_subtitle),
-                                icon = Icons.Rounded.LocalFireDepartment,
-                                shape = MaterialShapes.Cookie9Sided
-                            )
-
-                            Spacer(Modifier.height(MaterialTheme.spacing.s))
-
-                            ConsistencyCard(
-                                streakCount = streakCount
-                            )
-                        }
-                    }
-                }
-
-                item {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(MaterialTheme.corners.large),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer
-                        )
-                    ) {
-                        Column(
-                            Modifier.padding(MaterialTheme.spacing.m)
-                        ) {
-                            InsightSectionHeader(
-                                title = stringResource(R.string.insights_weekly),
-                                subtitle = stringResource(R.string.insights_weekly_subtitle),
-                                icon = Icons.Rounded.BarChart,
-                                shape = MaterialShapes.Clover4Leaf
-                            )
-
-                            Spacer(Modifier.height(MaterialTheme.spacing.m))
-
-                            if (taskDistribution.isEmpty()) {
-                                EmptyDistributionPlaceholder(
-                                    stringResource(R.string.insights_weekly_empty)
-                                )
-                            } else {
-                                WeeklyRhythmChart(
-                                    dailyVolume = dailyVolume
-                                )
-                            }
-                        }
-                    }
-                }
-
-                item {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(MaterialTheme.corners.large),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer
-                        )
-                    ) {
-                        Column(
-                            Modifier.padding(MaterialTheme.spacing.m)
-                        ) {
-                            InsightSectionHeader(
-                                title = stringResource(R.string.insights_tasks),
-                                subtitle = stringResource(R.string.insights_tasks_subtitle),
-                                icon = Icons.Rounded.DonutLarge,
-                                shape = MaterialShapes.Sunny
-                            )
-
-                            Spacer(Modifier.height(MaterialTheme.spacing.s))
-
-                            if (taskDistribution.isEmpty()) {
-                                EmptyDistributionPlaceholder(
-                                    stringResource(R.string.insights_tasks_empty)
-                                )
-                            } else {
-                                TaskDistributionList(
-                                    taskDistribution = taskDistribution
-                                )
-                            }
-                        }
-                    }
+                if (landscape) {
+                    // Sideways there's width for two: the sections pair up in rows
+                    item { InsightsRow(summary, heatmap) }
+                    item { InsightsRow(momentum, weekly) }
+                    item { tasks() }
+                } else {
+                    item { summary() }
+                    item { heatmap() }
+                    item { momentum() }
+                    item { weekly() }
+                    item { tasks() }
                 }
             }
         }
+    }
+}
+
+/** Two sections side by side, sharing the width, for landscape. */
+@Composable
+private fun InsightsRow(start: @Composable () -> Unit, end: @Composable () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.s),
+        verticalAlignment = Alignment.Top
+    ) {
+        Box(Modifier.weight(1f)) { start() }
+        Box(Modifier.weight(1f)) { end() }
     }
 }

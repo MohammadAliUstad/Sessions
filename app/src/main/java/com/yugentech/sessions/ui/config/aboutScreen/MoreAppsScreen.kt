@@ -1,5 +1,8 @@
 package com.yugentech.sessions.ui.config.aboutScreen
 
+import com.yugentech.sessions.ui.components.readableSidePadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import com.yugentech.sessions.R
 import androidx.compose.ui.res.stringResource
 import android.content.Context
@@ -132,10 +135,16 @@ fun MoreAppsScreen(
         },
         containerColor = MaterialTheme.colorScheme.surface
     ) { innerPadding ->
+        // Each section keeps its own 20dp margin (the carousels scroll under it), so the list only
+        // adds what clears a sideways phone's cutout and buttons and keeps a readable column on a
+        // wide screen
+        val extraSide = readableSidePadding(20.dp) - 20.dp
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
+                start = extraSide,
                 top = innerPadding.calculateTopPadding() + 8.dp,
+                end = extraSide,
                 bottom = innerPadding.calculateBottomPadding() + 8.dp
             ),
             verticalArrangement = Arrangement.spacedBy(24.dp)
@@ -914,6 +923,8 @@ fun MoreFromUsSheet(onDismiss: () -> Unit, onSeeAll: () -> Unit) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    // Scrolls when a sideways screen is too short for all of it
+                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = 20.dp)
                     .padding(bottom = 16.dp)
             ) {
