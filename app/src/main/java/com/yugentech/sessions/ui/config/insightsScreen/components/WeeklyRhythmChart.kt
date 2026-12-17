@@ -1,16 +1,9 @@
 package com.yugentech.sessions.ui.config.insightsScreen.components
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -94,43 +87,28 @@ fun WeeklyRhythmChart(
             .padding(MaterialTheme.spacing.m)
     ) {
         // The picked day, written out, with its time and share of the week
-        // Slides in from the side the pick moved toward, so it follows the finger along the bars
-        AnimatedContent(
-            targetState = selected,
-            transitionSpec = {
-                val direction = if (targetState > initialState) 1 else -1
-                (slideInHorizontally(spring(dampingRatio = 0.85f, stiffness = Spring.StiffnessMediumLow)) { it / 6 * direction } +
-                    fadeIn(tween(220, delayMillis = 60)))
-                    .togetherWith(
-                        slideOutHorizontally(tween(180)) { -it / 6 * direction } + fadeOut(tween(120))
-                    )
-                    .using(SizeTransform(clip = false))
-            },
-            label = "pickedDay"
-        ) { day ->
-            val pickedSeconds = seconds[day]
-            val share = if (total > 0) (pickedSeconds * 100f / total).toInt() else 0
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = days[day].getDisplayName(TextStyle.FULL, locale)
-                        .replaceFirstChar { it.titlecase(locale) },
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f)
-                )
-                Text(
-                    text = stringResource(R.string.insights_time_percent, formatSeconds(pickedSeconds), share),
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.primary
-                )
-            }
+        val pickedSeconds = seconds[selected]
+        val share = if (total > 0) (pickedSeconds * 100f / total).toInt() else 0
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = days[selected].getDisplayName(TextStyle.FULL, locale)
+                    .replaceFirstChar { it.titlecase(locale) },
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
+            )
+            Text(
+                text = stringResource(R.string.insights_time_percent, formatSeconds(pickedSeconds), share),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.primary
+            )
         }
 
         Spacer(Modifier.height(MaterialTheme.spacing.m))
