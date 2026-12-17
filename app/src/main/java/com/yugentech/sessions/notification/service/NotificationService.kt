@@ -51,11 +51,14 @@ class NotificationService(
     // region Channels
 
     fun createNotificationChannels() {
+        // Channels only exist from Android 8.0; older versions use the builder's priority.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         Timber.d("Creating notification channels")
         // The reminders' channels are made by ReminderReceiver, as in Quill.
         notificationManager.createNotificationChannel(buildActiveChannel())
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun buildActiveChannel(): NotificationChannel =
         NotificationChannel(
             ACTIVE_CHANNEL_ID,
@@ -117,6 +120,8 @@ class NotificationService(
             .setSmallIcon(R.drawable.ic_notification)
             .setContentIntent(openAppIntent())
             .setOnlyAlertOnce(true)
+            // Matches the channel's IMPORTANCE_LOW on Android 7.x, which has no channels
+            .setPriority(NotificationCompat.PRIORITY_LOW)
             .setShowWhen(false)
             .setOngoing(notification.isOngoing)
             .setAutoCancel(!notification.isOngoing)
