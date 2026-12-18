@@ -224,4 +224,4 @@ By submitting a pull request, you agree that your contribution is licensed under
 
 Found a bug or have an idea? [Open an issue](https://github.com/MohammadAliUstad/Sessions/issues) or [send an email](mailto:mohammadaliustad@gmail.com).
 
-Sessions is made by [Mohammad Ali Ustad](https://github.com/MohammadAliUstad) under [Yugen Tech](https://play.google.com/store/apps/developer?id=Yugen+Tech). Also from the same desk: [Quill](https://github.com/MohammadAliUstad/Quill), an AI book reader, and [Ryori](https://github.com/MohammadAliUstad/Ryori), a recipe app.
+Sessions is made by [Mohammad Ali Ustad](https://github.com/MohammadAliUstad) under [Yugen Tech](https://play.google.com/store/apps/developer?id=Yugen+Tech).
