@@ -2,20 +2,11 @@
 
 <img src="graphics/Feature%20Graphic.png" width="100%" alt="Sessions Feature Graphic"/>
 
-<br/>
+<br/><br/>
 
-<table border="0" width="100%">
-    <tr>
-        <td width="30%" align="center" valign="middle">
-            <img src="graphics/App%20Icon.png" width="180" alt="Sessions App Icon"/>
-        </td>
-        <td width="70%" valign="middle">
-            <h1>Sessions</h1>
-            <h3>Your Personal Focus Companion</h3>
-            <p><i>Precision-engineered productivity application designed to help you master your time and maintain flow state.</i></p>
-        </td>
-    </tr>
-</table>
+<img src="graphics/Header.svg" width="100%" alt="Sessions: Your Personal Focus Companion"/>
+
+<p><i>Precision-engineered productivity application designed to help you master your time and maintain flow state.</i></p>
 
 <p align="center">
   <a href="https://play.google.com/store/apps/details?id=com.yugentech.sessions"><img alt="Get it on Google Play" src="badges/playstore.png" width="200"/></a>
@@ -101,56 +92,38 @@ Sign in to keep your history backed up and synced across devices, or tap **Guest
 <table width="100%">
   <tr>
     <td align="center" width="25%">
-      <img src="screenshots/Timer.png" alt="Timer: Achieve deep focus" width="100%"/>
+      <img src="screenshots/Timer.png" alt="Timer: Settle in and focus" width="100%"/>
       <br/><sub><b>Timer</b></sub>
     </td>
     <td align="center" width="25%">
-      <img src="screenshots/Dashboard.png" alt="Dashboard: Your daily dashboard" width="100%"/>
-      <br/><sub><b>Dashboard</b></sub>
+      <img src="screenshots/Home%20Layouts.png" alt="Home Layouts: Arrange your home screen" width="100%"/>
+      <br/><sub><b>Home Layouts</b></sub>
     </td>
     <td align="center" width="25%">
-      <img src="screenshots/Insights.png" alt="Insights: Track your growth" width="100%"/>
+      <img src="screenshots/Insights.png" alt="Insights: Your year in pixels" width="100%"/>
       <br/><sub><b>Insights</b></sub>
     </td>
     <td align="center" width="25%">
-      <img src="screenshots/Home%20Layouts.png" alt="Home Layouts: Customize your home" width="100%"/>
-      <br/><sub><b>Home Layouts</b></sub>
+      <img src="screenshots/Profile.png" alt="Profile: Every session, logged" width="100%"/>
+      <br/><sub><b>Profile</b></sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="25%">
-      <img src="screenshots/Appearance.png" alt="Appearance: Designed for you" width="100%"/>
+      <img src="screenshots/Appearance.png" alt="Appearance: Make Sessions your own" width="100%"/>
       <br/><sub><b>Appearance</b></sub>
     </td>
     <td align="center" width="25%">
-      <img src="screenshots/Settings.png" alt="Settings: Manage your preferences" width="100%"/>
-      <br/><sub><b>Settings</b></sub>
+      <img src="screenshots/Stopwatch.png" alt="Stopwatch: Split it into laps" width="100%"/>
+      <br/><sub><b>Stopwatch</b></sub>
     </td>
     <td align="center" width="25%">
-      <img src="screenshots/Language.png" alt="Language: Choose your language" width="100%"/>
+      <img src="screenshots/Language.png" alt="Language: Focus in your own language" width="100%"/>
       <br/><sub><b>Language</b></sub>
     </td>
     <td align="center" width="25%">
-      <img src="screenshots/About.png" alt="About: Crafted with care" width="100%"/>
-      <br/><sub><b>About</b></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="25%">
-      <img src="screenshots/Onboarding.png" alt="Onboarding: See onboarding steps" width="100%"/>
-      <br/><sub><b>Onboarding</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/Sign%20Up.png" alt="Sign Up: Create your account" width="100%"/>
-      <br/><sub><b>Sign Up</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/Sign%20In.png" alt="Sign In: Log in or be a guest" width="100%"/>
-      <br/><sub><b>Sign In</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/Attributions.png" alt="Attributions: Built open source" width="100%"/>
-      <br/><sub><b>Attributions</b></sub>
+      <img src="screenshots/Settings.png" alt="Settings: Reminders on your terms" width="100%"/>
+      <br/><sub><b>Settings</b></sub>
     </td>
   </tr>
 </table>
