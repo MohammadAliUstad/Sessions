@@ -4,17 +4,9 @@
 
 <p><i>Precision-engineered productivity application designed to help you master your time and maintain flow state.</i></p>
 
-<p align="center">
-  <a href="https://play.google.com/store/apps/details?id=com.yugentech.sessions"><img alt="Get it on Google Play" src="badges/playstore.png" width="200"/></a>
-</p>
+<a href="https://play.google.com/store/apps/details?id=com.yugentech.sessions"><img src="graphics/Play.svg" width="100%" alt="Get Sessions on Google Play: 5,000+ downloads, rated 4.9, 100+ reviews"/></a>
 
-<p align="center">
-  <b>5,000+ Downloads</b> &nbsp;·&nbsp; <b>⭐ 4.9 Rating</b> &nbsp;·&nbsp; <b>100+ Reviews</b> on Google Play
-</p>
-
-<br/>
-
-[Report Bug](https://github.com/MohammadAliUstad/Sessions/issues) · [Request Feature](https://github.com/MohammadAliUstad/Sessions/issues) · [Download Latest Release](https://github.com/MohammadAliUstad/Sessions/releases)
+[Report a bug](https://github.com/MohammadAliUstad/Sessions/issues) &nbsp;·&nbsp; [Request a feature](https://github.com/MohammadAliUstad/Sessions/issues)
 
 </div>
 
@@ -82,48 +74,22 @@ Sign in to keep your history backed up and synced across devices, or tap **Guest
 
 ## 📱 Screenshots
 
-<div align="center">
+<p align="center">
+  <img src="screenshots/Timer.png" alt="Timer: Settle in and focus" width="32.6%"/>
+  <img src="screenshots/Home%20Layouts.png" alt="Home Layouts: Arrange your home screen" width="32.6%"/>
+  <img src="screenshots/Insights.png" alt="Insights: Your year in pixels" width="32.6%"/>
+</p>
 
-<table width="100%">
-  <tr>
-    <td align="center" width="25%">
-      <img src="screenshots/Timer.png" alt="Timer: Settle in and focus" width="100%"/>
-      <br/><sub><b>Timer</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/Home%20Layouts.png" alt="Home Layouts: Arrange your home screen" width="100%"/>
-      <br/><sub><b>Home Layouts</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/Insights.png" alt="Insights: Your year in pixels" width="100%"/>
-      <br/><sub><b>Insights</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/Profile.png" alt="Profile: Every session, logged" width="100%"/>
-      <br/><sub><b>Profile</b></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="25%">
-      <img src="screenshots/Appearance.png" alt="Appearance: Make Sessions your own" width="100%"/>
-      <br/><sub><b>Appearance</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/Stopwatch.png" alt="Stopwatch: Split it into laps" width="100%"/>
-      <br/><sub><b>Stopwatch</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/Language.png" alt="Language: Focus in your own language" width="100%"/>
-      <br/><sub><b>Language</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="screenshots/Settings.png" alt="Settings: Reminders on your terms" width="100%"/>
-      <br/><sub><b>Settings</b></sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="screenshots/Profile.png" alt="Profile: Every session, logged" width="32.6%"/>
+  <img src="screenshots/Appearance.png" alt="Appearance: Make Sessions your own" width="32.6%"/>
+  <img src="screenshots/Stopwatch.png" alt="Stopwatch: Split it into laps" width="32.6%"/>
+</p>
 
-</div>
+<p align="center">
+  <img src="screenshots/Language.png" alt="Language: Focus in your own language" width="32.6%"/>
+  <img src="screenshots/Settings.png" alt="Settings: Reminders on your terms" width="32.6%"/>
+</p>
 
 ---
 
