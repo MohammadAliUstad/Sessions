@@ -1,16 +1,11 @@
 <div align="center">
 
-<img src="graphics/Feature%20Graphic.png" width="100%" alt="Sessions Feature Graphic"/>
-
-<br/><br/>
-
-<img src="graphics/Header.svg" width="100%" alt="Sessions: Your Personal Focus Companion"/>
+<img src="graphics/Banner.svg" width="100%" alt="Sessions: Your Personal Focus Companion"/>
 
 <p><i>Precision-engineered productivity application designed to help you master your time and maintain flow state.</i></p>
 
 <p align="center">
   <a href="https://play.google.com/store/apps/details?id=com.yugentech.sessions"><img alt="Get it on Google Play" src="badges/playstore.png" width="200"/></a>
-  <a href="https://github.com/MohammadAliUstad/Sessions/releases"><img alt="Get it on Github" src="badges/github.png" width="200"/></a>
 </p>
 
 <p align="center">
@@ -200,13 +195,7 @@ cd Sessions
 
 ## 🤝 Contributing
 
-Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
-
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+Pull requests are welcome: fork the repo, make your change on a branch, and open a pull request against `main`.
 
 ---
 
@@ -231,26 +220,8 @@ By submitting a pull request, you agree that your contribution is licensed under
 
 ---
 
-## Contact & Support
+## Contact
 
-If you encounter any issues or have suggestions for future updates, please open an issue on GitHub or contact the developer directly.
+Found a bug or have an idea? [Open an issue](https://github.com/MohammadAliUstad/Sessions/issues) or [send an email](mailto:mohammadaliustad@gmail.com).
 
-**Developer:** Mohammad Ali Ustad
-
-**Email:** Mohammadaliustad@gmail.com
-
-**Company:** Yugen Tech
-
-<div align="center">
-
-### Show Your Support
-
-If you find this project helpful, please consider giving it a ⭐!
-
-</div>
-
----
-
-<div align="center">
-<sub>Built with ❤️ by Yugen Tech</sub>
-</div>
+Sessions is made by [Mohammad Ali Ustad](https://github.com/MohammadAliUstad) under [Yugen Tech](https://play.google.com/store/apps/developer?id=Yugen+Tech). Also from the same desk: [Quill](https://github.com/MohammadAliUstad/Quill), an AI book reader, and [Ryori](https://github.com/MohammadAliUstad/Ryori), a recipe app.
