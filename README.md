@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <b>2,500+ Downloads</b> &nbsp;·&nbsp; <b>⭐ 4.9 Rating</b> &nbsp;·&nbsp; <b>60+ Reviews</b> on Google Play
+  <b>5,000+ Downloads</b> &nbsp;·&nbsp; <b>⭐ 4.9 Rating</b> &nbsp;·&nbsp; <b>100+ Reviews</b> on Google Play
 </p>
 
 <br/>
