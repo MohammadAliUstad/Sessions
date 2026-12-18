@@ -2,11 +2,7 @@
 
 <img src="graphics/Banner.svg" width="100%" alt="Sessions: Your Personal Focus Companion"/>
 
-<p><i>Precision-engineered productivity application designed to help you master your time and maintain flow state.</i></p>
-
 <a href="https://play.google.com/store/apps/details?id=com.yugentech.sessions"><img src="graphics/Play.svg" width="100%" alt="Get Sessions on Google Play: 5,000+ downloads, rated 4.9, 100+ reviews"/></a>
-
-[Report a bug](https://github.com/MohammadAliUstad/Sessions/issues) &nbsp;·&nbsp; [Request a feature](https://github.com/MohammadAliUstad/Sessions/issues)
 
 </div>
 
@@ -188,6 +184,11 @@ By submitting a pull request, you agree that your contribution is licensed under
 
 ## Contact
 
-Found a bug or have an idea? [Open an issue](https://github.com/MohammadAliUstad/Sessions/issues) or [send an email](mailto:mohammadaliustad@gmail.com).
+Found a bug or have an idea? Open an issue below, or [send an email](mailto:mohammadaliustad@gmail.com).
+
+<p align="center">
+  <a href="https://github.com/MohammadAliUstad/Sessions/issues"><img src="graphics/Report.svg" width="49%" alt="Report a bug"/></a>
+  <a href="https://github.com/MohammadAliUstad/Sessions/issues"><img src="graphics/Request.svg" width="49%" alt="Request a feature"/></a>
+</p>
 
 Sessions is made by [Mohammad Ali Ustad](https://github.com/MohammadAliUstad) under [Yugen Tech](https://play.google.com/store/apps/developer?id=Yugen+Tech).
